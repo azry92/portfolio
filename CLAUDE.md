@@ -16,7 +16,7 @@ Personal portfolio for "Product Designer, Web & E-commerce | Shopify Design & Bu
 - Brand assets that do ship: `portfolio-content/brand/` (`logo.svg`, `glyph-ia.svg` with paths `id="I"` and `id="A"`).
 - Home page layout and hero motion: the Home layout section of `portfolio-content/site.md`.
 - `tokens.md`, `references/` and this file override any skill's defaults. Use skills for craft, not brand choices.
-- Do not load `design-taste-frontend` (taste) in this repo. It bans image captions, deals its own palette and fonts, forces one section per screen, uses stand-in stock photos and copies its own CSS kit into `public/`. Each breaks a rule here.
+- `design-taste-frontend` (taste) is review only in this repo: it may audit pages in a browser and list issues, but never builds, never copies its kit into `public/`, and never runs its gate or starter scripts. Drop any finding that conflicts with this file or `tokens.md`: its house rules (no captions, dealt palette and fonts, one section per screen, stand-in photos) do not apply here.
 - Matt Pocock skills allowed here: grill-me, grilling, prototype (scratch only, never in `src/` or committed), handoff, diagnosing-bugs, writing-for-agents, improve-codebase-architecture, codebase-design, retro. No tdd or implement: there is no test runner, `npm run build` is the check. Do not run setup-matt-pocock-skills or domain-modeling here.
 
 ## Pages
