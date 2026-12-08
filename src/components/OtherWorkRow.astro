@@ -80,12 +80,6 @@ const { title, summary, timeline, platform } = entry.data;
 		}
 	}
 
-	@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-		.ow-row:hover :global(.work-cover > *) {
-			transform: translateY(calc(var(--space-4) * -1.5));
-		}
-	}
-
 	@media (min-width: 768px) {
 		/* Cover in columns 1 to 7, text from column 9. */
 		.ow-row {

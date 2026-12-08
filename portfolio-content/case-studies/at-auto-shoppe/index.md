@@ -5,9 +5,10 @@ summary: "A Shopify store for a 4x4 parts dealer, built around vehicle-first sea
 glance:
   problem: "No way to search by vehicle."
   did: "Built a Shopify store around a vehicle finder."
+  figure: "1,200+"
   outcome: "1,200+ non-branded Google clicks since launch."
 role: "Product design + Shopify development"
-card_line: "Shopify webstore for a 4×4 parts dealer"
+card_meta: "Shopify store, 2026"
 team: "Solo, with the sales team"
 timeline: "Feb 2026 – Present"
 platform: "Shopify"

@@ -48,16 +48,22 @@ const caseStudies = defineCollection({
 				.regex(/^#[0-9a-f]{6}$/i)
 				.optional(),
 			/** One line each, shown under the title for a reader skimming to the outcome. */
-		glance: z
-			.object({
-				problem: z.string().min(1),
-				did: z.string().min(1),
-				outcome: z.string().min(1),
-			})
-			.optional(),
-		/** One short line under the name on the home card, on touch screens. Without it the card shows the name only. */
-		card_line: z.string().min(1).optional(),
-		/** Draw the hero image in a device frame instead of the unframed cover mockup. */
+			glance: z
+				.object({
+					problem: z.string().min(1),
+					did: z.string().min(1),
+					/** The outcome's leading number, set large on the home card ("1,200+"). */
+					figure: z.string().min(1).optional(),
+					outcome: z.string().min(1),
+				})
+				.refine((glance) => !glance.figure || glance.outcome.startsWith(glance.figure), {
+					message: 'glance.outcome must start with glance.figure',
+					path: ['figure'],
+				})
+				.optional(),
+			/** The home card's meta line under the name: kind, year ("Shopify store, 2026"). */
+			card_meta: z.string().min(1).optional(),
+			/** The case study hero's device frame and screenshot. A browser hero is also the home card cover; a phone hero is not (the card uses `cover`). */
 			hero: z
 				.object({
 					frame: z.enum(['browser', 'phone']),

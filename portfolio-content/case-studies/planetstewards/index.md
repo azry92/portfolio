@@ -5,9 +5,10 @@ subtitle: "An academic space-governance project that needed people in its pictur
 glance:
   problem: "The imagery showed no human activity."
   did: "Co-designed the identity, site and motion piece."
+  figure: "1,679"
   outcome: "1,679 visitors; 61% of sessions from abroad."
 role: "Product Designer"
-card_line: "Identity and website for a Utrecht University project"
+card_meta: "Identity and website, 2024"
 client: "Utrecht University"
 team: "September Khu, Project Coordinator"
 timeline: "Apr 2024 – Jul 2024"
