@@ -15,7 +15,9 @@ Personal portfolio for "Product Designer, Web & E-commerce | Shopify Design & Bu
 - `references/` images are layout reference only. Never import or ship them. The folder is git-ignored.
 - Brand assets that do ship: `portfolio-content/brand/` (`logo.svg`, `glyph-ia.svg` with paths `id="I"` and `id="A"`).
 - Home page layout and hero motion: the Home layout section of `portfolio-content/site.md`.
-- `tokens.md` and `references/` override any design skill's defaults. Use skills for craft, not brand choices.
+- `tokens.md`, `references/` and this file override any skill's defaults. Use skills for craft, not brand choices.
+- Do not load `design-taste-frontend` (taste) in this repo. It bans image captions, deals its own palette and fonts, forces one section per screen, uses stand-in stock photos and copies its own CSS kit into `public/`. Each breaks a rule here.
+- Matt Pocock skills allowed here: grill-me, grilling, prototype (scratch only, never in `src/` or committed), handoff, diagnosing-bugs, writing-for-agents, improve-codebase-architecture, codebase-design, retro. No tdd or implement: there is no test runner, `npm run build` is the check. Do not run setup-matt-pocock-skills or domain-modeling here.
 
 ## Pages
 - `/` home: full-screen hero (`HomeHero`), "01 / Selected work", "02 / Lab" with the GlyphBand, "03 / About", footer. Full spec: `.claude/rules/home.md`.
@@ -44,7 +46,7 @@ Detailed specs live in `.claude/rules/` and load when a matching file is opened.
 - `layout.md`: widths, header, footer, buttons, Back to top.
 
 ## Workflow
-- Plan before building any new page or component; wait for approval.
+- Plan before building any new page or component; grill-me the plan, then wait for approval.
 - Build one case study fully before templating the rest.
 - Run `npm run build` and fix all errors and warnings before saying a step is done.
 - One commit per finished step, imperative message.
