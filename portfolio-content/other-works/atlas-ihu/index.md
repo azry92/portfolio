@@ -9,6 +9,7 @@ tools: [ "Adobe Illustrator"]
 order: 5
 cover: ./images/page-hero-atlas.png
 cover_alt: "Atlas concept application on existing IHU"
+cover_focus: "50%"
 og_focus: { y: 0.44 }
 ---
 ## Overview

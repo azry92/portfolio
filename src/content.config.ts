@@ -31,7 +31,20 @@ const workBase = ({ image }: SchemaContext) =>
 				y: z.number().min(0).max(1).default(0.5),
 			})
 			.default({ x: 0.5, y: 0.5 }),
+		/** The card crop's horizontal position (CSS object-position x): "0%" keeps the left edge, "50%" the centre. The top is never cropped. */
+		cover_focus: z
+			.string()
+			.regex(/^(100|[1-9]?\d)%$/)
+			.default('0%'),
+		/** Replaces the hero screenshot (or `cover`) as the card's source image; needs `card_cover_alt`. */
+		card_cover: image().optional(),
+		card_cover_alt: z.string().min(1).optional(),
 	});
+
+// A card_cover needs its alt text. Applied after .extend, since zod 4 won't extend a refined object.
+const cardCoverHasAlt = (data: { card_cover?: unknown; card_cover_alt?: string }) =>
+	!data.card_cover || !!data.card_cover_alt;
+const cardCoverAltIssue = { message: 'card_cover needs card_cover_alt', path: ['card_cover_alt'] };
 
 const caseStudies = defineCollection({
 	loader: projectLoader('./portfolio-content/case-studies'),
@@ -71,7 +84,8 @@ const caseStudies = defineCollection({
 					alt: z.string().min(1),
 				})
 				.optional(),
-		}),
+			})
+			.refine(cardCoverHasAlt, cardCoverAltIssue),
 });
 
 const otherWorks = defineCollection({
@@ -82,7 +96,8 @@ const otherWorks = defineCollection({
 			project: z.string().optional(),
 			client: z.string().optional(),
 			type: z.string().optional(),
-		}),
+			})
+			.refine(cardCoverHasAlt, cardCoverAltIssue),
 });
 
 // The Fun page: its own copy and one list of artwork, shuffled on the page, in the frontmatter of fun/index.md.

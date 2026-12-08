@@ -17,6 +17,9 @@ live_url: "https://www.theprecious.com.my/"
 order: 2
 cover: ./images/page-hero-aesthetic.png
 cover_alt: "Precious Wedding fair landing page with full-bleed couple photography and a Chat with us button"
+card_cover: ./images/solution-image-01-laptop-view.png
+card_cover_alt: "Event highlights page on desktop"
+cover_focus: "50%"
 og_focus: { y: 0.52 }
 accent: "#911421"
 hero:

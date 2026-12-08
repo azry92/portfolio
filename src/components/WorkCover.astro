@@ -1,8 +1,9 @@
 ---
 // A project's card cover, drawn from its frontmatter: one screenshot cropped to 4:3 from
 // the top, full bleed, with no frame, border or radius. One recipe for every project, case
-// study or other work. The source is the browser hero's screenshot when there is one,
-// otherwise `cover` (a phone screenshot is too narrow to fill a landscape crop).
+// study or other work. The source is `card_cover` when set, otherwise the browser hero's
+// screenshot when there is one, otherwise `cover` (a phone screenshot is too narrow to fill
+// a landscape crop). `cover_focus` sets the crop's horizontal position.
 import { Picture } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 
@@ -27,11 +28,15 @@ const {
 } = Astro.props;
 const hero = 'hero' in data ? data.hero : undefined;
 const browserHero = hero?.frame === 'browser' ? hero : undefined;
-const src = browserHero ? browserHero.image : data.cover;
-const alt = browserHero ? browserHero.alt : data.cover_alt;
+const src = data.card_cover ?? browserHero?.image ?? data.cover;
+const alt = data.card_cover
+	? data.card_cover_alt!
+	: browserHero
+		? browserHero.alt
+		: data.cover_alt;
 ---
 
-<div class="work-cover" aria-hidden={decorative ? 'true' : undefined}>
+<div class="work-cover" style={`--cover-x: ${data.cover_focus}`} aria-hidden={decorative ? 'true' : undefined}>
 	<Picture
 		src={src}
 		alt={alt}
@@ -59,6 +64,6 @@ const alt = browserHero ? browserHero.alt : data.cover_alt;
 		inline-size: 100%;
 		block-size: 100%;
 		object-fit: cover;
-		object-position: top;
+		object-position: var(--cover-x, 0%) top;
 	}
 </style>
