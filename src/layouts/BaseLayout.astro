@@ -3,7 +3,7 @@ import { Font } from 'astro:assets';
 import BackToTop from '../components/BackToTop.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import { ogDefault, site, type OgImage } from '../data/site';
+import { ogDefault, site, writing, type OgImage } from '../data/site';
 import '../styles/global.css';
 
 interface Props {
@@ -24,6 +24,10 @@ interface Props {
 	showFooterNav?: boolean;
 	/** The footer runs full width, like the page above it (home). */
 	fullWidth?: boolean;
+	/** "article" on writing posts, with `published` and `modified` for its article:* tags. */
+	ogType?: 'website' | 'article';
+	published?: Date;
+	modified?: Date;
 }
 
 const {
@@ -37,6 +41,9 @@ const {
 	showBackToTop = true,
 	showFooterNav = true,
 	fullWidth = false,
+	ogType = 'website',
+	published,
+	modified,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -61,8 +68,12 @@ const ogImageUrl = new URL(ogImage.src, Astro.site).href;
 		<meta name="theme-color" content="#f0eee9" />
 		<Font cssVariable="--font-sora" preload />
 		<Font cssVariable="--font-inter" preload />
+		<!-- Page-specific head tags: a writing post loads Source Serif here. -->
+		<slot name="head" />
+		<meta name="author" content={site.name} />
+		<link rel="alternate" type="application/rss+xml" title={`${writing.title} | ${site.name}`} href="/rss.xml" />
 
-		<meta property="og:type" content="website" />
+		<meta property="og:type" content={ogType} />
 		<meta property="og:site_name" content={site.name} />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
@@ -72,6 +83,9 @@ const ogImageUrl = new URL(ogImage.src, Astro.site).href;
 		<meta property="og:image:width" content={String(ogImage.width)} />
 		<meta property="og:image:height" content={String(ogImage.height)} />
 		<meta property="og:image:alt" content={ogImage.alt} />
+		{ogType === 'article' && published && <meta property="article:published_time" content={published.toISOString()} />}
+		{ogType === 'article' && modified && <meta property="article:modified_time" content={modified.toISOString()} />}
+		{ogType === 'article' && <meta property="article:author" content={site.name} />}
 
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={title} />

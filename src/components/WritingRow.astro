@@ -1,0 +1,96 @@
+---
+// One post in a writing list: date, title (the link) with the dek under it, then kind and
+// topics. Stacked below 600px; date in column 1 of 4 from 600px; date 1–2, text 3–9,
+// kind and topics 10–12 from 900px.
+import type { Post } from '../lib/writing';
+import { formatDate, isoDate, postHref } from '../lib/writing';
+import WritingTopics from './WritingTopics.astro';
+
+interface Props {
+	post: Post;
+}
+
+const { post } = Astro.props;
+const { title, dek, date, kind, topics } = post.data;
+---
+
+<article class="writing-row grid-12">
+	<time class="writing-row__date" datetime={isoDate(date)}>{formatDate(date)}</time>
+	<div class="writing-row__text">
+		<h2 class="writing-row__title"><a href={postHref(post)}>{title}</a></h2>
+		<p class="writing-row__dek">{dek}</p>
+	</div>
+	<p class="writing-row__topics"><WritingTopics kind={kind} topics={topics} /></p>
+</article>
+
+<style>
+	.writing-row {
+		row-gap: var(--space-8);
+	}
+
+	.writing-row__date,
+	.writing-row__topics {
+		color: var(--color-text-muted);
+		font-size: var(--text-14);
+	}
+
+	.writing-row__date {
+		font-variant-numeric: tabular-nums;
+	}
+
+	.writing-row__text {
+		display: grid;
+		gap: var(--space-8);
+	}
+
+	.writing-row__title {
+		font-size: var(--text-24);
+		font-weight: var(--weight-semibold);
+	}
+
+	.writing-row__title a {
+		color: var(--color-text);
+		text-decoration: none;
+	}
+
+	.writing-row__title a:hover,
+	.writing-row__title a:focus-visible {
+		color: var(--color-accent);
+		text-decoration: underline;
+	}
+
+	.writing-row__dek {
+		max-inline-size: var(--measure);
+	}
+
+	@media (min-width: 600px) {
+		.writing-row__date {
+			grid-column: 1;
+			/* Level with the title's first line. */
+			padding-block-start: 0.3em;
+		}
+
+		.writing-row__text,
+		.writing-row__topics {
+			grid-column: 2 / -1;
+		}
+	}
+
+	@media (min-width: 900px) {
+		.writing-row__date {
+			grid-column: 1 / span 2;
+			grid-row: 1;
+		}
+
+		.writing-row__text {
+			grid-column: 3 / span 7;
+			grid-row: 1;
+		}
+
+		.writing-row__topics {
+			grid-column: 10 / -1;
+			grid-row: 1;
+			padding-block-start: 0.3em;
+		}
+	}
+</style>

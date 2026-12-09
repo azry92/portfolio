@@ -1,0 +1,72 @@
+---
+// The end of a post: the older and newer posts by date. No wrap-around; left out when the
+// post has neither.
+import type { Post } from '../lib/writing';
+import { postHref } from '../lib/writing';
+
+interface Props {
+	older?: Post;
+	newer?: Post;
+}
+
+const { older, newer } = Astro.props;
+---
+
+{
+	(older || newer) && (
+		<nav class="writing-pager" aria-label="More writing">
+			<ul class="writing-pager__list" role="list">
+				{older && (
+					<li>
+						<a href={postHref(older)} rel="prev">
+							<span class="writing-pager__small">Previous</span>
+							{older.data.title}
+						</a>
+					</li>
+				)}
+				{newer && (
+					<li class="writing-pager__newer">
+						<a href={postHref(newer)} rel="next">
+							<span class="writing-pager__small">Next</span>
+							{newer.data.title}
+						</a>
+					</li>
+				)}
+			</ul>
+		</nav>
+	)
+}
+
+<style>
+	.writing-pager__list {
+		display: grid;
+		gap: var(--space-16);
+		padding: var(--space-24) 0 0;
+		list-style: none;
+		border-block-start: var(--rule);
+	}
+
+	.writing-pager a {
+		display: grid;
+		gap: var(--space-4);
+		min-block-size: var(--space-48);
+		font-weight: var(--weight-semibold);
+	}
+
+	.writing-pager__small {
+		color: var(--color-text-muted);
+		font-size: var(--text-14);
+		font-weight: var(--weight-regular);
+	}
+
+	@media (min-width: 600px) {
+		.writing-pager__list {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: var(--gutter);
+		}
+
+		.writing-pager__newer {
+			grid-column: 2;
+		}
+	}
+</style>

@@ -1,0 +1,324 @@
+---
+// A writing post. From 1200px: contents in columns 1–3 (sticky), the body in 4–9, the meta
+// in 10–12. Below 1200px: h1 and dek, the meta, the contents in a closed <details>, the body.
+// Full spec: .claude/rules/writing.md.
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import { Font } from 'astro:assets';
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WritingContents from '../../components/WritingContents.astro';
+import WritingMeta from '../../components/WritingMeta.astro';
+import WritingPager from '../../components/WritingPager.astro';
+import { site, writing } from '../../data/site';
+import { ogImageFor } from '../../lib/og';
+import { formatDate, getPosts, isoDate, readingTime } from '../../lib/writing';
+
+export const getStaticPaths = (async () => {
+	const posts = await getPosts();
+	// Newest first, so the older post is the next one in the list.
+	return posts.map((post, i) => ({
+		params: { slug: post.id },
+		props: { post, older: posts[i + 1], newer: posts[i - 1] },
+	}));
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { post, older, newer } = Astro.props;
+const { title, dek, date, updated, changelog, draft } = post.data;
+
+const { Content, headings } = await render(post);
+// The h2s, without the visually hidden "Footnotes" heading GFM adds.
+const contents = headings.filter((heading) => heading.depth === 2 && heading.slug !== 'footnote-label');
+const minutes = readingTime(post.body);
+---
+
+<BaseLayout
+	title={`${title} | ${site.name}`}
+	description={dek}
+	ogImage={ogImageFor(post.id, `${title}, by ${writing.byline}`)}
+	ogType="article"
+	published={date}
+	modified={updated}
+	noindex={draft}
+>
+	<Font slot="head" cssVariable="--font-source-serif" preload={[{ style: 'normal' }]} />
+	<article class="post container grid-12">
+		<header class="post__header">
+			<h1 class="post__title">{title}</h1>
+			<p class="post__dek">{dek}</p>
+		</header>
+		<div class="post__meta">
+			<WritingMeta post={post} minutes={minutes} />
+		</div>
+		<div class="post__contents post__contents--details">
+			<WritingContents headings={contents} collapsible />
+		</div>
+		<div class="post__contents post__contents--aside">
+			<WritingContents headings={contents} />
+		</div>
+		<div class="post__body post-body">
+			<Content />
+		</div>
+		<footer class="post__end">
+			{
+				changelog && changelog.length > 0 && (
+					<section class="post__changelog" aria-labelledby="changelog">
+						<h2 id="changelog" class="post__changelog-title">
+							Changelog
+						</h2>
+						<ul role="list">
+							{changelog.map((entry) => (
+								<li>
+									<time datetime={isoDate(entry.date)}>{formatDate(entry.date)}</time>
+									<span>{entry.line}</span>
+								</li>
+							))}
+						</ul>
+					</section>
+				)
+			}
+			<WritingPager older={older} newer={newer} />
+		</footer>
+	</article>
+</BaseLayout>
+
+<style>
+	.post {
+		row-gap: var(--space-32);
+		align-items: start;
+		padding-block: var(--space-48) var(--space-32);
+	}
+
+	.post__header {
+		display: grid;
+		gap: var(--space-16);
+	}
+
+	.post__title {
+		font-size: var(--text-display);
+	}
+
+	.post__dek {
+		max-inline-size: var(--measure);
+		color: var(--color-text-muted);
+		font-size: var(--text-18);
+	}
+
+	.post__contents--aside {
+		display: none;
+	}
+
+	.post__end {
+		display: grid;
+		gap: var(--space-48);
+		max-inline-size: var(--measure-text);
+	}
+
+	.post__changelog {
+		display: grid;
+		gap: var(--space-12);
+		padding-block-start: var(--space-24);
+		border-block-start: var(--rule);
+	}
+
+	.post__changelog-title {
+		font-family: var(--font-body);
+		font-size: var(--text-14);
+		font-weight: var(--weight-semibold);
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.post__changelog ul {
+		display: grid;
+		gap: var(--space-8);
+		padding: 0;
+		list-style: none;
+		font-size: var(--text-14);
+	}
+
+	.post__changelog li {
+		display: grid;
+		gap: var(--space-4) var(--space-16);
+	}
+
+	.post__changelog time {
+		color: var(--color-text-muted);
+		font-variant-numeric: tabular-nums;
+	}
+
+	@media (min-width: 600px) {
+		.post {
+			padding-block-start: var(--space-64);
+		}
+
+		.post__changelog li {
+			grid-template-columns: 10rem minmax(0, 1fr);
+		}
+	}
+
+	@media (min-width: 1200px) {
+		.post {
+			row-gap: var(--space-48);
+		}
+
+		.post__header {
+			grid-column: 1 / span 9;
+		}
+
+		.post__contents--details {
+			display: none;
+		}
+
+		.post__contents--aside {
+			display: block;
+			grid-column: 1 / span 3;
+			grid-row: 2 / span 2;
+			align-self: stretch;
+		}
+
+		.post__body,
+		.post__end {
+			grid-column: 4 / span 6;
+		}
+
+		.post__body {
+			grid-row: 2;
+		}
+
+		.post__meta {
+			grid-column: 10 / -1;
+			grid-row: 2;
+		}
+	}
+
+	/* The post body: Source Serif at the reading size; headings, captions and code keep the
+	   site's own faces. The Markdown renders these elements, so the selectors are global. */
+	.post-body {
+		counter-reset: section;
+		max-inline-size: var(--measure-text);
+		font-family: var(--font-text);
+		font-size: var(--text-reading);
+		line-height: var(--leading-text);
+	}
+
+	.post-body :global(> * + *) {
+		margin-block-start: 1em;
+	}
+
+	.post-body :global(h2:not(#footnote-label)) {
+		counter-increment: section;
+		display: flex;
+		gap: 0.5em;
+		margin-block-start: 2em;
+		font-size: var(--text-24);
+		scroll-margin-block-start: var(--space-24);
+	}
+
+	.post-body :global(h2:not(#footnote-label)::before) {
+		content: counter(section, decimal-leading-zero);
+		color: var(--color-text-muted);
+		font-variant-numeric: tabular-nums;
+		font-weight: var(--weight-regular);
+	}
+
+	.post-body :global(h3) {
+		margin-block-start: 1.5em;
+		font-size: var(--text-20);
+	}
+
+	.post-body :global(> :first-child) {
+		margin-block-start: 0;
+	}
+
+	.post-body :global(ul),
+	.post-body :global(ol) {
+		padding-inline-start: 1.25em;
+	}
+
+	.post-body :global(li + li) {
+		margin-block-start: 0.25em;
+	}
+
+	.post-body :global(blockquote) {
+		padding-inline-start: 1em;
+		border-inline-start: var(--rule);
+		font-style: italic;
+	}
+
+	.post-body :global(figure) {
+		display: grid;
+		gap: var(--space-8);
+		margin-block: 2em;
+	}
+
+	.post-body :global(figure img) {
+		inline-size: 100%;
+		block-size: auto;
+	}
+
+	.post-body :global(figcaption) {
+		color: var(--color-text-muted);
+		font-family: var(--font-body);
+		font-size: var(--text-14);
+		line-height: var(--leading-body);
+	}
+
+	.post-body :global(code) {
+		font-family: ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace;
+		font-size: 0.85em;
+	}
+
+	.post-body :global(pre) {
+		padding: var(--space-16);
+		overflow-x: auto;
+		border: var(--rule);
+		border-radius: 0;
+		font-size: var(--text-14);
+		line-height: 1.5;
+	}
+
+	.post-body :global(pre code) {
+		font-size: inherit;
+	}
+
+	.post-body :global(sup a) {
+		padding-inline: 0.15em;
+		font-family: var(--font-body);
+		font-size: 0.75em;
+		text-decoration: none;
+	}
+
+	/* Footnotes: a hairline above, their h2 heard but not seen, 24px back links. */
+	.post-body :global(.footnotes) {
+		margin-block-start: 3em;
+		padding-block-start: var(--space-24);
+		border-block-start: var(--rule);
+		font-family: var(--font-body);
+		font-size: var(--text-14);
+		line-height: var(--leading-body);
+	}
+
+	.post-body :global(.footnotes h2) {
+		position: absolute;
+		inline-size: 1px;
+		block-size: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	.post-body :global(.footnotes p) {
+		display: inline;
+	}
+
+	.post-body :global([data-footnote-backref]) {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-inline-size: 24px;
+		min-block-size: 24px;
+		text-decoration: none;
+		vertical-align: middle;
+	}
+</style>

@@ -92,3 +92,21 @@ export const intro = {
 		after: '.',
 	},
 } as const;
+
+/** The writing topics, in display order. The collection schema, the topic routes and the rows all read this list. */
+export const writingTopics = ['Interface', 'Systems', 'Build', 'Research', 'Craft'] as const;
+export type WritingTopic = (typeof writingTopics)[number];
+
+export const writingKinds = ['essay', 'experiment', 'note', 'system'] as const;
+export type WritingKind = (typeof writingKinds)[number];
+
+export const writing = {
+	/** The index h1 and the start of every writing page title. */
+	title: 'Writing',
+	description:
+		'Essays, experiments and notes by Ismail Azry on interface design, design systems and building what I design.',
+	/** Every post's byline, and the line on its social preview. */
+	byline: 'Ismail Azry, Product Designer',
+	/** Shown on /writing while there are no published posts. */
+	empty: 'Nothing published yet. The first pieces are on their way.',
+} as const;

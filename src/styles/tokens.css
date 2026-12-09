@@ -1,6 +1,6 @@
 /*
  * Design tokens. Mirrors portfolio-content/tokens.md: change both together.
- * Font families come from the Astro fonts API (--font-sora, --font-inter).
+ * Font families come from the Astro fonts API (--font-sora, --font-inter, --font-source-serif).
  */
 :root {
 	/* Colour */
@@ -21,6 +21,8 @@
 	/* Type */
 	--font-display: var(--font-sora);
 	--font-body: var(--font-inter);
+	/* Writing post bodies only; the post page loads the font. */
+	--font-text: var(--font-source-serif);
 	--weight-light: 300;
 	--weight-regular: 400;
 	--weight-semibold: 600;
@@ -29,6 +31,7 @@
 	--text-14: 0.875rem;
 	--text-16: 1rem;
 	--text-18: 1.125rem;
+	--text-20: 1.25rem;
 	--text-24: 1.5rem;
 	--text-32: 2rem;
 	--text-40: 2.5rem;
@@ -48,6 +51,9 @@
 	--text-section: clamp(var(--text-32), 1.667rem + 1.48vw, var(--text-48));
 	--leading-body: 1.6;
 	--leading-heading: 1.15;
+	/* Writing post bodies: 18px, 20px from 900px. */
+	--text-reading: var(--text-18);
+	--leading-text: 1.6;
 
 	/* Spacing */
 	--space-4: 0.25rem;
@@ -81,10 +87,18 @@
 	--gutter-wide: 6.25rem;
 	/* Running text stays at a readable line length inside the wider frame. */
 	--measure: 68ch;
+	/* A writing post's body, in Source Serif. */
+	--measure-text: 66ch;
 }
 
 @media (min-width: 768px) {
 	:root {
 		--gutter: var(--space-24);
+	}
+}
+
+@media (min-width: 900px) {
+	:root {
+		--text-reading: var(--text-20);
 	}
 }

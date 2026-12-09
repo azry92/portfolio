@@ -1,0 +1,121 @@
+---
+// A post's contents: its h2s as a numbered list (01, 02), matching the numbers on the
+// headings. The same list sits in a sticky nav from 1200px (`collapsible` false) and in a
+// closed <details> below it (`collapsible` true); the post page shows one or the other.
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+	headings: MarkdownHeading[];
+	collapsible?: boolean;
+}
+
+const { headings, collapsible = false } = Astro.props;
+---
+
+{
+	headings.length > 0 &&
+		(collapsible ? (
+			<details class="writing-contents writing-contents--details">
+				<summary>Contents</summary>
+				<nav aria-label="Contents">
+					<ol class="writing-contents__list" role="list">
+						{headings.map((heading) => (
+							<li>
+								<a href={`#${heading.slug}`}>{heading.text}</a>
+							</li>
+						))}
+					</ol>
+				</nav>
+			</details>
+		) : (
+			<nav class="writing-contents writing-contents--aside" aria-label="Contents">
+				<p class="writing-contents__label" aria-hidden="true">Contents</p>
+				<ol class="writing-contents__list" role="list">
+					{headings.map((heading) => (
+						<li>
+							<a href={`#${heading.slug}`}>{heading.text}</a>
+						</li>
+					))}
+				</ol>
+			</nav>
+		))
+}
+
+<style>
+	.writing-contents__label,
+	.writing-contents summary {
+		font-size: var(--text-14);
+		font-weight: var(--weight-semibold);
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.writing-contents__label {
+		padding-block-end: var(--space-12);
+	}
+
+	/* Flex drops the native triangle, so a + (− when open) says the list opens. */
+	.writing-contents summary {
+		display: flex;
+		gap: var(--space-8);
+		align-items: center;
+		min-block-size: var(--space-48);
+		cursor: pointer;
+		list-style: none;
+	}
+
+	.writing-contents summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.writing-contents summary::after {
+		content: '+' / '';
+		font-size: var(--text-18);
+		font-weight: var(--weight-regular);
+	}
+
+	.writing-contents[open] summary::after {
+		content: '−' / '';
+	}
+
+	.writing-contents__list {
+		counter-reset: contents;
+		padding: 0;
+		list-style: none;
+		font-size: var(--text-14);
+	}
+
+	.writing-contents__list li {
+		counter-increment: contents;
+	}
+
+	/* A hairline between items, none above the first. */
+	.writing-contents__list li + li {
+		border-block-start: var(--rule);
+	}
+
+	.writing-contents__list a {
+		display: flex;
+		gap: var(--space-12);
+		padding-block: var(--space-12);
+		color: var(--color-text);
+		text-decoration: none;
+	}
+
+	.writing-contents__list a::before {
+		content: counter(contents, decimal-leading-zero);
+		color: var(--color-text-muted);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.writing-contents__list a:hover,
+	.writing-contents__list a:focus-visible {
+		color: var(--color-accent);
+		text-decoration: underline;
+	}
+
+	.writing-contents--aside {
+		position: sticky;
+		inset-block-start: calc(var(--header-h) + var(--space-24));
+	}
+</style>

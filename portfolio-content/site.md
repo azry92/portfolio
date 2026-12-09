@@ -63,3 +63,10 @@ Product designer who designs and builds e-commerce storefronts end to end, from 
 ## Footer
 - line: "Designed and built by Ismail Azry with Astro. © 2026"
 - links: Email, LinkedIn, CV, Source code
+## Writing
+<!-- layout: /writing index, topic pages and posts. Not in the nav yet. Full spec: .claude/rules/writing.md -->
+- title: Writing
+- description: "Essays, experiments and notes by Ismail Azry on interface design, design systems and building what I design."
+- byline: "Ismail Azry, Product Designer"
+- topics: Interface, Systems, Build, Research, Craft
+- empty: "Nothing published yet. The first pieces are on their way."

@@ -5,7 +5,7 @@ Personal portfolio for "Product Designer, Web & E-commerce | Shopify Design & Bu
 ## Stack
 - Astro + TypeScript, static output.
 - Plain CSS with custom properties. Tokens live in `src/styles/tokens.css`, generated from `portfolio-content/tokens.md`. No Tailwind, no UI kits.
-- Content collections for case studies, other works and fun. Loaded from `portfolio-content/` via glob loaders in `src/content.config.ts`; the folder name is the slug.
+- Content collections for case studies, other works, fun, lab, about and writing. Loaded from `portfolio-content/` via glob loaders in `src/content.config.ts`; the folder name is the slug.
 - Images through `astro:assets` (`<Image>`/`<Picture>`), AVIF with a WebP fallback and responsive `srcset`: every `<Picture>` spreads `pictureFormats` (`src/lib/pictureFormats.ts`), so no PNG or JPG variants are built.
 - Deploy: Vercel, auto-deploy from `main`.
 
@@ -25,6 +25,7 @@ Personal portfolio for "Product Designer, Web & E-commerce | Shopify Design & Bu
 - `/other-works`: short index listing Atlas IHU and MBFW as cards. Built in the Other Works session.
 - `/other-works/[slug]`: MBFW, Atlas IHU Theme.
 - `/fun`: gallery: one piece on the wall with its label (counter, title, group and year, Previous/Next/Shuffle), an index of thumbnails by group below; each piece has its own hash. Spec: `.claude/rules/fun.md`.
+- `/writing`, `/writing/topic/[topic]`, `/writing/[slug]`, `/rss.xml`, plus the sitemap (`@astrojs/sitemap`): posts from `portfolio-content/writing/`, newest first. Writing is not in the nav yet. Spec: `.claude/rules/writing.md`.
 - `/404`: "Page not found" with the way back to the work, beside the "Error404 Dream Not Found" painting, a fixed figure read from the Fun content, captioned with its title and group ("Exhibitions").
 - CV PDF download. There is no Lab page: Lab is a home section only, reached by `/#lab`, and it is not in the nav. There is no About page: About is a section on home, reached by `/#about`, listing Experience, Education and Exhibitions. The header nav (Work, About, Other Works, Fun, Contact, CV) is sticky on every page, home included; the footer nav repeats it.
 
@@ -36,6 +37,7 @@ Personal portfolio for "Product Designer, Web & E-commerce | Shopify Design & Bu
 - JS only where it earns it (lightbox, video play, scrolling steps, the Fun gallery, the mobile menu); the glyph band and hero glyph are CSS only. Islands, not a SPA.
 - Lighthouse 95+ on Performance, Accessibility, Best Practices, SEO.
 - British/Malaysian spelling.
+- Writing: topics come only from `writingTopics` in `site.ts`, and AI is never one. `draft: true` hides a post from the built site, not from the public repo, so private material (Project Pain, the library) stays out of `portfolio-content/` entirely. Post bodies use `--font-text` (Source Serif 4); everything else keeps Sora and Inter.
 - Small components with one job. Name them by what they are (`CaseStudyMeta`, `PhoneFrame`, `FigureGrid`).
 - Swiss system (every page): a 12-column grid from 900px (`.grid-12`, gutter-wide gaps; 4 columns from 600px, 1 below); components place parts by column span, not their own fractions. Text is flush left, ragged right: no centred or justified text. Sections open with a 1px hairline (`--rule`, `.section-rule`, or `.container-rule` on a `.container`), except About on home, where the GlyphBand above is the divider, and list rows are separated by hairlines between rows, never above and below every row. Each section has a numbered label (`SectionLabel`, Inter 600, 14px, uppercase): numbered per page from 01, never hand-typed; it shows "01 / Selected work" when the label adds information and the number alone (hidden from screen readers) when it would only repeat the heading. Hierarchy comes from scale: `--text-name` (the home name, 154–180 from 600px; below 600px the hero sets it so ISMAIL takes 75% of the content width, about 71–121), `--text-hero` (48–128), `--text-display` (page h1, 32–80), `--text-section` (h2, 32–48), labels 14. Lab is the only section with a colour field. Radius 0 on cards, frames, covers, figures and controls; PhoneFrame and DisplayFrame keep their hardware corners and colour swatches stay circles. No orange, no decorative grid lines, no marquee.
 
@@ -46,6 +48,7 @@ Detailed specs live in `.claude/rules/` and load when a matching file is opened.
 - `frames.md`: PhoneFrame, BrowserFrame, phone rows, snap rows.
 - `layout.md`: widths, header, footer, buttons, Back to top.
 - `fun.md`: the Fun gallery, its index, piece addresses.
+- `writing.md`: the writing index, topic pages, post layout, drafts, RSS, post OG cards.
 
 ## Workflow
 - Plan before building any new page or component; grill-me the plan, then wait for approval.
