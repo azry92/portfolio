@@ -1,7 +1,7 @@
 ---
 title: "Fun"
-summary: "Posters, concepts and personal artwork, shuffled one at a time."
-intro: "Posters and artwork from client campaigns, concept briefs and my own practice. Shuffle for another."
+summary: "A gallery of posters, concepts and personal artwork, one piece at a time, with an index of every piece."
+intro: "Posters and artwork from client campaigns, concept briefs and my own practice. Step through them one by one, shuffle, or pick a piece from the index."
 items:
   - image: ./images/error404-dream-not-found.jpg
     title: Error404 Dream Not Found

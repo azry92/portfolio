@@ -117,11 +117,27 @@ const total = pieces.length;
 			root.querySelector('[data-gallery-group]').textContent = item.dataset.group;
 			root.classList.add('is-enhanced');
 
-			// The stage height (from 900px) is the viewport less the sticky header as laid out,
-			// re-measured when the window or the fonts change it.
+			// The stage height is the viewport less the sticky header as laid out and, below 900px,
+			// the label down to the Previous/Next row (--label-lead), so a /fun#piece link lands with
+			// the piece and both controls on screen. The lead is the tallest any piece's title and
+			// group make it, so the wall keeps one height when a swap brings a title that wraps.
+			// Re-measured when the window or the fonts change.
 			const header = document.querySelector('.site-header');
+			const label = root.querySelector('.gallery__label');
+			const prev = root.querySelector('[data-gallery-prev]');
+			const title = root.querySelector('[data-gallery-title]');
+			const group = root.querySelector('[data-gallery-group]');
 			const measure = () => {
 				if (header?.offsetHeight) root.style.setProperty('--header-measured', `${header.offsetHeight}px`);
+				const shown = [title.textContent, group.textContent];
+				let lead = 0;
+				for (const piece of items) {
+					title.textContent = piece.dataset.title;
+					group.textContent = piece.dataset.group;
+					lead = Math.max(lead, prev.getBoundingClientRect().bottom - label.getBoundingClientRect().top);
+				}
+				[title.textContent, group.textContent] = shown;
+				root.style.setProperty('--label-lead', `${Math.ceil(lead)}px`);
 			};
 			measure();
 			window.addEventListener('resize', measure);
@@ -138,9 +154,13 @@ const total = pieces.length;
 	.gallery {
 		--header-measured: var(--header-h);
 		/* Below 900px: one height for every piece, set by the narrowest (100cqi is the content
-		   width), never more than 70% of the screen. */
-		--stage: min(70vh, 100cqi / var(--min-ratio));
-		--stage: min(70svh, 100cqi / var(--min-ratio));
+		   width), never more than 70% of the screen, and short enough that the header, 16px of
+		   air, the wall, the 24px gap and the label down to Previous/Next fit one screen. */
+		--label-lead: 0px;
+		--stage-fit: calc(100vh - var(--header-measured) - var(--label-lead) - var(--space-24) - 2 * var(--space-16));
+		--stage: max(240px, min(70vh, 100cqi / var(--min-ratio), var(--stage-fit)));
+		--stage-fit: calc(100svh - var(--header-measured) - var(--label-lead) - var(--space-24) - 2 * var(--space-16));
+		--stage: max(240px, min(70svh, 100cqi / var(--min-ratio), var(--stage-fit)));
 
 		container-type: inline-size;
 		row-gap: var(--space-24);
@@ -235,13 +255,14 @@ const total = pieces.length;
 		container-type: size;
 	}
 
-	/* The browser's own jump to /fun#piece keeps the gallery's 32px of air above the wall. */
+	/* The piece sits flush left on the wall, centred in its height. The browser's own jump to
+	   /fun#piece keeps 16px of air above the wall (32px from 900px, the gallery's top padding). */
 	.is-enhanced .gallery__piece {
 		display: grid;
 		grid-area: 1 / 1;
-		place-items: center;
+		place-items: center start;
 		visibility: hidden;
-		scroll-margin-block-start: var(--space-32);
+		scroll-margin-block-start: var(--space-16);
 	}
 
 	.is-enhanced .gallery__piece:is([data-current], [data-leaving]) {
@@ -316,6 +337,10 @@ const total = pieces.length;
 		.gallery__stage {
 			grid-column: 1 / 10;
 			grid-row: 1 / 3;
+		}
+
+		.is-enhanced .gallery__piece {
+			scroll-margin-block-start: var(--space-32);
 		}
 
 		.gallery__label {
