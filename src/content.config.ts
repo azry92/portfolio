@@ -100,7 +100,10 @@ const otherWorks = defineCollection({
 			.refine(cardCoverHasAlt, cardCoverAltIssue),
 });
 
-// The Fun page: its own copy and one list of artwork, shuffled on the page, in the frontmatter of fun/index.md.
+// A Fun piece's address: "./images/saloma.avif" → "saloma".
+const funHash = (path: string) => path.replace(/^.*\//, '').replace(/\.[^.]+$/, '');
+
+// The Fun page: its own copy and one list of artwork, shown as a gallery, in the frontmatter of fun/index.md.
 const fun = defineCollection({
 	loader: glob({ base: './portfolio-content/fun', pattern: 'index.md' }),
 	schema: ({ image }) =>
@@ -112,15 +115,40 @@ const fun = defineCollection({
 			intro: z.string(),
 			items: z
 				.array(
-					z.object({
-						image: image(),
-						title: z.string(),
-						/** Where the piece comes from, e.g. "Concept · Baskbear". */
-						group: z.string(),
-						alt: z.string().min(1),
-					}),
+					// The hash is read from the raw frontmatter path before image() turns it into
+					// metadata: the built file name carries a content hash, so it can't be the address.
+					z.preprocess(
+						(item) =>
+							item && typeof item === 'object' && 'image' in item && typeof item.image === 'string'
+								? { ...item, hash: funHash(item.image) }
+								: item,
+						z.object({
+							image: image(),
+							/** The piece's address on /fun: its image file name without the extension ("saloma"). */
+							hash: z.string().regex(/^[\w-]+$/),
+							title: z.string(),
+							/** Where the piece comes from, e.g. "Concept · Baskbear". */
+							group: z.string(),
+							/** Shown after the group, e.g. "Personal, 2024". */
+							year: z.number().int().optional(),
+							alt: z.string().min(1),
+						}),
+					),
 				)
-				.min(1),
+				.min(1)
+				.superRefine((items, ctx) => {
+					const seen = new Map<string, string>();
+					items.forEach((item, i) => {
+						const first = seen.get(item.hash);
+						if (first) {
+							ctx.addIssue({
+								code: 'custom',
+								path: [i, 'image'],
+								message: `"${item.title}" and "${first}" share the address #${item.hash}; rename one image file.`,
+							});
+						} else seen.set(item.hash, item.title);
+					});
+				}),
 		}),
 });
 
