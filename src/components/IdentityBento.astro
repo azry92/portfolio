@@ -4,6 +4,7 @@
 // contained in its tile, never cropped. Below 600px the tiles become a snap row.
 // One caption covers the set.
 import { Picture } from 'astro:assets';
+import { pictureFormats } from '../lib/pictureFormats';
 import ZoomLink from './ZoomLink.astro';
 import type { Figure } from '../lib/case-study/parse';
 
@@ -30,7 +31,7 @@ const Tag = caption ? 'figure' : 'div';
 							class="bento__image"
 							src={image}
 							alt={alt}
-							formats={['avif', 'webp']}
+							{...pictureFormats}
 							widths={[400, 800, 1200].filter((w) => w <= image.width)}
 							sizes={sizes[i === 0 ? 0 : 1]}
 						/>

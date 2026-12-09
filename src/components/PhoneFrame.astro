@@ -2,6 +2,7 @@
 // iPhone 17 Pro frame, drawn in CSS. Pass a screenshot (`src` + `alt`)
 // or slot in a <video>. All geometry scales with the frame's width.
 import { Picture } from 'astro:assets';
+import { pictureFormats } from '../lib/pictureFormats';
 import type { ImageMetadata } from 'astro';
 
 interface Props {
@@ -67,7 +68,7 @@ const geometry = fitted
 							<Picture
 								src={src}
 								alt={alt}
-								formats={['avif', 'webp']}
+								{...pictureFormats}
 								widths={widths.filter((w) => w <= src.width)}
 								sizes={sizes}
 								loading={loading}

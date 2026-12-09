@@ -5,6 +5,7 @@
 import { getEntry } from 'astro:content';
 import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { pictureFormats } from '../lib/pictureFormats';
 
 const fun = await getEntry('fun', 'index');
 if (!fun) throw new Error('portfolio-content/fun/index.md is missing');
@@ -15,7 +16,8 @@ if (!piece) throw new Error('The Fun page has no "Error404 Dream Not Found" item
 // gutters. From 900px it sits in columns 7 to 12 of the frame (48px gutters, 100px from
 // 1200px, and the 1600px cap), up to 560px tall.
 const ratio = Number((piece.image.width / piece.image.height).toFixed(4));
-const widths = [320, 480, 720, 960, 1120].filter((w) => w <= piece.image.width);
+const fitting = [320, 480, 720, 960, 1120].filter((w) => w <= piece.image.width);
+const widths = fitting.length ? fitting : [piece.image.width];
 const sizes = [
 	`(min-width: 1200px) min(calc(560px * ${ratio}), calc((min(100vw, 1800px) - 224px) / 2))`,
 	`(min-width: 900px) min(calc(560px * ${ratio}), calc((100vw - 120px) / 2))`,
@@ -30,8 +32,9 @@ const sizes = [
 			<Picture
 				src={piece.image}
 				alt={piece.alt}
-				formats={['avif', 'webp']}
-				widths={widths.length ? widths : [piece.image.width]}
+				{...pictureFormats}
+				widths={widths}
+				width={widths.at(-1)}
 				sizes={sizes}
 				loading="eager"
 			/>

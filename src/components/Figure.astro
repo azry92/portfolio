@@ -1,6 +1,7 @@
 ---
 // One image from a project, in a phone, browser or head-unit frame or on its own, with an optional caption.
 import { Picture } from 'astro:assets';
+import { pictureFormats } from '../lib/pictureFormats';
 import BrowserFrame from './BrowserFrame.astro';
 import DisplayFrame from './DisplayFrame.astro';
 import PhoneFrame from './PhoneFrame.astro';
@@ -28,19 +29,19 @@ const isSvg = image.format === 'svg';
 		frame === 'phone' ? (
 			<PhoneFrame fitTo={fitPhone ? image : undefined}>
 				<ZoomLink image={image} caption={zoomCaption}>
-					<Picture src={image} alt={alt} formats={['avif', 'webp']} widths={widths} sizes={sizes} />
+					<Picture src={image} alt={alt} {...pictureFormats} widths={widths} sizes={sizes} />
 				</ZoomLink>
 			</PhoneFrame>
 		) : frame === 'browser' ? (
 			<BrowserFrame>
 				<ZoomLink image={image} caption={zoomCaption}>
-					<Picture src={image} alt={alt} formats={['avif', 'webp']} widths={widths} sizes={sizes} />
+					<Picture src={image} alt={alt} {...pictureFormats} widths={widths} sizes={sizes} />
 				</ZoomLink>
 			</BrowserFrame>
 		) : frame === 'display' ? (
 			<DisplayFrame>
 				<ZoomLink image={image} caption={zoomCaption}>
-					<Picture src={image} alt={alt} formats={['avif', 'webp']} widths={widths} sizes={sizes} />
+					<Picture src={image} alt={alt} {...pictureFormats} widths={widths} sizes={sizes} />
 				</ZoomLink>
 			</DisplayFrame>
 		) : isSvg ? (
@@ -49,7 +50,7 @@ const isSvg = image.format === 'svg';
 			</ZoomLink>
 		) : (
 			<ZoomLink image={image} caption={zoomCaption}>
-				<Picture class="figure__image" src={image} alt={alt} formats={['avif', 'webp']} widths={widths} sizes={sizes} />
+				<Picture class="figure__image" src={image} alt={alt} {...pictureFormats} widths={widths} sizes={sizes} />
 			</ZoomLink>
 		)
 	}

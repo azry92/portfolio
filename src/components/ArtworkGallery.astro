@@ -7,6 +7,7 @@
 import { Picture } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import ZoomLink from './ZoomLink.astro';
+import { pictureFormats } from '../lib/pictureFormats';
 
 interface Props {
 	items: { image: ImageMetadata; hash: string; title: string; group: string; year?: number; alt: string }[];
@@ -67,8 +68,9 @@ const total = pieces.length;
 							<Picture
 								src={piece.image}
 								alt={piece.alt}
-								formats={['avif', 'webp']}
+								{...pictureFormats}
 								widths={piece.widths}
+								width={piece.widths.at(-1)}
 								sizes={piece.sizes}
 								loading="lazy"
 							/>

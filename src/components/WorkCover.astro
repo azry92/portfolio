@@ -5,6 +5,7 @@
 // screenshot when there is one, otherwise `cover` (a phone screenshot is too narrow to fill
 // a landscape crop). `cover_focus` sets the crop's horizontal position.
 import { Picture } from 'astro:assets';
+import { pictureFormats } from '../lib/pictureFormats';
 import type { CollectionEntry } from 'astro:content';
 
 type Data = CollectionEntry<'caseStudies'>['data'] | CollectionEntry<'otherWorks'>['data'];
@@ -40,7 +41,7 @@ const alt = data.card_cover
 	<Picture
 		src={src}
 		alt={alt}
-		formats={['avif', 'webp']}
+		{...pictureFormats}
 		widths={[240, 400, 600, 800, 1200].filter((w) => w <= src.width)}
 		sizes={sizes}
 		loading={priority ? 'eager' : 'lazy'}

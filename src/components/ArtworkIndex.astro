@@ -5,6 +5,7 @@
 import { Picture } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import SectionLabel from './SectionLabel.astro';
+import { pictureFormats } from '../lib/pictureFormats';
 
 interface Props {
 	items: { image: ImageMetadata; hash: string; title: string; group: string }[];
@@ -14,10 +15,11 @@ interface Props {
 
 const { items, number } = Astro.props;
 
-// Thumbnails are 96px tall, 120px from 900px, at their own width; 1× and 2× of each.
+// Thumbnails are 96px tall, 120px from 900px, at their own width. Two files cover both: the
+// 120px-tall one (1× at either height) and the 240px-tall one (2×).
 const thumbFor = (image: ImageMetadata) => {
 	const ratio = image.width / image.height;
-	const widths = [...new Set([96, 120, 192, 240].map((h) => Math.min(Math.round(h * ratio), image.width)))];
+	const widths = [...new Set([120, 240].map((h) => Math.min(Math.round(h * ratio), image.width)))];
 	return {
 		widths,
 		sizes: `(min-width: 900px) ${Math.round(120 * ratio)}px, ${Math.round(96 * ratio)}px`,
@@ -45,8 +47,9 @@ const groups = [...new Set(items.map((item) => item.group))].map((group) => ({
 									<Picture
 										src={piece.image}
 										alt=""
-										formats={['avif', 'webp']}
+										{...pictureFormats}
 										widths={piece.widths}
+										width={piece.widths.at(-1)}
 										sizes={piece.sizes}
 										loading="lazy"
 									/>
