@@ -25,7 +25,8 @@ Personal portfolio for "Product Designer, Web & E-commerce | Shopify Design & Bu
 - `/other-works`: short index listing Atlas IHU and MBFW as cards. Built in the Other Works session.
 - `/other-works/[slug]`: MBFW, Atlas IHU Theme.
 - `/fun`: illustrations and concepts, grid with lightbox.
-- CV PDF download, 404. There is no Lab page: Lab is a home section only, reached by `/#lab`, and it is not in the nav. There is no About page: About is a section on home, reached by `/#about`. The header nav (Work, About, Other Works, Fun, Contact, CV) is sticky on every page, home included; the footer nav repeats it.
+- `/404`: "Page not found" with the way back to the work, beside the "Error404 Dream Not Found" painting (RIUH 2025), a fixed figure read from the Fun content.
+- CV PDF download. There is no Lab page: Lab is a home section only, reached by `/#lab`, and it is not in the nav. There is no About page: About is a section on home, reached by `/#about`, listing Experience, Education and Exhibitions. The header nav (Work, About, Other Works, Fun, Contact, CV) is sticky on every page, home included; the footer nav repeats it.
 
 ## Rules
 - Semantic HTML: one `h1` per page, landmarks, real lists, `figure`/`figcaption` for images.

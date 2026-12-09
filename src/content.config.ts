@@ -193,6 +193,16 @@ const about = defineCollection({
 					}),
 				)
 				.min(1),
+			/** Newest first. Without a venue, the row shows the title and year only. */
+			exhibitions: z
+				.array(
+					z.object({
+						title: z.string().min(1),
+						venue: z.string().min(1).optional(),
+						year: z.number().int(),
+					}),
+				)
+				.optional(),
 		}),
 });
 

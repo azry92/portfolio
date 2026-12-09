@@ -1,42 +1,104 @@
 ---
 // Vercel serves dist/404.html, with a 404 status, for any path the static build doesn't have.
+// The painting is the "Error404 Dream Not Found" item on the Fun page, so its image and
+// alt have one source.
 import { getEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import RandomFunPiece from '../components/RandomFunPiece.astro';
 
 const fun = await getEntry('fun', 'index');
 if (!fun) throw new Error('portfolio-content/fun/index.md is missing');
+const piece = fun.data.items.find((item) => item.title === 'Error404 Dream Not Found');
+if (!piece) throw new Error('The Fun page has no "Error404 Dream Not Found" item for the 404 page');
+// "Exhibition · RIUH 2025" → "RIUH 2025"; a group without a source shows whole.
+const source = piece.group.split(' · ').at(-1);
+
+// Stacked, the painting is at most 480px (or half the viewport) tall inside the 24px
+// gutters. From 900px it sits in columns 7 to 12 of the frame (48px gutters, 100px from
+// 1200px, and the 1600px cap), up to 560px tall.
+const ratio = Number((piece.image.width / piece.image.height).toFixed(4));
+const widths = [320, 480, 720, 960, 1120].filter((w) => w <= piece.image.width);
+const sizes = [
+	`(min-width: 1200px) min(calc(560px * ${ratio}), calc((min(100vw, 1800px) - 224px) / 2))`,
+	`(min-width: 900px) min(calc(560px * ${ratio}), calc((100vw - 120px) / 2))`,
+	`min(calc(min(480px, 50vh) * ${ratio}), calc(100vw - 48px))`,
+].join(', ');
 ---
 
 <BaseLayout title="Page not found | Ismail Azry" noindex showBackToTop={false}>
 	<div class="not-found container">
-		<header class="not-found__header">
-			<h1 class="not-found__title">Page not found</h1>
+		<h1 class="not-found__title">Page not found</h1>
+		<figure class="not-found__figure" style={`--ratio: ${ratio}`}>
+			<Picture
+				src={piece.image}
+				alt={piece.alt}
+				formats={['avif', 'webp']}
+				widths={widths.length ? widths : [piece.image.width]}
+				sizes={sizes}
+				loading="eager"
+			/>
+			<figcaption class="not-found__caption">
+				<span class="not-found__piece">{piece.title}</span>
+				<span class="visually-hidden">, </span>
+				<span class="not-found__source">{source}</span>
+			</figcaption>
+		</figure>
+		<div class="not-found__back">
 			<p>That link doesn’t go anywhere.</p>
 			<p><a class="link-arrow" href="/#work">See my work <span class="link-arrow__arrow" aria-hidden="true">→</span></a></p>
-		</header>
-		<RandomFunPiece items={fun.data.items} />
+		</div>
 	</div>
 </BaseLayout>
 
 <style>
 	.not-found {
+		--piece-max: min(480px, 50vh);
+
 		display: grid;
 		gap: var(--space-32);
 		padding-block: var(--space-48) var(--space-32);
-	}
-
-	.not-found__header {
-		display: grid;
-		gap: var(--space-12);
-		justify-items: start;
 	}
 
 	.not-found__title {
 		font-size: var(--text-display);
 	}
 
-	.not-found__header p:last-child {
+	.not-found__figure {
+		display: grid;
+		gap: var(--space-16);
+		justify-items: start;
+	}
+
+	/* Never cropped: the width follows the painting's ratio up to the height cap. */
+	.not-found__figure :global(img) {
+		inline-size: min(100%, calc(var(--piece-max) * var(--ratio)));
+		block-size: auto;
+	}
+
+	.not-found__caption {
+		display: grid;
+		gap: var(--space-4);
+	}
+
+	.not-found__piece {
+		font-family: var(--font-display);
+		font-size: var(--text-18);
+		font-weight: var(--weight-semibold);
+		line-height: var(--leading-heading);
+	}
+
+	.not-found__source {
+		color: var(--color-text-muted);
+		font-size: var(--text-14);
+	}
+
+	.not-found__back {
+		display: grid;
+		gap: var(--space-12);
+		justify-items: start;
+	}
+
+	.not-found__back p:last-child {
 		margin-block-start: var(--space-12);
 	}
 
@@ -47,22 +109,32 @@ if (!fun) throw new Error('portfolio-content/fun/index.md is missing');
 		}
 	}
 
-	/* Text in columns 1 to 6, the piece from column 7, centred on each other; stacked
-	   below 900px. */
+	/* The h1 and the way back in columns 1 to 6, one above the other; the painting in
+	   columns 7 to 12 across both rows. Stacked below 900px: h1, painting, way back. */
 	@media (min-width: 900px) {
 		.not-found {
+			--piece-max: 560px;
+
 			grid-template-columns: repeat(12, minmax(0, 1fr));
-			gap: var(--space-64) var(--gutter);
-			align-items: center;
+			gap: var(--space-24) var(--gutter);
 		}
 
-		.not-found__header {
+		.not-found__title {
 			grid-column: 1 / span 6;
+			grid-row: 1;
+			align-self: end;
 		}
 
-		/* By class: the piece's script follows it, so it is not the last child. */
-		.not-found > :global(.fun-piece) {
+		.not-found__back {
+			grid-column: 1 / span 6;
+			grid-row: 2;
+			align-self: start;
+		}
+
+		.not-found__figure {
 			grid-column: 7 / -1;
+			grid-row: 1 / span 2;
+			align-self: center;
 		}
 	}
 </style>

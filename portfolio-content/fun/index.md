@@ -91,4 +91,44 @@ items:
     title: TS
     group: Personal
     alt: Gold-toned figure posed against a dark background
+  - image: ./images/error404-dream-not-found.jpg
+    title: Error404 Dream Not Found
+    group: Exhibition · RIUH 2025
+    alt: Painted portrait of a bald man in orange-brown tones with a green collar, a thick red band painted across his eyes, on a white ground with "I just want to see, see my dreams" handwritten around his head
+  - image: ./images/anda-hebat.jpg
+    title: Anda Hebat
+    group: Exhibition · RIUH 2025
+    alt: Marker and paint drawing on white board of a man in a yellow shirt and tie, arms raised with the wrists joined by a stitched line, a wide red-lipped, gap-toothed mouth, beside the words "Damn, you da man" and "Best worker"
+  - image: ./images/tender-lover-be-gone.jpg
+    title: Tender Lover be Gone
+    group: Personal
+    alt: Digital charcoal drawing on pale grey of a dark figure arching backwards, a red line running from a hand above into its head and around its waist, its legs dissolving into black scribbled loops
+  - image: ./images/duri-dalam-daging.jpg
+    title: Duri Dalam Daging
+    group: Personal
+    alt: Digital drawing of a wide-eyed, crouching figure scratched in red and yellow lines, pierced by black thorned branches, on a rippling dark red ground
+  - image: ./images/kumbang.jpg
+    title: Kumbang
+    group: Personal
+    alt: Mirror-symmetrical digital drawing of a horned beetle in dark reds and pale blue, overlaid with criss-crossing straight lines
+  - image: ./images/feer.jpg
+    title: Feer
+    group: Personal
+    alt: Grey, wrapped cocoon-like form with thin pink arms reaching out and small pink eyes peering through its gaps, lit by rays from above on a dark ground
+  - image: ./images/safe-space.jpg
+    title: Safe Space
+    group: Personal
+    alt: Face scribbled in reds and pinks with one glowing red eye, gripped on both sides by hands outlined in white, on dark crimson strokes
+  - image: ./images/anyaman-01.png
+    title: ANYAMAN 01
+    group: Typography
+    alt: Black, white and grey typographic layout, the word ANYAMAN set vertically in stepped grey strips across a checkerboard, interleaved with Malay paragraphs about weaving
+  - image: ./images/anyaman-02.png
+    title: ANYAMAN 02
+    group: Typography
+    alt: Typographic layout on black, ANYAMAN in large white serif capitals among Malay paragraphs about weaving and columns of its letters in greens, yellows and greys
+  - image: ./images/perah-otak.png
+    title: Brain Jus (Perah Otak)
+    group: Typography
+    alt: Grainy teal poster of a hand squeezing a brain, its juice dripping into a glass, with "BRAIN JUS" in tall pink letters down the right, a red "PERAH OTAK" tag and "Jangan lupa" along the bottom
 ---
