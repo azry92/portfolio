@@ -18,7 +18,8 @@ order: 1
 accent: "#2A72BA"
 cover: ./images/page-hero.png
 cover_alt: "AT Auto Shoppe homepage with a before-and-after slider showing a modified 4X4"
-cover_focus: "0%"
+card_cover: ./images/card-cover.jpg
+card_cover_alt: "AT Auto Shoppe homepage hero: a before-and-after slider comparing a kitted-out red 4X4 with a stock one, beside the headline 4X4 Parts & Accessories Malaysia"
 og_focus: { y: 0.55 }
 hero:
   frame: browser
