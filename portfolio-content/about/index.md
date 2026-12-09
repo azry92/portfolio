@@ -49,8 +49,10 @@ education:
   - qualification: "Medicine"
     institution: "Alexandria University"
     years: "2011–2017 (did not complete)"
+exhibitions:
+  years: "2024 – present"
 ---
-<!-- layout: a section on home (id="about"), not a page. It follows "01 / Selected work", with the animated GlyphBand as a full-bleed divider between them, and opens with the label "02 / About" as its h2 (no hairline: the band is its divider). From 1200px three columns on the 12-column grid: headshot (square) | bio | Experience and Education. From 600px to 1199px: headshot beside the bio, then Experience and Education across. Below 600px one column, the headshot capped so it doesn't fill the first screen. Experience shows role, company (linked to its case study where there is one) and dates; Education shows qualification, institution and years in the same style. Hairlines between list rows, radius 0. The headline, skills and tools are not shown on home. -->
+<!-- layout: a section on home (id="about"), not a page. It follows "02 / Lab", with the animated GlyphBand as a full-bleed divider between them, and opens with the label "03 / About" as its h2 (no hairline: the band is its divider). From 1200px three columns on the 12-column grid: headshot (square) | bio | Experience, Education and Exhibitions, stacked. From 600px to 1199px: headshot beside the bio, then the three lists across (from 900px Experience and Education side by side, Exhibitions under Experience). Below 600px one column, the headshot capped so it doesn't fill the first screen. Experience shows role, company (linked to its case study where there is one) and dates; Education shows qualification, institution and years in the same style; Exhibitions is one row with the years only ("2024 – present"), in the title style: no show or venue names. Hairlines between list rows, radius 0. The headline, skills and tools are not shown on home. -->
 
 I’m a product designer in Kuala Lumpur. Since 2024 I’ve designed and shipped e-commerce storefronts and websites, and on the most recent one I built the store as well: the information architecture, the product taxonomy, the vehicle-fit search and the custom Shopify sections.
 

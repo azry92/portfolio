@@ -15,6 +15,8 @@
 | pattern-cream | #F7F5F0 | hero glyph states |
 | border | #D6D2CA | dividers |
 | status | #1A7F37 | "Open to roles" dot |
+
+The accent red comes from my own red-and-black paintings.
 ## Type
 - Display: Sora, weights 300 and 700
 - Body: Inter, weights 400 and 600

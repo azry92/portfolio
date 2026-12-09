@@ -24,15 +24,16 @@ Personal portfolio for "Product Designer, Web & E-commerce | Shopify Design & Bu
 - `/work/[slug]` case studies: AT Auto Shoppe, PlanetStewards, Precious Wedding.
 - `/other-works`: short index listing Atlas IHU and MBFW as cards. Built in the Other Works session.
 - `/other-works/[slug]`: MBFW, Atlas IHU Theme.
-- `/fun`: illustrations and concepts, grid with lightbox.
-- CV PDF download, 404. There is no Lab page: Lab is a home section only, reached by `/#lab`, and it is not in the nav. There is no About page: About is a section on home, reached by `/#about`. The header nav (Work, About, Other Works, Fun, Contact, CV) is sticky on every page, home included; the footer nav repeats it.
+- `/fun`: gallery: one piece on the wall with its label (counter, title, group and year, Previous/Next/Shuffle), an index of thumbnails by group below; each piece has its own hash. Spec: `.claude/rules/fun.md`.
+- `/404`: "Page not found" with the way back to the work, beside the "Error404 Dream Not Found" painting, a fixed figure read from the Fun content, captioned with its title and group ("Exhibitions").
+- CV PDF download. There is no Lab page: Lab is a home section only, reached by `/#lab`, and it is not in the nav. There is no About page: About is a section on home, reached by `/#about`, listing Experience, Education and Exhibitions. The header nav (Work, About, Other Works, Fun, Contact, CV) is sticky on every page, home included; the footer nav repeats it.
 
 ## Rules
 - Semantic HTML: one `h1` per page, landmarks, real lists, `figure`/`figcaption` for images.
 - WCAG 2.2 AA: contrast, visible focus states, full keyboard access, `prefers-reduced-motion` respected.
 - Responsive from 360 px. Mobile first. No horizontal scroll.
 - No text baked into images except genuine UI screenshots. Every image has meaningful alt text.
-- JS only where it earns it (lightbox, video play, scrolling steps, the Fun shuffle, the mobile menu); the glyph band and hero glyph are CSS only. Islands, not a SPA.
+- JS only where it earns it (lightbox, video play, scrolling steps, the Fun gallery, the mobile menu); the glyph band and hero glyph are CSS only. Islands, not a SPA.
 - Lighthouse 95+ on Performance, Accessibility, Best Practices, SEO.
 - British/Malaysian spelling.
 - Small components with one job. Name them by what they are (`CaseStudyMeta`, `PhoneFrame`, `FigureGrid`).
@@ -44,6 +45,7 @@ Detailed specs live in `.claude/rules/` and load when a matching file is opened.
 - `case-study.md`: case study hero, chapters, scrolling steps, mobile rhythm.
 - `frames.md`: PhoneFrame, BrowserFrame, phone rows, snap rows.
 - `layout.md`: widths, header, footer, buttons, Back to top.
+- `fun.md`: the Fun gallery, its index, piece addresses.
 
 ## Workflow
 - Plan before building any new page or component; grill-me the plan, then wait for approval.
