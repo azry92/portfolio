@@ -35,6 +35,7 @@ Spec for `/fun`: a gallery of one wall, one label and an index. Global rules are
 Every piece shows stacked with its caption and id; the label is hidden; index links jump to the pieces.
 
 ## Images
-- Wall: AVIF/WebP, widths 480–1920 capped at the source, `sizes` from the wall maths above (100vh stands in for 100svh). Keep `sizesFor` in step with the layout when the wall's size changes.
-- Thumbnails: 1× and 2× of the 96px and 120px heights, capped at the source.
+- Formats: an AVIF `<source>` and a WebP `<img>` srcset (`pictureFormats` in `src/lib/pictureFormats.ts`), never PNG or JPG; `width` is the largest width, so the `<img>` src is one of the set, not a full-size original.
+- Wall: widths 480–1920 capped at the source, `sizes` from the wall maths above (100vh stands in for 100svh). Keep `sizesFor` in step with the layout when the wall's size changes.
+- Thumbnails: two files, at 120px and 240px tall (1× at either display height, and 2×), capped at the source.
 - Lightbox: ZoomLink's 2000px WebP.
