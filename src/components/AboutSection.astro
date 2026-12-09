@@ -1,5 +1,5 @@
 ---
-// "02 / About" on home: the numbered label as the h2, then the headshot, the bio and
+// "03 / About" on home: the numbered label as the h2, then the headshot, the bio and
 // Experience, Education and Exhibitions on the grid. Copy comes from portfolio-content/about.
 // No hairline: the GlyphBand above is the section's divider.
 import { getEntry } from 'astro:content';
@@ -16,7 +16,7 @@ const { number } = Astro.props;
 
 const about = await getEntry('about', 'index');
 if (!about) throw new Error('portfolio-content/about/index.md is missing');
-const { title, headshot, headshot_alt, experience, education, exhibitions = [] } = about.data;
+const { title, headshot, headshot_alt, experience, education, exhibitions } = about.data;
 // The bio is the Markdown body, less its <!-- layout --> note.
 const bio = (about.rendered?.html ?? '').replace(/<!--[\s\S]*?-->\s*/g, '');
 if (!bio.trim()) throw new Error('portfolio-content/about/index.md has no bio');
@@ -27,7 +27,6 @@ const educationEntries = education.map(({ qualification, institution, years }) =
 	org: institution,
 	dates: years,
 }));
-const exhibitionEntries = exhibitions.map(({ title, venue, year }) => ({ title, org: venue, dates: String(year) }));
 ---
 
 <section id="about" class="about grid-12" aria-labelledby="about-heading">
@@ -37,7 +36,7 @@ const exhibitionEntries = exhibitions.map(({ title, venue, year }) => ({ title, 
 	<div class="about__lists">
 		<ExperienceList heading="Experience" entries={experienceEntries} />
 		<ExperienceList heading="Education" entries={educationEntries} />
-		{exhibitionEntries.length > 0 && <ExperienceList heading="Exhibitions" entries={exhibitionEntries} />}
+		{exhibitions && <ExperienceList heading="Exhibitions" entries={[{ title: exhibitions.years }]} />}
 	</div>
 </section>
 

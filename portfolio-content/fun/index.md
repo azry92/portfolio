@@ -5,23 +5,23 @@ intro: "Posters and artwork from client campaigns, concept briefs and my own pra
 items:
   - image: ./images/error404-dream-not-found.jpg
     title: Error404 Dream Not Found
-    group: Exhibition · RIUH 2025
+    group: Exhibitions
     alt: Painted portrait of a bald man in orange-brown tones with a green collar, a thick red band painted across his eyes, on a white ground with "I just want to see, see my dreams" handwritten around his head
   - image: ./images/anda-hebat.jpg
     title: Anda Hebat
-    group: Exhibition · RIUH 2025
+    group: Exhibitions
     alt: Marker and paint drawing on white board of a man in a yellow shirt and tie, arms raised with the wrists joined by a stitched line, a wide red-lipped, gap-toothed mouth, beside the words "Damn, you da man" and "Best worker"
   - image: ./images/dont-worry.avif
     title: Dont Worry
-    group: Exhibition · Night Shift 2024
+    group: Exhibitions
     alt: Red illustration with a small figure held up in the centre
   - image: ./images/senyum.avif
     title: Senyum
-    group: Exhibition · Night Shift 2024
+    group: Exhibitions
     alt: Digital crayon drawing of a scribbled, patchwork-coloured face forced into a wide grin by a white stick at the corner of its mouth, set in a yellow beam on deep indigo with the words "Sudah sudah lama ku menahan sakit" scrawled around it
   - image: ./images/suram.avif
     title: Suram
-    group: Exhibition · Night Shift 2024
+    group: Exhibitions
     alt: White scratchy line drawing on black of a wide-eyed, grimacing man in front of a perspective grid, with "Penat", "Duit" and "RM" scrawled around his head
   - image: ./images/a-personal-goal.avif
     title: A Personal Goal

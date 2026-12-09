@@ -12,7 +12,7 @@ paths:
 Spec for `/fun`: a gallery of one wall, one label and an index. Global rules are in the root `CLAUDE.md`; buttons and widths in `layout.md`.
 
 ## Content
-- `fun/index.md` lists pieces grouped by `group`, groups in this order: Exhibition (newest first), Personal, Typography, Cover art, Concept, Client campaign. Order inside a group is the author's. The index takes groups in first-appearance order, so the file order is the page order.
+- `fun/index.md` lists pieces grouped by `group`, groups in this order: Exhibitions, Personal, Typography, Cover art, Concept, Client campaign. Order inside a group is the author's. The index takes groups in first-appearance order, so the file order is the page order.
 - `year` is optional and shows after the group: "Personal, 2024".
 - **Address**: each piece's hash is its image file name without the extension (`./images/saloma.avif` → `/fun#saloma`). It is read from the raw frontmatter path in `content.config.ts`, because the built file name carries Astro's content hash. Renaming an image file changes a shared link; rename deliberately. Two pieces with one file name fail the build, naming both.
 

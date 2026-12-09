@@ -25,7 +25,7 @@ Personal portfolio for "Product Designer, Web & E-commerce | Shopify Design & Bu
 - `/other-works`: short index listing Atlas IHU and MBFW as cards. Built in the Other Works session.
 - `/other-works/[slug]`: MBFW, Atlas IHU Theme.
 - `/fun`: gallery: one piece on the wall with its label (counter, title, group and year, Previous/Next/Shuffle), an index of thumbnails by group below; each piece has its own hash. Spec: `.claude/rules/fun.md`.
-- `/404`: "Page not found" with the way back to the work, beside the "Error404 Dream Not Found" painting (RIUH 2025), a fixed figure read from the Fun content.
+- `/404`: "Page not found" with the way back to the work, beside the "Error404 Dream Not Found" painting, a fixed figure read from the Fun content, captioned with its title and group ("Exhibitions").
 - CV PDF download. There is no Lab page: Lab is a home section only, reached by `/#lab`, and it is not in the nav. There is no About page: About is a section on home, reached by `/#about`, listing Experience, Education and Exhibitions. The header nav (Work, About, Other Works, Fun, Contact, CV) is sticky on every page, home included; the footer nav repeats it.
 
 ## Rules

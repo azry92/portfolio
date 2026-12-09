@@ -1,7 +1,7 @@
 ---
 // Vercel serves dist/404.html, with a 404 status, for any path the static build doesn't have.
 // The painting is the "Error404 Dream Not Found" item on the Fun page, so its image and
-// alt have one source.
+// alt have one source; the caption shows its title and group ("Exhibitions").
 import { getEntry } from 'astro:content';
 import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -10,8 +10,6 @@ const fun = await getEntry('fun', 'index');
 if (!fun) throw new Error('portfolio-content/fun/index.md is missing');
 const piece = fun.data.items.find((item) => item.title === 'Error404 Dream Not Found');
 if (!piece) throw new Error('The Fun page has no "Error404 Dream Not Found" item for the 404 page');
-// "Exhibition · RIUH 2025" → "RIUH 2025"; a group without a source shows whole.
-const source = piece.group.split(' · ').at(-1);
 
 // Stacked, the painting is at most 480px (or half the viewport) tall inside the 24px
 // gutters. From 900px it sits in columns 7 to 12 of the frame (48px gutters, 100px from
@@ -40,7 +38,7 @@ const sizes = [
 			<figcaption class="not-found__caption">
 				<span class="not-found__piece">{piece.title}</span>
 				<span class="visually-hidden">, </span>
-				<span class="not-found__source">{source}</span>
+				<span class="not-found__group">{piece.group}</span>
 			</figcaption>
 		</figure>
 		<div class="not-found__back">
@@ -87,7 +85,7 @@ const sizes = [
 		line-height: var(--leading-heading);
 	}
 
-	.not-found__source {
+	.not-found__group {
 		color: var(--color-text-muted);
 		font-size: var(--text-14);
 	}
