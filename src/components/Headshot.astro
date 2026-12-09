@@ -2,6 +2,7 @@
 // The About portrait: square, square corners, no caption (the alt says who it is).
 // The srcset stops at 600w, the source's width, so nothing is upscaled.
 import { Picture } from 'astro:assets';
+import { pictureFormats } from '../lib/pictureFormats';
 import type { ImageMetadata } from 'astro';
 
 interface Props {
@@ -27,7 +28,7 @@ const sizes = [
 	<Picture
 		src={image}
 		alt={alt}
-		formats={['avif', 'webp']}
+		{...pictureFormats}
 		widths={widths.length ? widths : [image.width]}
 		sizes={sizes}
 		loading="lazy"

@@ -8,6 +8,7 @@
 // By default the cover goes in unframed, since it carries its own mockup. With a `hero`
 // field the image sits in a browser or phone frame.
 import { Picture } from 'astro:assets';
+import { pictureFormats } from '../lib/pictureFormats';
 import type { CollectionEntry } from 'astro:content';
 import BrowserFrame from './BrowserFrame.astro';
 import CaseStudyGlance from './CaseStudyGlance.astro';
@@ -58,7 +59,7 @@ const { title, subtitle, glance, client, role, team, timeline, platform, tools, 
 					<Picture
 						src={cover}
 						alt={cover_alt}
-						formats={['avif', 'webp']}
+						{...pictureFormats}
 						widths={[480, 720, 960, 1440, 1920].filter((w) => w <= cover.width)}
 						sizes="(min-width: 1800px) 788px, (min-width: 1200px) 45vw, 100vw"
 						loading="eager"

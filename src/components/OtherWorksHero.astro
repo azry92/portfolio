@@ -6,6 +6,7 @@
 // a text link (MBFW).
 // Below 600px the cover sits under the title, so the first screen shows the work.
 import { Picture } from 'astro:assets';
+import { pictureFormats } from '../lib/pictureFormats';
 import type { CollectionEntry } from 'astro:content';
 import CaseStudyMeta from './CaseStudyMeta.astro';
 import Prose from './Prose.astro';
@@ -34,7 +35,7 @@ const { title, client, project, role, team, timeline, platform, tools, live_url,
 					<Picture
 						src={cover}
 						alt={cover_alt}
-						formats={['avif', 'webp']}
+						{...pictureFormats}
 						widths={[480, 720, 960, 1400].filter((w) => w <= cover.width)}
 						sizes="(min-width: 1200px) 60vw, 100vw"
 						loading="eager"
@@ -47,7 +48,7 @@ const { title, client, project, role, team, timeline, platform, tools, live_url,
 						class="ow-hero__mockup"
 						src={cover}
 						alt={cover_alt}
-						formats={['avif', 'webp']}
+						{...pictureFormats}
 						widths={[480, 720, 960, 1440, 1920].filter((w) => w <= cover.width)}
 						sizes="(min-width: 1200px) 1000px, 100vw"
 						loading="eager"

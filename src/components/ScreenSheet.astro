@@ -3,6 +3,7 @@
 // body: stacked on small screens, tagline left and body right from 768px.
 // `bleed` runs the image out to the screen edges, unframed.
 import { Picture } from 'astro:assets';
+import { pictureFormats } from '../lib/pictureFormats';
 import CaseStudyBlocks from './CaseStudyBlocks.astro';
 import DisplayFrame from './DisplayFrame.astro';
 import ZoomLink from './ZoomLink.astro';
@@ -21,7 +22,6 @@ const { figure, frame, bleed = false, blocks } = Astro.props;
 const { image, alt, caption, zoomCaption } = figure;
 const widths = [480, 960, 1440, 1920].filter((w) => w <= image.width);
 const sizes = bleed ? '100vw' : '(min-width: 1800px) 1600px, 100vw';
-const formats: ('avif' | 'webp')[] = ['avif', 'webp'];
 ---
 
 <div class:list={['sheet', { 'sheet--bleed': bleed }]}>
@@ -31,12 +31,12 @@ const formats: ('avif' | 'webp')[] = ['avif', 'webp'];
 				frame === 'display' ? (
 					<DisplayFrame>
 						<ZoomLink image={image} caption={zoomCaption}>
-							<Picture src={image} alt={alt} formats={formats} widths={widths} sizes={sizes} />
+							<Picture src={image} alt={alt} {...pictureFormats} widths={widths} sizes={sizes} />
 						</ZoomLink>
 					</DisplayFrame>
 				) : (
 					<ZoomLink image={image} caption={zoomCaption}>
-						<Picture class="sheet__image" src={image} alt={alt} formats={formats} widths={widths} sizes={sizes} />
+						<Picture class="sheet__image" src={image} alt={alt} {...pictureFormats} widths={widths} sizes={sizes} />
 					</ZoomLink>
 				)
 			}

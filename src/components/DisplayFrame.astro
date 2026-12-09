@@ -4,6 +4,7 @@
 // The screenshot spans the screen width exactly; the frame takes its height.
 // All geometry scales with the frame's width.
 import { Picture } from 'astro:assets';
+import { pictureFormats } from '../lib/pictureFormats';
 import type { ImageMetadata } from 'astro';
 
 interface Props {
@@ -41,7 +42,7 @@ const hasSlot = Astro.slots.has('default');
 						<Picture
 							src={src}
 							alt={alt}
-							formats={['avif', 'webp']}
+							{...pictureFormats}
 							widths={widths.filter((w) => w <= src.width)}
 							sizes={sizes}
 							loading={loading}

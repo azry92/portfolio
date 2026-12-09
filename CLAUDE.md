@@ -6,7 +6,7 @@ Personal portfolio for "Product Designer, Web & E-commerce | Shopify Design & Bu
 - Astro + TypeScript, static output.
 - Plain CSS with custom properties. Tokens live in `src/styles/tokens.css`, generated from `portfolio-content/tokens.md`. No Tailwind, no UI kits.
 - Content collections for case studies, other works and fun. Loaded from `portfolio-content/` via glob loaders in `src/content.config.ts`; the folder name is the slug.
-- Images through `astro:assets` (`<Image>`/`<Picture>`), AVIF/WebP with responsive `srcset`.
+- Images through `astro:assets` (`<Image>`/`<Picture>`), AVIF with a WebP fallback and responsive `srcset`: every `<Picture>` spreads `pictureFormats` (`src/lib/pictureFormats.ts`), so no PNG or JPG variants are built.
 - Deploy: Vercel, auto-deploy from `main`.
 
 ## Source of truth
