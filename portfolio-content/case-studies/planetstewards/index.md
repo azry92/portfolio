@@ -5,9 +5,10 @@ subtitle: "An academic space-governance project that needed people in its pictur
 glance:
   problem: "The imagery showed no human activity."
   did: "Co-designed the identity, site and motion piece."
+  figure: "1,679"
   outcome: "1,679 visitors; 61% of sessions from abroad."
 role: "Product Designer"
-card_line: "Identity and website for a Utrecht University project"
+card_meta: "Identity and website, 2024"
 client: "Utrecht University"
 team: "September Khu, Project Coordinator"
 timeline: "Apr 2024 – Jul 2024"
@@ -18,6 +19,8 @@ order: 3
 accent: "#003399"
 cover: ./images/hero-case-study.png
 cover_alt: "PLANETSTEWARDS homepage on desktop, with the wordmark over a space scene of Earth, the Moon and Mars"
+card_cover: ./images/card-cover.jpg
+card_cover_alt: "PLANETSTEWARDS wordmark and tagline over a space scene of Earth, the Sun and Mars"
 og_focus: { y: 0.528 }
 hero:
   frame: browser

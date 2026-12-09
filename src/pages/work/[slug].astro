@@ -35,7 +35,7 @@ if (overview?.layout?.kind !== 'hero') {
 // The glance outcome links to the chapter with the stat cards (Results, or AT's "Measured since launch").
 const resultsId = sections.find((section) => section.layout?.kind === 'stats')?.id;
 
-// The project accent marks the section labels; red stays the site's one accent.
+// The project accent colours the table and menu tree rules; red stays the site's one accent.
 const accentStyle = accent ? `--accent: ${accent}` : undefined;
 const og = ogImageFor(entry.id, entry.data.cover_alt);
 ---

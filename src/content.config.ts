@@ -31,7 +31,20 @@ const workBase = ({ image }: SchemaContext) =>
 				y: z.number().min(0).max(1).default(0.5),
 			})
 			.default({ x: 0.5, y: 0.5 }),
+		/** The card crop's horizontal position (CSS object-position x): "0%" keeps the left edge, "50%" the centre. The top is never cropped. */
+		cover_focus: z
+			.string()
+			.regex(/^(100|[1-9]?\d)%$/)
+			.default('0%'),
+		/** Replaces the hero screenshot (or `cover`) as the card's source image; needs `card_cover_alt`. */
+		card_cover: image().optional(),
+		card_cover_alt: z.string().min(1).optional(),
 	});
+
+// A card_cover needs its alt text. Applied after .extend, since zod 4 won't extend a refined object.
+const cardCoverHasAlt = (data: { card_cover?: unknown; card_cover_alt?: string }) =>
+	!data.card_cover || !!data.card_cover_alt;
+const cardCoverAltIssue = { message: 'card_cover needs card_cover_alt', path: ['card_cover_alt'] };
 
 const caseStudies = defineCollection({
 	loader: projectLoader('./portfolio-content/case-studies'),
@@ -48,16 +61,22 @@ const caseStudies = defineCollection({
 				.regex(/^#[0-9a-f]{6}$/i)
 				.optional(),
 			/** One line each, shown under the title for a reader skimming to the outcome. */
-		glance: z
-			.object({
-				problem: z.string().min(1),
-				did: z.string().min(1),
-				outcome: z.string().min(1),
-			})
-			.optional(),
-		/** One short line under the name on the home card, on touch screens. Without it the card shows the name only. */
-		card_line: z.string().min(1).optional(),
-		/** Draw the hero image in a device frame instead of the unframed cover mockup. */
+			glance: z
+				.object({
+					problem: z.string().min(1),
+					did: z.string().min(1),
+					/** The outcome's leading number, set large on the home card ("1,200+"). */
+					figure: z.string().min(1).optional(),
+					outcome: z.string().min(1),
+				})
+				.refine((glance) => !glance.figure || glance.outcome.startsWith(glance.figure), {
+					message: 'glance.outcome must start with glance.figure',
+					path: ['figure'],
+				})
+				.optional(),
+			/** The home card's meta line under the name: kind, year ("Shopify store, 2026"). */
+			card_meta: z.string().min(1).optional(),
+			/** The case study hero's device frame and screenshot. A browser hero is also the home card cover; a phone hero is not (the card uses `cover`). */
 			hero: z
 				.object({
 					frame: z.enum(['browser', 'phone']),
@@ -65,7 +84,8 @@ const caseStudies = defineCollection({
 					alt: z.string().min(1),
 				})
 				.optional(),
-		}),
+			})
+			.refine(cardCoverHasAlt, cardCoverAltIssue),
 });
 
 const otherWorks = defineCollection({
@@ -76,7 +96,8 @@ const otherWorks = defineCollection({
 			project: z.string().optional(),
 			client: z.string().optional(),
 			type: z.string().optional(),
-		}),
+			})
+			.refine(cardCoverHasAlt, cardCoverAltIssue),
 });
 
 // The Fun page: its own copy and one list of artwork, shuffled on the page, in the frontmatter of fun/index.md.

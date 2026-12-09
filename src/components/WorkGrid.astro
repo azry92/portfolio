@@ -72,16 +72,25 @@ const caseStudies = (await getCollection('caseStudies')).sort((a, b) => a.data.o
 			padding-block-start: var(--space-64);
 		}
 
+		/* No row gap: the cards' own margins space their four shared rows. */
 		.work__cases {
 			display: grid;
 			grid-template-columns: repeat(3, minmax(0, 1fr));
-			gap: var(--gutter);
+			gap: 0 var(--gutter);
 		}
 
 		.work__cases > li + li {
 			margin-block-start: 0;
 			padding-block-start: 0;
 			border: 0;
+		}
+
+		/* Each card's cover, name, meta and outcome share row tracks across the row (like
+		   Lab), so the figures line up when a name or meta line runs longer. */
+		.work__cases > li {
+			display: grid;
+			grid-row: span 4;
+			grid-template-rows: subgrid;
 		}
 
 		.work__more :global(.short-card) {

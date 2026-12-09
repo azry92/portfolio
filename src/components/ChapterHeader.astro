@@ -1,5 +1,5 @@
 ---
-// A case study chapter's opening: its number (from order, with the project's accent square),
+// A case study chapter's opening: its number (from order),
 // the h2, and the optional one-line subhead under it, a paragraph rather than a heading.
 import SectionLabel from './SectionLabel.astro';
 
@@ -18,7 +18,7 @@ const { number, id, heading, subhead, small = false, class: className } = Astro.
 ---
 
 <div class:list={['chapter-header', className]}>
-	<SectionLabel number={number} marker="var(--accent)" />
+	<SectionLabel number={number} />
 	<h2 id={id} class:list={['chapter-header__title', { 'chapter-header__title--small': small }]}>{heading}</h2>
 	{subhead && <p class="subhead" set:html={subhead} />}
 </div>

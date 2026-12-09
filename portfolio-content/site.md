@@ -32,9 +32,9 @@ nav:
 - From 1200px, three zones: labels in columns 1 to 3 at the bottom, the claim above them under AZRY; the panel in columns 4 to 8, starting under the middle of ISMAIL so both lines cross it, as tall as the first screen allows; the intro in columns 10 to 12, bottom-aligned with the panel. Column 9 stays empty.
 ### 2. Work (id="work")
 - A hairline across the content width, then the label "01 / Selected work" (SectionLabel) as the h2.
-- Case study cards in frontmatter `order`: AT Auto Shoppe, Precious Wedding, PLANETSTEWARDS. Each comes from WorkCover: a square tile on the page cream with a 1px hairline border, the hero screenshot's frame rising from the bottom edge, no colour fill and no shadow.
-  - Below 600px: one row per case study, cover about 40% on the left, name and card line on the right, hairlines between rows.
-  - 600px to 899px: the three cards in one row.
+- Case study cards in frontmatter `order`: AT Auto Shoppe, Precious Wedding, PLANETSTEWARDS. Each comes from WorkCover: one screenshot cropped to 4:3 from the top, full bleed, with no device frame, border, fill or shadow. Under it, the name, a muted meta line (kind, year) and the outcome, its figure large.
+  - Below 600px: one row per case study, cover about 40% on the left, name, meta line and outcome on the right, hairlines between rows.
+  - 600px to 899px: the three cards in one row, their names, meta lines and figures level.
   - From 900px: four of the twelve columns each.
 - Under the cards, Other Works (/other-works) and Fun (/fun) as text links with an arrow, one per row, each with a hairline above. From 900px they sit in columns 5 to 12.
 ### 3. Lab (id="lab")

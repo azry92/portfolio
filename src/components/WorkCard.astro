@@ -1,10 +1,11 @@
 ---
-// One case study on the home grid: its cover, then the project name, card line and
-// outcome as plain text. Below 600px the card is a row (cover left, text right); from
-// 600px the text sits under the cover. The link's name is its visible text, starting with
-// the project name (WCAG 2.5.3); the cover is hidden from assistive tech, and the summary,
-// not shown, is the description, kept outside the link (hidden) so it stays out of the name.
-// WorkGrid's list item holds both.
+// One case study on the home grid: its cover, then the project name, the meta line (kind,
+// year) and the outcome set as type, its leading figure large like the Lab build time.
+// Below 600px the card is a row (cover left, text right); from 600px the text sits under the
+// cover, on rows WorkGrid shares across the cards so the figures line up. The link's name is
+// its visible text, starting with the project name (WCAG 2.5.3); the cover is hidden from
+// assistive tech, and the summary, not shown, is the description, kept outside the link
+// (hidden) so it stays out of the name. WorkGrid's list item holds both.
 import type { CollectionEntry } from 'astro:content';
 import WorkCover from './WorkCover.astro';
 
@@ -13,21 +14,27 @@ interface Props {
 }
 
 const { entry } = Astro.props;
-const { title, summary, card_line, glance } = entry.data;
+const { title, summary, card_meta, glance } = entry.data;
 const outcome = glance?.outcome;
 const id = `work-card-${entry.id}`;
+
+// The schema makes the outcome start with its figure. The rest drops the figure and any
+// separator after it ("1,679 visitors" → "visitors"); without a figure the outcome stays whole.
+const figure = glance?.figure && outcome?.startsWith(glance.figure) ? glance.figure : undefined;
+const rest = figure && outcome ? outcome.slice(figure.length).replace(/^[\s:,\-–—]+/, '') : outcome;
 ---
 
 <a class="work-card" href={`/work/${entry.id}`} aria-describedby={`${id}-summary`}>
 	<WorkCover data={entry.data} decorative />
 	<div class="work-card__text">
 		<h3 class="work-card__title">{title}</h3>
-		{card_line && <p class="work-card__line">{card_line}</p>}
+		{card_meta && <p class="work-card__meta">{card_meta}</p>}
 		{
 			outcome && (
 				<p class="work-card__outcome">
-					<span class="work-card__outcome-label">Outcome</span>
-					{outcome}
+					{figure && <span class="work-card__figure">{figure}</span>}
+					{figure && ' '}
+					{rest}
 				</p>
 			)
 		}
@@ -49,6 +56,7 @@ const id = `work-card-${entry.id}`;
 	.work-card__text {
 		display: grid;
 		gap: var(--space-4);
+		align-content: start;
 		min-inline-size: 0;
 	}
 
@@ -61,45 +69,58 @@ const id = `work-card-${entry.id}`;
 		overflow-wrap: break-word;
 	}
 
-	.work-card__line {
+	.work-card__meta {
 		color: var(--color-text-muted);
 		font-size: var(--text-14);
 		line-height: var(--leading-heading);
 	}
 
-	/* The label stacks above the outcome so the line gets the column's full width. One
-	   accent square is the card's only colour. */
+	/* The outcome as type: the figure on its own line, then the rest in body colour. At most
+	   two lines of the rest at 360px. */
 	.work-card__outcome {
-		margin-block-start: var(--space-4);
+		margin-block-start: var(--space-8);
 		font-size: var(--text-14);
 		line-height: var(--leading-heading);
 	}
 
-	.work-card__outcome-label {
+	.work-card__figure {
 		display: block;
 		margin-block-end: var(--space-4);
-		color: var(--color-text-muted);
-		font-size: var(--text-12);
-		font-weight: var(--weight-semibold);
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
+		font-family: var(--font-display);
+		font-size: var(--text-32);
+		font-weight: var(--weight-bold);
+		line-height: 1;
 	}
 
-	.work-card__outcome-label::before {
-		content: '';
-		display: inline-block;
-		inline-size: 0.5rem;
-		block-size: 0.5rem;
-		margin-inline-end: 0.375rem;
-		vertical-align: 0.05em;
-		background-color: var(--color-accent);
-	}
-
+	/* From 600px the cover, name, meta and outcome sit on the four rows the list item
+	   shares with the other cards (WorkGrid), so they line up across the row. */
 	@media (min-width: 600px) {
 		.work-card {
+			grid-row: span 4;
+			grid-template-rows: subgrid;
 			grid-template-columns: minmax(0, 1fr);
-			gap: var(--space-12);
-			align-content: start;
+			gap: 0;
+			align-items: start;
+		}
+
+		.work-card__text {
+			grid-row: span 3;
+			grid-template-rows: subgrid;
+			gap: 0;
+		}
+
+		.work-card__title {
+			margin-block-start: var(--space-12);
+		}
+
+		.work-card__meta {
+			margin-block-start: var(--space-4);
+		}
+
+		/* Row 3 even when a card has no meta line, so its figure stays in line. */
+		.work-card__outcome {
+			grid-row: 3;
+			margin-block-start: var(--space-16);
 		}
 	}
 
@@ -107,10 +128,14 @@ const id = `work-card-${entry.id}`;
 		.work-card__title {
 			font-size: var(--text-18);
 		}
+
+		.work-card__outcome {
+			font-size: var(--text-16);
+		}
 	}
 
-	/* Hover underlines the name and, where motion is welcome, lifts the frame. Touch
-	   screens get neither. */
+	/* The name underlines on hover (pointer screens only) and on keyboard focus, beside the
+	   global focus outline. */
 	@media (hover: hover) {
 		.work-card:hover .work-card__title {
 			text-decoration: underline;
@@ -118,9 +143,8 @@ const id = `work-card-${entry.id}`;
 		}
 	}
 
-	@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-		.work-card:hover :global(.work-cover > *) {
-			transform: translateY(calc(var(--space-4) * -1.5));
-		}
+	.work-card:focus-visible .work-card__title {
+		text-decoration: underline;
+		text-underline-offset: 0.15em;
 	}
 </style>

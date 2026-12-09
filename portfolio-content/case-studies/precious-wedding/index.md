@@ -5,9 +5,10 @@ subtitle: "Wedding fair pages that turned clicks into conversations."
 glance:
   problem: "Every fair page started from scratch."
   did: "Built a reusable Wix kit, WhatsApp first."
+  figure: "82"
   outcome: "82 RSVPs for Fair 4.0."
 role: "Marketing Executive (Web & Design)"
-card_line: "Wix fair pages for a bridal studio"
+card_meta: "Wix landing pages, 2024–25"
 team: "With the marketing team"
 timeline: "May 2024 – Jul 2025"
 platform: "Wix"
@@ -16,6 +17,8 @@ live_url: "https://www.theprecious.com.my/"
 order: 2
 cover: ./images/page-hero-aesthetic.png
 cover_alt: "Precious Wedding fair landing page with full-bleed couple photography and a Chat with us button"
+card_cover: ./images/card-cover.jpg
+card_cover_alt: "Precious Wedding site on a phone against a yellow backdrop, opening on a photo of a couple and the line We're ready to make memories with you"
 og_focus: { y: 0.52 }
 accent: "#911421"
 hero:

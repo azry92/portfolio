@@ -1,19 +1,18 @@
 ---
-// A project's card cover, drawn from its frontmatter: a square, hairline-bordered tile on
-// the page cream, with the hero screenshot in its browser or phone frame rising from the
-// bottom edge. One recipe for every project, case study or other work. Without a `hero`, the
-// cover image fills the tile.
+// A project's card cover, drawn from its frontmatter: one screenshot cropped to 4:3 from
+// the top, full bleed, with no frame, border or radius. One recipe for every project, case
+// study or other work. The source is `card_cover` when set, otherwise the browser hero's
+// screenshot when there is one, otherwise `cover` (a phone screenshot is too narrow to fill
+// a landscape crop). `cover_focus` sets the crop's horizontal position.
 import { Picture } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
-import BrowserFrame from './BrowserFrame.astro';
-import PhoneFrame from './PhoneFrame.astro';
 
 type Data = CollectionEntry<'caseStudies'>['data'] | CollectionEntry<'otherWorks'>['data'];
 
 interface Props {
 	data: Data;
-	/** Sizes for a cover that fills the tile; the home grid's by default (a third of the
-	    full-width row from 600px). */
+	/** Sizes for the cover; the home grid's by default (about 40% of the row below 600px, a
+	    third of it from 600px). */
 	sizes?: string;
 	/** Eager for a cover that's the page's largest image (the first on the Other Works index). */
 	priority?: boolean;
@@ -27,87 +26,44 @@ const {
 	priority = false,
 	decorative = false,
 } = Astro.props;
-const { cover, cover_alt } = data;
 const hero = 'hero' in data ? data.hero : undefined;
-const kind = hero ? hero.frame : 'plain';
+const browserHero = hero?.frame === 'browser' ? hero : undefined;
+const src = data.card_cover ?? browserHero?.image ?? data.cover;
+const alt = data.card_cover
+	? data.card_cover_alt!
+	: browserHero
+		? browserHero.alt
+		: data.cover_alt;
 ---
 
-<div class:list={['work-cover', `work-cover--${kind}`]} aria-hidden={decorative ? 'true' : undefined}>
-	{
-		hero?.frame === 'browser' && (
-			<BrowserFrame
-				src={hero.image}
-				alt={hero.alt}
-				widths={[240, 400, 600, 800, 1200]}
-				sizes="(min-width: 600px) 27vw, 34vw"
-			/>
-		)
-	}
-	{
-		hero?.frame === 'phone' && (
-			<PhoneFrame
-				src={hero.image}
-				alt={hero.alt}
-				widths={[240, 360, 540, 720]}
-				sizes="(min-width: 600px) 15vw, 18vw"
-			/>
-		)
-	}
-	{
-		!hero && (
-			<Picture
-				src={cover}
-				alt={cover_alt}
-				formats={['avif', 'webp']}
-				widths={[240, 400, 600, 800, 1200].filter((w) => w <= cover.width)}
-				sizes={sizes}
-				loading={priority ? 'eager' : 'lazy'}
-				fetchpriority={priority ? 'high' : undefined}
-			/>
-		)
-	}
+<div class="work-cover" style={`--cover-x: ${data.cover_focus}`} aria-hidden={decorative ? 'true' : undefined}>
+	<Picture
+		src={src}
+		alt={alt}
+		formats={['avif', 'webp']}
+		widths={[240, 400, 600, 800, 1200].filter((w) => w <= src.width)}
+		sizes={sizes}
+		loading={priority ? 'eager' : 'lazy'}
+		fetchpriority={priority ? 'high' : undefined}
+	/>
 </div>
 
 <style>
-	/* 6:5 keeps the cards, from 1200px, starting level with the about paragraph while
-	   Other Works and Fun still end level with the footer line. */
 	.work-cover {
-		display: grid;
-		align-content: end;
-		justify-items: center;
 		overflow: hidden;
-		aspect-ratio: 6 / 5;
-		border: var(--rule);
+		aspect-ratio: 4 / 3;
 	}
 
-	/* Frames keep their full width; the tile edge clips them at the bottom only. */
-	.work-cover--browser :global(.browser) {
-		inline-size: 84%;
-		margin-block-end: -12%;
-	}
-
-	.work-cover--phone :global(.phone) {
-		inline-size: 46%;
-		margin-block-end: -34%;
-	}
-
-	.work-cover--plain {
-		align-content: stretch;
-	}
-
-	.work-cover--plain :global(picture) {
+	.work-cover :global(picture) {
 		display: block;
+		block-size: 100%;
 	}
 
-	.work-cover--plain :global(img) {
+	.work-cover :global(img) {
+		display: block;
 		inline-size: 100%;
 		block-size: 100%;
 		object-fit: cover;
-	}
-
-	@media (prefers-reduced-motion: no-preference) {
-		.work-cover > :global(*) {
-			transition: transform 200ms ease-out;
-		}
+		object-position: var(--cover-x, 0%) top;
 	}
 </style>

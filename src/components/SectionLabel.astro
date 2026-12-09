@@ -1,25 +1,22 @@
 ---
 // The numbered label over a section heading: "02 / Process". Pages pass the number from
-// the section's position, never a hand-typed one. With `marker`, a small square in that
-// colour sits before it (the case study's project accent). Without `label` (a section whose
-// heading would only repeat it) it shows the number alone and is hidden from screen readers.
+// the section's position, never a hand-typed one. Without `label` (a section whose heading
+// would only repeat it) it shows the number alone and is hidden from screen readers.
 // With `as="h2"` the label is the section heading: screen readers hear the label, not the number.
 interface Props {
 	number: number;
 	label?: string;
-	marker?: string;
 	as?: 'p' | 'h2';
 	id?: string;
 	class?: string;
 }
 
-const { number, label, marker, as: Tag = 'p', id, class: className } = Astro.props;
+const { number, label, as: Tag = 'p', id, class: className } = Astro.props;
 const index = String(number).padStart(2, '0');
 const isHeading = Tag === 'h2' && label;
 ---
 
 <Tag id={id} class:list={['section-label', className]} aria-hidden={label ? undefined : 'true'}>
-	{marker && <span class="section-label__marker" style={`--marker: ${marker}`} aria-hidden="true"></span>}
 	{
 		isHeading ? (
 			<span>
@@ -31,12 +28,3 @@ const isHeading = Tag === 'h2' && label;
 		)
 	}
 </Tag>
-
-<style>
-	.section-label__marker {
-		flex: none;
-		inline-size: 0.625rem;
-		block-size: 0.625rem;
-		background-color: var(--marker);
-	}
-</style>

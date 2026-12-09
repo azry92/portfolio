@@ -5,9 +5,10 @@ summary: "A Shopify store for a 4x4 parts dealer, built around vehicle-first sea
 glance:
   problem: "No way to search by vehicle."
   did: "Built a Shopify store around a vehicle finder."
+  figure: "1,200+"
   outcome: "1,200+ non-branded Google clicks since launch."
 role: "Product design + Shopify development"
-card_line: "Shopify webstore for a 4×4 parts dealer"
+card_meta: "Shopify store, 2026"
 team: "Solo, with the sales team"
 timeline: "Feb 2026 – Present"
 platform: "Shopify"
@@ -17,6 +18,8 @@ order: 1
 accent: "#2A72BA"
 cover: ./images/page-hero.png
 cover_alt: "AT Auto Shoppe homepage with a before-and-after slider showing a modified 4X4"
+card_cover: ./images/card-cover.jpg
+card_cover_alt: "AT Auto Shoppe homepage hero: a before-and-after slider comparing a kitted-out red 4X4 with a stock one, beside the headline 4X4 Parts & Accessories Malaysia"
 og_focus: { y: 0.55 }
 hero:
   frame: browser

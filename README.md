@@ -15,7 +15,7 @@ Live: https://ismailazry.com
 ## Notable pieces
 
 - **Device frames** (`PhoneFrame`, `BrowserFrame`, `DisplayFrame`): drawn in CSS, never images. The geometry scales with the frame's width, and a screenshot fills the screen width exactly, clipped only at the bottom.
-- **WorkCover**: one recipe for every project card. The project's accent colour is the backdrop, with its hero screenshot in a browser or phone frame rising from the bottom edge.
+- **WorkCover**: one recipe for every project card: a single screenshot cropped to 4:3 from the top, with no frame or border. On home, the card under it sets the outcome's figure large and lines the figures up across the row with subgrid.
 - **Fun shuffler** (`ArtworkShuffler`): one piece of artwork at a time, and Shuffle draws from a bag so nothing repeats until every piece has had its turn. An inline script picks the first piece before first paint. Without JavaScript, the full list shows as a grid.
 - **Scoped lightbox** (`Lightbox`, `ZoomLink`): one native `<dialog>` per page. Previous and next step through the images in the same section, or in a `data-zoom-group` when a piece should open on its own. Without JavaScript, each zoom link opens the full image.
 
