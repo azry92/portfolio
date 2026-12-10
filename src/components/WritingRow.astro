@@ -1,9 +1,11 @@
 ---
 // One post in a writing list: date, title (the link) with the dek under it, then kind and
-// topics. Stacked below 600px; date in column 1 of 4 from 600px; date 1–2, text 3–9,
-// kind and topics 10–12 from 900px.
+// topics, then the post's text-matrix mark if it has one. Stacked below 600px, where the mark
+// is hidden; date in column 1 of 4 from 600px; date 1–2, text 3–9, kind, topics and mark
+// 10–12 from 900px.
 import type { Post } from '../lib/writing';
 import { formatDate, isoDate, postHref } from '../lib/writing';
+import TextMatrix from './TextMatrix.astro';
 import WritingTopics from './WritingTopics.astro';
 
 interface Props {
@@ -20,12 +22,17 @@ const { title, dek, date, kind, topics } = post.data;
 		<h2 class="writing-row__title"><a href={postHref(post)}>{title}</a></h2>
 		<p class="writing-row__dek">{dek}</p>
 	</div>
-	<p class="writing-row__topics"><WritingTopics kind={kind} topics={topics} /></p>
+	<div class="writing-row__side">
+		<p class="writing-row__topics"><WritingTopics kind={kind} topics={topics} /></p>
+		<TextMatrix post={post} class="writing-row__mark" />
+	</div>
 </article>
 
 <style>
 	.writing-row {
 		row-gap: var(--space-8);
+		/* The mark is taller than the text; keep the title and dek together at the top. */
+		align-items: start;
 	}
 
 	.writing-row__date,
@@ -63,6 +70,19 @@ const { title, dek, date, kind, topics } = post.data;
 		max-inline-size: var(--measure);
 	}
 
+	.writing-row__side {
+		display: grid;
+		gap: var(--space-16);
+		justify-items: start;
+	}
+
+	/* Too small to read under 600px, so rows are text only there. */
+	.writing-row__side :global(.writing-row__mark) {
+		display: none;
+		inline-size: 100%;
+		max-inline-size: 8rem;
+	}
+
 	@media (min-width: 600px) {
 		.writing-row__date {
 			grid-column: 1;
@@ -71,8 +91,12 @@ const { title, dek, date, kind, topics } = post.data;
 		}
 
 		.writing-row__text,
-		.writing-row__topics {
+		.writing-row__side {
 			grid-column: 2 / -1;
+		}
+
+		.writing-row__side :global(.writing-row__mark) {
+			display: block;
 		}
 	}
 
@@ -87,10 +111,17 @@ const { title, dek, date, kind, topics } = post.data;
 			grid-row: 1;
 		}
 
-		.writing-row__topics {
+		.writing-row__side {
 			grid-column: 10 / -1;
 			grid-row: 1;
+		}
+
+		.writing-row__topics {
 			padding-block-start: 0.3em;
+		}
+
+		.writing-row__side :global(.writing-row__mark) {
+			max-inline-size: 10rem;
 		}
 	}
 </style>

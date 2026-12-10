@@ -1,18 +1,12 @@
 // Social preview crops for case studies and other works: each cover cut to 1200×630
 // (1.91:1) around its focal point, so the device frame or main subject stays whole.
 // Build-time only (the /og/[slug].jpg endpoint); the page images are untouched.
-import { readFile } from 'node:fs/promises';
-import { dirname, resolve } from 'node:path';
 import sharp from 'sharp';
+import { frontmatterImagePath } from './frontmatter-image';
 import { OG_HEIGHT, OG_WIDTH } from './og';
 
 /** The cover's file on disk, read from the entry's own frontmatter; the collection only hands over the processed image. */
-export async function coverPath(markdownPath: string): Promise<string> {
-	const markdown = await readFile(markdownPath, 'utf8');
-	const cover = /^cover:\s*["']?([^"'\n]+?)["']?\s*$/m.exec(markdown)?.[1];
-	if (!cover) throw new Error(`${markdownPath}: no cover in the frontmatter`);
-	return resolve(dirname(markdownPath), cover);
-}
+export const coverPath = (markdownPath: string) => frontmatterImagePath(markdownPath, 'cover');
 
 /**
  * The largest 1.91:1 window that fits the image, centred on the focal point (fractions of
