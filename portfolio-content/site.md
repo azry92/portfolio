@@ -23,8 +23,8 @@ nav:
   - Contrast: the name (black, 14.9:1) and the claim (red, 4.73:1) may cross the panel's grey but never the glyph (black on red is 3.15:1). The glyph starts 1.75em of the name's size below the top of the name, so it always clears AZRY.
   - Hover (pointer over the hero, `(hover: hover)` and no reduced motion only): the fill fades and the outline draws in with stroke-dasharray, I first and A a beat later; it runs back when the pointer leaves. CSS only. Touch, no hover and reduced motion keep the solid glyph.
   - Entrance, the only one: the panel opens upward from its bottom edge on load (clip-path, no JS, only without reduced motion). The h1 never animates.
-- Labels (Inter 600, 14px, uppercase, wide tracking, muted): "Product Designer, Web & E-commerce" (on a phone it wraps after the comma, never inside "Web & E-commerce"), then "Open to roles, Kuala Lumpur" with a small green dot (the status token) before it.
-- Intro: the about paragraph (Inter 400, 18px), then two calls to action, then the current line.
+- Labels (Hanken Grotesk 600, 14px, uppercase, wide tracking, muted): "Product Designer, Web & E-commerce" (on a phone it wraps after the comma, never inside "Web & E-commerce"), then "Open to roles, Kuala Lumpur" with a small green dot (the status token) before it.
+- Intro: the about paragraph (Hanken Grotesk 400, 18px), then two calls to action, then the current line.
   - "See the work" (accent-red pill, the only pill on the site, links to #work) and "CV" (text link, downloads the PDF). Each has a decorative ↓ after the label, hidden from screen readers.
   - Current line (14px, muted): "Currently designing and building the AT Auto Shoppe store.", with "AT Auto Shoppe store" linking to its case study.
 - Below 600px: the name, sized so ISMAIL takes 75% of the content width inside the 16px gutters (about 71px at 360, 78px at 390, 86px at 430), never touching the edge; the claim, fully clear of the panel; then a row with the labels bottom left beside a square (1:1) panel in the right half, which starts 24px under the claim; then the intro, with "See the work" as a full-width pill. At 390x660 (an iPhone with the Safari toolbar) the first line of the about shows in the first screen. From 600px nothing changes.
@@ -63,3 +63,10 @@ Product designer who designs and builds e-commerce storefronts end to end, from 
 ## Footer
 - line: "Designed and built by Ismail Azry with Astro. © 2026"
 - links: Email, LinkedIn, CV, Source code
+## Writing
+<!-- layout: /writing index, topic pages and posts. Not in the nav yet. Full spec: .claude/rules/writing.md -->
+- title: Writing
+- description: "Essays, experiments and notes by Ismail Azry on interface design, design systems and building what I design."
+- byline: "Ismail Azry, Product Designer"
+- topics: Interface, Systems, Build, Research, Craft
+- empty: "Nothing published yet. The first pieces are on their way."

@@ -1,0 +1,63 @@
+---
+// One page per topic that has at least one visible post: "Writing: Interface".
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import WritingList from '../../../components/WritingList.astro';
+import { site, writing, writingTopics } from '../../../data/site';
+import { getPosts, topicSlug } from '../../../lib/writing';
+
+export const getStaticPaths = (async () => {
+	const posts = await getPosts();
+	return writingTopics.flatMap((topic) => {
+		const tagged = posts.filter((post) => post.data.topics.includes(topic));
+		return tagged.length ? [{ params: { topic: topicSlug(topic) }, props: { topic, posts: tagged } }] : [];
+	});
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { topic, posts } = Astro.props;
+const heading = `${writing.title}: ${topic}`;
+---
+
+<BaseLayout
+	title={`${heading} | ${site.name}`}
+	description={`${topic}: essays, experiments and notes by ${site.name}.`}
+>
+	<div class="writing-topic container">
+		<div class="writing-topic__head">
+			<h1 class="writing-topic__title">{heading}</h1>
+			<a class="writing-topic__all" href="/writing">All writing</a>
+		</div>
+		<WritingList posts={posts} />
+	</div>
+</BaseLayout>
+
+<style>
+	.writing-topic {
+		display: grid;
+		gap: var(--space-32);
+		padding-block: var(--space-48) var(--space-32);
+	}
+
+	.writing-topic__head {
+		display: grid;
+		gap: var(--space-12);
+		justify-items: start;
+	}
+
+	.writing-topic__title {
+		font-size: var(--text-display);
+	}
+
+	.writing-topic__all {
+		padding-block: var(--space-8);
+		font-weight: var(--weight-semibold);
+	}
+
+	@media (min-width: 600px) {
+		.writing-topic {
+			gap: var(--space-48);
+			padding-block-start: var(--space-64);
+		}
+	}
+</style>

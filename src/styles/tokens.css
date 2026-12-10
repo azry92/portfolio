@@ -1,6 +1,6 @@
 /*
  * Design tokens. Mirrors portfolio-content/tokens.md: change both together.
- * Font families come from the Astro fonts API (--font-sora, --font-inter).
+ * Font families come from the Astro fonts API (--font-sora, --font-hanken-grotesk).
  */
 :root {
 	/* Colour */
@@ -20,7 +20,7 @@
 
 	/* Type */
 	--font-display: var(--font-sora);
-	--font-body: var(--font-inter);
+	--font-body: var(--font-hanken-grotesk);
 	--weight-light: 300;
 	--weight-regular: 400;
 	--weight-semibold: 600;
@@ -29,6 +29,7 @@
 	--text-14: 0.875rem;
 	--text-16: 1rem;
 	--text-18: 1.125rem;
+	--text-20: 1.25rem;
 	--text-24: 1.5rem;
 	--text-32: 2rem;
 	--text-40: 2.5rem;
@@ -48,6 +49,8 @@
 	--text-section: clamp(var(--text-32), 1.667rem + 1.48vw, var(--text-48));
 	--leading-body: 1.6;
 	--leading-heading: 1.15;
+	/* Running text in case studies and writing posts: 16px, 18px from 1200px. */
+	--text-reading: var(--text-16);
 
 	/* Spacing */
 	--space-4: 0.25rem;
@@ -81,10 +84,19 @@
 	--gutter-wide: 6.25rem;
 	/* Running text stays at a readable line length inside the wider frame. */
 	--measure: 68ch;
+	/* A writing post's body: about 62 characters a line of Hanken Grotesk. In em, since 1ch (the
+	   width of "0") is wider than its average character, and it scales with the reading size. */
+	--measure-text: 27em;
 }
 
 @media (min-width: 768px) {
 	:root {
 		--gutter: var(--space-24);
+	}
+}
+
+@media (min-width: 1200px) {
+	:root {
+		--text-reading: var(--text-18);
 	}
 }

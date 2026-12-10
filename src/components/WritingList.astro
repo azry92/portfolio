@@ -1,0 +1,54 @@
+---
+// A list of writing posts, newest first, hairlines between rows. Shows the empty-state
+// line when there are none.
+import type { Post } from '../lib/writing';
+import { writing } from '../data/site';
+import WritingRow from './WritingRow.astro';
+
+interface Props {
+	posts: Post[];
+}
+
+const { posts } = Astro.props;
+---
+
+{
+	posts.length ? (
+		<ul class="writing-list" role="list">
+			{posts.map((post) => (
+				<li>
+					<WritingRow post={post} />
+				</li>
+			))}
+		</ul>
+	) : (
+		<p class="writing-list__empty">{writing.empty}</p>
+	)
+}
+
+<style>
+	.writing-list {
+		display: grid;
+		padding: 0;
+		list-style: none;
+	}
+
+	/* A hairline between posts, none above the first. */
+	.writing-list > li + li {
+		margin-block-start: var(--space-24);
+		padding-block-start: var(--space-24);
+		border-block-start: var(--rule);
+	}
+
+	.writing-list__empty {
+		color: var(--color-text-muted);
+		max-inline-size: var(--measure);
+	}
+
+	@media (min-width: 600px) {
+		.writing-list > li + li {
+			margin-block-start: var(--space-32);
+			padding-block-start: var(--space-32);
+		}
+	}
+</style>

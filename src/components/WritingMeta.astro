@@ -1,0 +1,90 @@
+---
+// A post's facts as hairline rows: By, Published, Updated, Kind, Topics, Reading time.
+import type { Post } from '../lib/writing';
+import { writing } from '../data/site';
+import { formatDate, isoDate, kindLabel, topicHref } from '../lib/writing';
+
+interface Props {
+	post: Post;
+	minutes: number;
+}
+
+const { post, minutes } = Astro.props;
+const { date, updated, kind, topics } = post.data;
+---
+
+<dl class="writing-meta">
+	<div>
+		<dt>By</dt>
+		<dd>{writing.byline}</dd>
+	</div>
+	<div>
+		<dt>Published</dt>
+		<dd><time datetime={isoDate(date)}>{formatDate(date)}</time></dd>
+	</div>
+	{
+		updated && (
+			<div>
+				<dt>Updated</dt>
+				<dd>
+					<time datetime={isoDate(updated)}>{formatDate(updated)}</time>
+				</dd>
+			</div>
+		)
+	}
+	<div>
+		<dt>Kind</dt>
+		<dd>{kindLabel(kind)}</dd>
+	</div>
+	<div>
+		<dt>Topics</dt>
+		<dd>
+			{
+				topics.map((topic, i) => (
+					<>
+						<a href={topicHref(topic)}>{topic}</a>
+						{i < topics.length - 1 && ', '}
+					</>
+				))
+			}
+		</dd>
+	</div>
+	<div>
+		<dt>Reading time</dt>
+		<dd>{minutes} min</dd>
+	</div>
+</dl>
+
+<style>
+	.writing-meta {
+		font-size: var(--text-14);
+	}
+
+	.writing-meta > div {
+		display: grid;
+		grid-template-columns: minmax(0, 7.5rem) minmax(0, 1fr);
+		gap: var(--space-16);
+		padding-block: var(--space-8);
+	}
+
+	/* A hairline between rows, none above the first. */
+	.writing-meta > div + div {
+		border-block-start: var(--rule);
+	}
+
+	.writing-meta dt {
+		color: var(--color-text-muted);
+	}
+
+	.writing-meta dd {
+		font-variant-numeric: tabular-nums;
+	}
+
+	@media (min-width: 1200px) {
+		/* In its own narrow column: label over value. */
+		.writing-meta > div {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 0;
+		}
+	}
+</style>

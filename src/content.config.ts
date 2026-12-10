@@ -3,6 +3,7 @@
 import { defineCollection, type SchemaContext } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { writingKinds, writingTopics } from './data/site';
 
 const projectLoader = (base: string) =>
 	glob({
@@ -226,4 +227,30 @@ const about = defineCollection({
 		}),
 });
 
-export const collections = { caseStudies, otherWorks, fun, lab, about };
+// Writing: one folder per post, the Markdown body is the post. Read through src/lib/writing.ts,
+// which drops drafts from production; never call getCollection('writing') directly.
+const writing = defineCollection({
+	loader: projectLoader('./portfolio-content/writing'),
+	schema: ({ image }) =>
+		z
+			.object({
+				title: z.string().min(1),
+				/** One line under the h1, in the rows and the meta description. */
+				dek: z.string().min(1),
+				date: z.coerce.date(),
+				updated: z.coerce.date().optional(),
+				/** Newest first; shown after the body. */
+				changelog: z.array(z.object({ date: z.coerce.date(), line: z.string().min(1) })).optional(),
+				kind: z.enum(writingKinds),
+				/** From the fixed list in site.ts. AI is never a topic. */
+				topics: z.array(z.enum(writingTopics)).min(1),
+				/** Kept for later; not rendered yet. Needs `mark_alt`. */
+				mark: image().optional(),
+				mark_alt: z.string().min(1).optional(),
+				/** Hides the post from the built site only; the repo is public. */
+				draft: z.boolean().default(false),
+			})
+			.refine((data) => !data.mark || !!data.mark_alt, { message: 'mark needs mark_alt', path: ['mark_alt'] }),
+});
+
+export const collections = { caseStudies, otherWorks, fun, lab, about, writing };

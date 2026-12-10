@@ -41,8 +41,6 @@ body {
 	font-size: var(--text-16);
 	font-weight: var(--weight-regular);
 	line-height: var(--leading-body);
-	/* Inter's contextual alternates turn "4x4" into "4×4"; keep copy as written. */
-	font-variant-ligatures: no-contextual;
 	-webkit-font-smoothing: antialiased;
 }
 
@@ -182,7 +180,7 @@ a:active {
 /* The numbered label over a section heading: "02 / Process". */
 .section-label {
 	display: flex;
-	/* Inter even when the label is the section's h2. */
+	/* The body face even when the label is the section's h2. */
 	font-family: var(--font-body);
 	gap: var(--space-8);
 	align-items: center;

@@ -1,0 +1,34 @@
+---
+// A post's kind, then its topics as links to their pages: "Essay · Interface, Systems".
+import type { WritingKind, WritingTopic } from '../data/site';
+import { kindLabel, topicHref } from '../lib/writing';
+
+interface Props {
+	kind: WritingKind;
+	topics: readonly WritingTopic[];
+}
+
+const { kind, topics } = Astro.props;
+---
+
+<span class="writing-topics">
+	{kindLabel(kind)}{' '}<span aria-hidden="true">·</span>{' '}{
+		topics.map((topic, i) => (
+			<>
+				<a href={topicHref(topic)}>{topic}</a>
+				{i < topics.length - 1 && ', '}
+			</>
+		))
+	}
+</span>
+
+<style>
+	.writing-topics a {
+		color: inherit;
+	}
+
+	.writing-topics a:hover,
+	.writing-topics a:focus-visible {
+		color: var(--color-accent);
+	}
+</style>
