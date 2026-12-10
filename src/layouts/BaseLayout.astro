@@ -67,9 +67,7 @@ const ogImageUrl = new URL(ogImage.src, Astro.site).href;
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<meta name="theme-color" content="#f0eee9" />
 		<Font cssVariable="--font-sora" preload />
-		<Font cssVariable="--font-inter" preload />
-		<!-- Page-specific head tags: a writing post loads Source Serif here. -->
-		<slot name="head" />
+		<Font cssVariable="--font-hanken-grotesk" preload={[{ style: 'normal' }]} />
 		<meta name="author" content={site.name} />
 		<link rel="alternate" type="application/rss+xml" title={`${writing.title} | ${site.name}`} href="/rss.xml" />
 

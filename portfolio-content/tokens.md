@@ -19,12 +19,11 @@
 The accent red comes from my own red-and-black paintings.
 ## Type
 - Display: Sora, weights 300 and 700
-- Body: Inter, weights 400 and 600
-- Text: Source Serif 4, weights 400 and 600 plus italic, writing post bodies only
+- Body: Hanken Grotesk, weights 400 and 600 plus italic (blockquotes in writing posts)
 - Scale (px): 12 / 14 / 16 / 18 / 20 / 24 / 32 / 40 / 48 / 64 / 80 / 96 / 128
 - Display steps: name about 92 to 180 (the home h1's two-line name, the largest text on the site; sized so ISMAIL fits at 360); hero 48 to 128 (About headline); page h1 32 to 80; section h2 32 to 48; labels 14, the home card Outcome label 12. Contrast comes from scale, not colour.
-- Reading size (`--text-reading`): 18, 20 from 900px, writing post bodies only
-- Line height: body 1.6, headings 1.15, post text 1.6 (`--leading-text`)
+- Reading size (`--text-reading`): 16, 18 from 1200px, case study prose and writing post bodies
+- Line height: body 1.6, headings 1.15
 ## Spacing (px)
 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 96 / 128
 ## Shape
@@ -36,6 +35,6 @@ The accent red comes from my own red-and-black paintings.
 ## Layout
 - Content width (`--content-wide`): 1600, the default frame for case studies, Other Works, Fun, the 404 and their footer. Side gutter 24 below 900px, 48 from 900px, 100 (`--gutter-wide`) from 1200px.
 - Home (hero, Selected work, footer) and the sticky header: full width, no cap. Side gutter 16 below 600px, 24 from 600px.
-- Running text: max 68ch (`--measure`) inside either frame; writing post bodies max 66ch (`--measure-text`). Only images, figure grids, headings and the hero headline use the full width.
+- Running text: max 68ch (`--measure`) inside either frame; writing post bodies max 27em (`--measure-text`, about 62 characters of Hanken Grotesk). Only images, figure grids, headings and the hero headline use the full width.
 - Text is flush left, ragged right. No centring, no justification.
 - Sections open with a hairline and a numbered label ("02 / Process"), numbered per page from 01.

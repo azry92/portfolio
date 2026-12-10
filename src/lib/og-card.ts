@@ -1,8 +1,8 @@
 // A writing post's 1200×630 social preview, drawn at build: the accent red field, the IA
-// glyph top left, the title in Sora 700 and the byline in Inter along the bottom, in the
+// glyph top left, the title in Sora 700 and the byline in Hanken Grotesk along the bottom, in the
 // manner of public/og.png. Satori lays it out and turns the text into paths (so sharp,
 // whose text renderer ignores web fonts, never draws text); sharp makes the JPEG.
-// Satori takes static woff files, not variable woff2, hence @fontsource/sora and /inter.
+// Satori takes static woff files, not variable woff2, hence @fontsource/sora and /hanken-grotesk.
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import satori from 'satori';
@@ -18,16 +18,16 @@ const root = process.cwd();
 const fontFile = (path: string) => readFile(join(root, 'node_modules', path));
 
 // Read once per build, shared by every post.
-let assets: Promise<{ sora: Buffer; inter: Buffer; glyph: string }> | undefined;
+let assets: Promise<{ sora: Buffer; body: Buffer; glyph: string }> | undefined;
 const loadAssets = () =>
 	(assets ??= (async () => {
-		const [sora, inter, svg] = await Promise.all([
+		const [sora, body, svg] = await Promise.all([
 			fontFile('@fontsource/sora/files/sora-latin-700-normal.woff'),
-			fontFile('@fontsource/inter/files/inter-latin-400-normal.woff'),
+			fontFile('@fontsource/hanken-grotesk/files/hanken-grotesk-latin-400-normal.woff'),
 			readFile(join(root, 'portfolio-content/brand/glyph-ia.svg'), 'utf8'),
 		]);
 		const cream = svg.replaceAll('fill="black"', `fill="${CREAM}"`);
-		return { sora, inter, glyph: `data:image/svg+xml;base64,${Buffer.from(cream).toString('base64')}` };
+		return { sora, body, glyph: `data:image/svg+xml;base64,${Buffer.from(cream).toString('base64')}` };
 	})());
 
 type Node = { type: string; props: Record<string, unknown> & { style?: Record<string, unknown> } };
@@ -38,7 +38,7 @@ const el = (type: string, style: Record<string, unknown>, children?: unknown, pr
 
 /** The post's card as a JPEG. Titles longer than three lines end in an ellipsis. */
 export async function renderPostOg(title: string): Promise<Uint8Array<ArrayBuffer>> {
-	const { sora, inter, glyph } = await loadAssets();
+	const { sora, body, glyph } = await loadAssets();
 	const card = el(
 		'div',
 		{
@@ -68,7 +68,7 @@ export async function renderPostOg(title: string): Promise<Uint8Array<ArrayBuffe
 					},
 					title,
 				),
-				el('div', { color: WHITE, fontFamily: 'Inter', fontWeight: 400, fontSize: 32 }, writing.byline),
+				el('div', { color: WHITE, fontFamily: 'Hanken Grotesk', fontWeight: 400, fontSize: 32 }, writing.byline),
 			]),
 		],
 	);
@@ -78,7 +78,7 @@ export async function renderPostOg(title: string): Promise<Uint8Array<ArrayBuffe
 		height: OG_HEIGHT,
 		fonts: [
 			{ name: 'Sora', data: sora, weight: 700, style: 'normal' },
-			{ name: 'Inter', data: inter, weight: 400, style: 'normal' },
+			{ name: 'Hanken Grotesk', data: body, weight: 400, style: 'normal' },
 		],
 	});
 	const buffer = await sharp(Buffer.from(svg)).jpeg({ quality: 88, mozjpeg: true }).toBuffer();

@@ -15,12 +15,7 @@ const { html, class: className } = Astro.props;
 		display: grid;
 		gap: var(--space-16);
 		max-inline-size: var(--measure);
-	}
-
-	@media (min-width: 1200px) {
-		.prose {
-			font-size: var(--text-18);
-		}
+		font-size: var(--text-reading);
 	}
 
 	.prose :global(ul) {

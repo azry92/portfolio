@@ -3,7 +3,6 @@
 // in 10–12. Below 1200px: h1 and dek, the meta, the contents in a closed <details>, the body.
 // Full spec: .claude/rules/writing.md.
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
-import { Font } from 'astro:assets';
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import WritingContents from '../../components/WritingContents.astro';
@@ -41,7 +40,6 @@ const minutes = readingTime(post.body);
 	modified={updated}
 	noindex={draft}
 >
-	<Font slot="head" cssVariable="--font-source-serif" preload={[{ style: 'normal' }]} />
 	<article class="post container grid-12">
 		<header class="post__header">
 			<h1 class="post__title">{title}</h1>
@@ -96,6 +94,7 @@ const minutes = readingTime(post.body);
 
 	.post__title {
 		font-size: var(--text-display);
+		letter-spacing: -0.01em;
 	}
 
 	.post__dek {
@@ -111,7 +110,7 @@ const minutes = readingTime(post.body);
 	.post__end {
 		display: grid;
 		gap: var(--space-48);
-		max-inline-size: var(--measure-text);
+		max-inline-size: var(--measure);
 	}
 
 	.post__changelog {
@@ -192,39 +191,52 @@ const minutes = readingTime(post.body);
 		}
 	}
 
-	/* The post body: Source Serif at the reading size; headings, captions and code keep the
-	   site's own faces. The Markdown renders these elements, so the selectors are global. */
+	/* The post body: the body face at the case studies' reading size, at a shorter measure. The
+	   Markdown renders these elements, so the selectors are global. */
 	.post-body {
 		counter-reset: section;
 		max-inline-size: var(--measure-text);
-		font-family: var(--font-text);
 		font-size: var(--text-reading);
-		line-height: var(--leading-text);
 	}
 
 	.post-body :global(> * + *) {
 		margin-block-start: 1em;
 	}
 
+	/* Each h2 opens like a case study chapter: its number above it as a section label, the
+	   heading at the section size. */
 	.post-body :global(h2:not(#footnote-label)) {
 		counter-increment: section;
-		display: flex;
-		gap: 0.5em;
-		margin-block-start: 2em;
-		font-size: var(--text-24);
+		display: grid;
+		gap: var(--space-12);
+		margin-block-start: var(--space-48);
+		font-size: var(--text-section);
 		scroll-margin-block-start: var(--space-24);
 	}
 
+	@media (min-width: 900px) {
+		.post-body :global(h2:not(#footnote-label)) {
+			margin-block-start: var(--space-64);
+		}
+	}
+
+	/* The label of .section-label, drawn by CSS so the Markdown stays plain. The number only
+	   repeats the heading, so the second content line gives it empty alt text and screen
+	   readers skip it; browsers without that syntax keep the first line. */
 	.post-body :global(h2:not(#footnote-label)::before) {
 		content: counter(section, decimal-leading-zero);
-		color: var(--color-text-muted);
+		content: counter(section, decimal-leading-zero) / '';
+		font-family: var(--font-body);
+		font-size: var(--text-14);
 		font-variant-numeric: tabular-nums;
-		font-weight: var(--weight-regular);
+		font-weight: var(--weight-semibold);
+		letter-spacing: 0.08em;
+		line-height: var(--leading-heading);
 	}
 
 	.post-body :global(h3) {
-		margin-block-start: 1.5em;
-		font-size: var(--text-20);
+		margin-block-start: var(--space-32);
+		font-size: var(--text-24);
 	}
 
 	.post-body :global(> :first-child) {

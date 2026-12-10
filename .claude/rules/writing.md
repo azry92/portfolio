@@ -36,10 +36,10 @@ Spec for `/writing`, `/writing/topic/[topic]`, `/writing/[slug]` and `/rss.xml`.
 - Contents: the depth-2 headings minus `footnote-label`, numbered 01, 02 by a CSS counter that matches the numbers on the body's h2s.
 - Meta: a `dl` of hairline rows: By, Published, Updated, Kind, Topics (links), Reading time.
 - After the body: the changelog (dated list), then `WritingPager` (Previous = older, Next = newer, no wrap-around, absent with no neighbours).
-- Body (`.post-body`): `--font-text` at `--text-reading` (18, 20 from 900px), `--leading-text`, max `--measure-text`. h2 in Sora with its number; figcaption Inter 14 muted; blockquote serif italic with a left hairline; `pre` monospace, radius 0. Footnotes: a hairline above, their h2 visually hidden, ↩ back links 24px square.
-- Source Serif 4 loads (and preloads, upright only) on post pages alone, through BaseLayout's `head` slot. Posts set `ogType="article"` with `published`/`modified`.
+- Body (`.post-body`): Hanken Grotesk at `--text-reading` (16, 18 from 1200px, the case study prose size), `--leading-body`, max `--measure-text` (27em, about 62 characters). Each h2 opens like a case study chapter: its number above it in the `.section-label` style (CSS counter, empty alt text so screen readers skip it), the heading at `--text-section`, 48px above (64 from 900px); h3 `--text-24`. figcaption 14 muted; blockquote italic with a left hairline (the italic file loads on demand, not preloaded); `pre` monospace, radius 0. Footnotes: a hairline above, their h2 visually hidden, ↩ back links 24px square.
+- The h1 tracks -0.01em, like the case study hero. Posts set `ogType="article"` with `published`/`modified`.
 
 ## RSS, sitemap, OG
 - `/rss.xml`: title, dek, date, link; author as `dc:creator`, never an email.
 - `@astrojs/sitemap` drops `/404`.
-- `/og/[slug].jpg` covers posts too: `renderPostOg` (`src/lib/og-card.ts`) draws a 1200×630 card with Satori: accent red, the cream IA glyph top left, the title in white Sora 700 (three lines, then an ellipsis) and the byline in Inter, anchored to the bottom edge. Satori needs the static woff files from `@fontsource/sora` and `@fontsource/inter`. A slug may exist in one collection only.
+- `/og/[slug].jpg` covers posts too: `renderPostOg` (`src/lib/og-card.ts`) draws a 1200×630 card with Satori: accent red, the cream IA glyph top left, the title in white Sora 700 (three lines, then an ellipsis) and the byline in Hanken Grotesk, anchored to the bottom edge. Satori needs the static woff files from `@fontsource/sora` and `@fontsource/hanken-grotesk`. A slug may exist in one collection only.
