@@ -1,0 +1,56 @@
+---
+// A post's mark redrawn as its title's characters, sized by darkness (src/lib/text-matrix.ts).
+// A mark, never a background: one per post, beside its title. Renders nothing when the post
+// has no mark. Hidden from screen readers; the title next to it is the accessible text.
+import type { Post } from '../lib/writing';
+import { frontmatterImagePath } from '../lib/frontmatter-image';
+import { renderMatrix } from '../lib/text-matrix';
+
+interface Props {
+	post: Post;
+	class?: string;
+}
+
+const { post, class: className } = Astro.props;
+const matrix =
+	post.data.mark && post.filePath
+		? await renderMatrix(await frontmatterImagePath(post.filePath, 'mark'), post.data.title, post.id)
+		: undefined;
+---
+
+{matrix && <div class:list={['text-matrix-wrap', className]} set:html={matrix.svg} />}
+
+<style>
+	.text-matrix-wrap :global(.text-matrix) {
+		display: block;
+		inline-size: 100%;
+		block-size: auto;
+		overflow: visible;
+		fill: var(--color-text);
+		font-family: var(--font-display);
+		font-weight: var(--weight-semibold);
+		text-anchor: middle;
+		dominant-baseline: central;
+	}
+
+	/* Glyph size per darkness step, in SVG units (one cell is 10): 45%, 65%, 85%, 100% of a cell. */
+	.text-matrix-wrap :global(.s1) {
+		font-size: 4.5px;
+	}
+
+	.text-matrix-wrap :global(.s2) {
+		font-size: 6.5px;
+	}
+
+	.text-matrix-wrap :global(.s3) {
+		font-size: 8.5px;
+	}
+
+	.text-matrix-wrap :global(.s4) {
+		font-size: 10px;
+	}
+
+	.text-matrix-wrap :global(.r) {
+		fill: var(--color-accent);
+	}
+</style>

@@ -244,7 +244,7 @@ const writing = defineCollection({
 				kind: z.enum(writingKinds),
 				/** From the fixed list in site.ts. AI is never a topic. */
 				topics: z.array(z.enum(writingTopics)).min(1),
-				/** Kept for later; not rendered yet. Needs `mark_alt`. */
+				/** Ink on cream, one red line; rendered as a text-matrix (src/lib/text-matrix.ts), never as the image. Needs `mark_alt`. */
 				mark: image().optional(),
 				mark_alt: z.string().min(1).optional(),
 				/** Hides the post from the built site only; the repo is public. */

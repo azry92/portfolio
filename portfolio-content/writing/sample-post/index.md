@@ -10,6 +10,8 @@ changelog:
     line: "First draft."
 kind: note
 topics: [Interface, Systems]
+mark: ./mark.jpg
+mark_alt: "Charcoal figure arching backwards, a red line running into its head and around its waist"
 draft: true
 ---
 

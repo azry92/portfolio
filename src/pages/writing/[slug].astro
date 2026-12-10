@@ -1,10 +1,12 @@
 ---
 // A writing post. From 1200px: contents in columns 1–3 (sticky), the body in 4–9, the meta
-// in 10–12. Below 1200px: h1 and dek, the meta, the contents in a closed <details>, the body.
+// in 10–12 with the text-matrix mark, if any, above it. Below 1200px: h1 and dek, the mark
+// and meta, the contents in a closed <details>, the body.
 // Full spec: .claude/rules/writing.md.
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import TextMatrix from '../../components/TextMatrix.astro';
 import WritingContents from '../../components/WritingContents.astro';
 import WritingMeta from '../../components/WritingMeta.astro';
 import WritingPager from '../../components/WritingPager.astro';
@@ -46,6 +48,7 @@ const minutes = readingTime(post.body);
 			<p class="post__dek">{dek}</p>
 		</header>
 		<div class="post__meta">
+			<TextMatrix post={post} class="post__mark" />
 			<WritingMeta post={post} minutes={minutes} />
 		</div>
 		<div class="post__contents post__contents--details">
@@ -101,6 +104,18 @@ const minutes = readingTime(post.body);
 		max-inline-size: var(--measure);
 		color: var(--color-text-muted);
 		font-size: var(--text-18);
+	}
+
+	/* The text-matrix mark sits above the facts. Beside the header it was taller than the h1
+	   and dek, so it pushed the body down. */
+	.post__meta {
+		display: grid;
+		gap: var(--space-32);
+	}
+
+	.post__meta :global(.post__mark) {
+		inline-size: 100%;
+		max-inline-size: 14rem;
 	}
 
 	.post__contents--aside {
@@ -188,6 +203,10 @@ const minutes = readingTime(post.body);
 		.post__meta {
 			grid-column: 10 / -1;
 			grid-row: 2;
+		}
+
+		.post__meta :global(.post__mark) {
+			max-inline-size: none;
 		}
 	}
 
