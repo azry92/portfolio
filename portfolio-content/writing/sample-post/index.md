@@ -19,7 +19,7 @@ This post is a fixture, not an essay. It stays a draft, so it never reaches the 
 
 The post sits on the same twelve columns as every other page. From 1200px the contents take the first three columns, the text the middle six and the facts the last three. Below that, everything stacks in reading order: the title, the facts, the contents, then the text.
 
-Keeping the text to about 66 characters a line matters more than filling the width. Long lines make the eye work harder to find the start of the next one, so the column stops well short of the frame.
+Keeping the text to about 62 characters a line matters more than filling the width. Long lines make the eye work harder to find the start of the next one, so the column stops well short of the frame.
 
 ![The twelve-column grid with the contents in columns 1 to 3, the text in 4 to 9 and the facts in 10 to 12](./grid.png "The post layout from 1200px: contents, text and facts on the twelve columns.")
 
@@ -32,7 +32,7 @@ Each element earns its place by doing one job:
 - **Footnotes** hold asides that would break the flow of a sentence.
 - **Code** shows the exact thing, not a description of it.
 
-> A quote sits in the serif italic with a hairline on its left, so it reads as someone else's voice without a box around it.
+> A quote sits in italic with a hairline on its left, so it reads as someone else's voice without a box around it.
 
 ## How the reading time is worked out
 
