@@ -29,3 +29,9 @@ portfolio-content/case-studies/at-auto-shoppe/videos/
 .playwright-cli/
 # Portfolio review reports
 review/
+
+# pipeline
+coverage/
+playwright-report/
+test-results/
+.lighthouseci/
