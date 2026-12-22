@@ -1,0 +1,52 @@
+# L6 · Post-deploy: runs when Vercel (or any provider) reports a successful deployment to GitHub.
+# Re-runs smoke + accessibility + Lighthouse against the live URL.
+# If Vercel Deployment Protection is on, add repo secret VERCEL_AUTOMATION_BYPASS_SECRET.
+name: post-deploy
+
+on:
+  deployment_status:
+
+permissions:
+  contents: read
+  statuses: write
+
+jobs:
+  smoke:
+    name: L6 · Post-deploy
+    if: github.event.deployment_status.state == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CI: true
+      BASE_URL: ${{ github.event.deployment_status.environment_url || github.event.deployment_status.target_url }}
+      VERCEL_BYPASS: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.deployment.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: package.json
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Smoke + accessibility on deployed URL
+        run: npx playwright test --project=chromium
+      - name: Lighthouse on deployed URL
+        run: npx lhci autorun --config=lighthouserc.cjs
+      - name: Post status
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          STATE: ${{ job.status == 'success' && 'success' || 'failure' }}
+        run: |
+          gh api repos/${{ github.repository }}/statuses/${{ github.event.deployment.sha }} \
+            -f state="$STATE" -f context="pipeline/post-deploy" \
+            -f description="${{ github.event.deployment.environment }}: $STATE" \
+            -f target_url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: post-deploy-report
+          path: playwright-report/
+          retention-days: 7

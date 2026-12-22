@@ -1,0 +1,241 @@
+# Layered pipeline. Job names start with "L<n> ·" so pipeline-monitor can place them on the board.
+#   L0 Static       syntax/typecheck, dependency audit, secret scan
+#   L1 Unit         Vitest + v8 coverage, ratcheted floor from pipeline.json
+#   L2 Integration  build once, then verify the built output (titles, lang, links, assets, ids).
+#                   L3-L5 download this build instead of repeating it: encoding ~1,130 images
+#                   takes about 12 minutes on a runner. Encoded images are cached between runs.
+#   L3 E2E          Playwright smoke + axe accessibility on chromium, firefox, webkit
+#   L4 Visual       Playwright screenshot diff at 360 / 768 / 1440
+#   L5 Performance  Lighthouse CI budgets
+#   Gate            aggregates every layer, posts commit statuses the monitor reads
+name: pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      update_visual_baselines:
+        description: Regenerate visual baselines and commit them
+        type: boolean
+        default: false
+
+concurrency:
+  group: pipeline-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CI: true
+  FORCE_COLOR: 1
+
+jobs:
+  static:
+    name: L0 · Static
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: package.json
+          cache: npm
+      - run: npm ci
+      - name: Typecheck / syntax
+        run: npm run check
+      - name: Dependency audit (prod, high+)
+        run: npm audit --omit=dev --audit-level=high
+      - name: Secret scan
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  unit:
+    name: L1 · Unit
+    needs: static
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: package.json
+          cache: npm
+      - run: npm ci
+      - name: Unit tests with coverage
+        run: npm run test:unit -- --coverage
+      - name: Coverage floor
+        run: node scripts/pipeline/coverage.mjs check
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coverage
+          path: coverage/
+          if-no-files-found: ignore
+
+  integration:
+    name: L2 · Integration
+    needs: static
+    runs-on: ubuntu-latest
+    timeout-minutes: 40 # a build with no image cache is slow
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: package.json
+          cache: npm
+      - run: npm ci
+      # After npm ci, which empties node_modules.
+      - name: Restore encoded images
+        id: images
+        uses: actions/cache/restore@v4
+        with:
+          path: node_modules/.astro
+          key: astro-images-${{ hashFiles('package-lock.json', 'portfolio-content/**', 'src/**') }}
+          restore-keys: astro-images-
+      - run: npm run build
+      - name: Save encoded images
+        if: steps.images.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: node_modules/.astro
+          key: ${{ steps.images.outputs.cache-primary-key }}
+      - name: Built-output integrity
+        run: npm run test:integration
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+
+  e2e:
+    name: L3 · E2E (${{ matrix.browser }})
+    needs: [unit, integration]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: package.json
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - name: Smoke + accessibility
+        run: npx playwright test --project=${{ matrix.browser }}
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: e2e-report-${{ matrix.browser }}
+          path: playwright-report/
+          retention-days: 7
+
+  visual:
+    name: L4 · Visual
+    needs: [unit, integration]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: package.json
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - name: Screenshot diff
+        run: |
+          if [ "${{ inputs.update_visual_baselines }}" = "true" ]; then
+            npx playwright test --project=visual --update-snapshots=all
+          else
+            npx playwright test --project=visual
+          fi
+      - name: Commit new baselines (main only)
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          git add tests/visual
+          if ! git diff --cached --quiet; then
+            git config user.name "pipeline-bot"
+            git config user.email "pipeline-bot@users.noreply.github.com"
+            git commit -m "chore(visual): update baselines [skip ci]"
+            git push
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: visual-report
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  performance:
+    name: L5 · Performance
+    needs: [unit, integration]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: package.json
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - name: Lighthouse CI
+        run: npx lhci autorun --config=lighthouserc.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse
+          path: .lighthouseci/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  gate:
+    name: Gate · Quality
+    if: always()
+    needs: [static, unit, integration, e2e, visual, performance]
+    runs-on: ubuntu-latest
+    permissions:
+      statuses: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: coverage
+          path: coverage/
+        continue-on-error: true
+      - name: Report and post statuses
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RESULTS: ${{ toJSON(needs) }}
+          SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: node scripts/pipeline/gate.mjs
