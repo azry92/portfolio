@@ -1,10 +1,12 @@
-# L6 · Post-deploy: runs when Vercel (or any provider) reports a successful deployment to GitHub.
-# Re-runs smoke + accessibility + Lighthouse against the live URL.
-# If Vercel Deployment Protection is on, add repo secret VERCEL_AUTOMATION_BYPASS_SECRET.
+# L6 · Post-deploy: runs when Vercel reports that a deployment went live on the production domain.
+# Re-runs smoke + accessibility + Lighthouse against the public site, so no bypass secret is needed.
+# Run it by hand from the Actions tab, or with: gh workflow run post-deploy.yml
 name: post-deploy
 
 on:
-  deployment_status:
+  repository_dispatch:
+    types: [vercel.deployment.promoted]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -13,26 +15,29 @@ permissions:
 jobs:
   smoke:
     name: L6 · Post-deploy
-    if: github.event.deployment_status.state == 'success'
+    if: github.event_name == 'workflow_dispatch' || github.event.client_payload.environment == 'production'
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    concurrency:
+      group: post-deploy
+      cancel-in-progress: true
     env:
       CI: true
-      BASE_URL: ${{ github.event.deployment_status.environment_url || github.event.deployment_status.target_url }}
-      VERCEL_BYPASS: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
+      BASE_URL: https://ismailazry.com
+      SHA: ${{ github.event.client_payload.git.sha || github.sha }}
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.deployment.sha }}
+          ref: ${{ env.SHA }}
       - uses: actions/setup-node@v4
         with:
           node-version-file: package.json
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - name: Smoke + accessibility on deployed URL
+      - name: Smoke + accessibility on live site
         run: npx playwright test --project=chromium
-      - name: Lighthouse on deployed URL
+      - name: Lighthouse on live site
         run: npx lhci autorun --config=lighthouserc.cjs
       - name: Post status
         if: always()
@@ -40,9 +45,9 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           STATE: ${{ job.status == 'success' && 'success' || 'failure' }}
         run: |
-          gh api repos/${{ github.repository }}/statuses/${{ github.event.deployment.sha }} \
+          gh api "repos/${{ github.repository }}/statuses/$SHA" \
             -f state="$STATE" -f context="pipeline/post-deploy" \
-            -f description="${{ github.event.deployment.environment }}: $STATE" \
+            -f description="Live site: $STATE" \
             -f target_url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
       - uses: actions/upload-artifact@v4
         if: failure()
