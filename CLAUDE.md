@@ -17,12 +17,12 @@ Personal portfolio for "Product Designer, Web & E-commerce | Shopify Design & Bu
 - Home page layout and hero motion: the Home layout section of `portfolio-content/site.md`.
 - `tokens.md`, `references/` and this file override any skill's defaults. Use skills for craft, not brand choices.
 - `design-taste-frontend` (taste) is review only in this repo: it may audit pages in a browser and list issues, but never builds, never copies its kit into `public/`, and never runs its gate or starter scripts. Drop any finding that conflicts with this file or `tokens.md`: its house rules (no captions, dealt palette and fonts, one section per screen, stand-in photos) do not apply here.
-- Matt Pocock skills allowed here: grill-me, grilling, prototype (scratch only, never in `src/` or committed), handoff, diagnosing-bugs, writing-for-agents, improve-codebase-architecture, codebase-design, retro. No tdd or implement: there is no test runner, `npm run build` is the check. Do not run setup-matt-pocock-skills or domain-modeling here.
+- Matt Pocock skills allowed here: grilling, prototype (scratch only, never in `src/` or committed), handoff, diagnosing-bugs, writing-for-agents, improve-codebase-architecture, codebase-design, retro. Use tdd or implement only when `package.json` has a test script; `npm run build` is always a check. Do not run setup-matt-pocock-skills or domain-modeling here.
 
 ## Pages
 - `/` home: full-screen hero (`HomeHero`), "01 / Selected work", "02 / Lab" with the GlyphBand, "03 / About", footer. Full spec: `.claude/rules/home.md`.
 - `/work/[slug]` case studies: AT Auto Shoppe, PlanetStewards, Precious Wedding.
-- `/other-works`: short index listing Atlas IHU and MBFW as cards. Built in the Other Works session.
+- `/other-works`: short index listing Atlas IHU and MBFW as cards.
 - `/other-works/[slug]`: MBFW, Atlas IHU Theme.
 - `/fun`: gallery: one piece on the wall with its label (counter, title, group and year, Previous/Next/Shuffle), an index of thumbnails by group below; each piece has its own hash. Spec: `.claude/rules/fun.md`.
 - `/writing`, `/writing/topic/[topic]`, `/writing/[slug]`, `/rss.xml`, plus the sitemap (`@astrojs/sitemap`): posts from `portfolio-content/writing/`, newest first. Writing is not in the nav yet. Spec: `.claude/rules/writing.md`.
@@ -51,7 +51,7 @@ Detailed specs live in `.claude/rules/` and load when a matching file is opened.
 - `writing.md`: the writing index, topic pages, post layout, drafts, RSS, post OG cards.
 
 ## Workflow
-- Plan before building any new page or component; grill-me the plan, then wait for approval.
+- Plan before building any new page or component; run grilling on the plan, then wait for approval.
 - Build one case study fully before templating the rest.
 - Run `npm run build` and fix all errors and warnings before saying a step is done.
 - One commit per finished step, imperative message.
