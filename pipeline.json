@@ -11,6 +11,6 @@
 		"target": { "lines": 80, "branches": 70, "functions": 80, "statements": 80 }
 	},
 	"lighthouse": { "performance": 0.85, "accessibility": 0.95, "best-practices": 0.95, "seo": 0.95 },
-	"visual": { "widths": [360, 768, 1440], "mask": ["video"] },
+	"visual": { "widths": [360, 768, 1440], "mask": ["video"], "hash": { "/fun": "#saloma" } },
 	"e2e": { "ignoreConsole": [] }
 }
