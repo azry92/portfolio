@@ -25,6 +25,9 @@ hero:
   frame: phone
   image: ./images/home-page-image-slider.png
   alt: "Precious Wedding homepage on mobile, with a couple photo and the line We're ready to make memories with you"
+index:
+  fit: [interface]
+  made: "Reusable landing-page kit"
 ---
 ## A bridal decision needs more than a working page
 <!-- layout: hero, title and overview left, browser mockup right -->

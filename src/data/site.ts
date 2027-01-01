@@ -39,7 +39,7 @@ export const ogDefault: OgImage = {
 export const nav: NavItem[] = [
 	{ label: 'Work', href: '/#work' },
 	{ label: 'About', href: '/#about' },
-	{ label: 'Other Works', href: '/other-works' },
+	{ label: 'All work', href: '/other-works' },
 	{ label: 'Fun', href: '/fun' },
 	// The footer is on every page, so the fragment works without a path.
 	{ label: 'Contact', href: '#contact' },
@@ -60,10 +60,26 @@ export const footerLine = 'Designed and built by Ismail Azry with Astro. © 2026
 export const work = {
 	/** SectionLabel numbers it and makes it the h2: "01 / Selected work". */
 	label: 'Selected work',
+	/** WorkGrid adds each page's item count from the content. */
 	more: [
-		{ label: 'Other Works', href: '/other-works' },
+		{ label: 'All work', href: '/other-works' },
 		{ label: 'Fun', href: '/fun' },
 	],
+} as const;
+
+/** What a piece of work can fit, in button order. The collection schemas and the All work filter read this list. */
+export const workFits = ['interface', 'code', 'visual'] as const;
+export type WorkFit = (typeof workFits)[number];
+
+export const workIndex = {
+	/** The /other-works h1. */
+	title: 'All work',
+	description:
+		'Every project by Ismail Azry in one list: Shopify stores, landing pages, an in-car theme and the code behind them, filtered by skill.',
+	/** Names the filter buttons. */
+	question: 'What are you hiring for?',
+	all: 'All',
+	fits: { interface: 'Interface', code: 'Code', visual: 'Visual design' } satisfies Record<WorkFit, string>,
 } as const;
 
 export const lab = {

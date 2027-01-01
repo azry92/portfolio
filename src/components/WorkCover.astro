@@ -15,8 +15,6 @@ interface Props {
 	data: Data;
 	/** Sizes for the cover, from the layout that holds it. */
 	sizes: string;
-	/** Eager for a cover that's the page's largest image (the first on the Other Works index). */
-	priority?: boolean;
 	/** Hide the cover from assistive tech, for a link whose name is the project's visible text. */
 	decorative?: boolean;
 }
@@ -24,7 +22,6 @@ interface Props {
 const {
 	data,
 	sizes,
-	priority = false,
 	decorative = false,
 } = Astro.props;
 const hero = 'hero' in data ? data.hero : undefined;
@@ -44,8 +41,7 @@ const alt = data.card_cover
 		{...pictureFormats}
 		widths={[240, 400, 600, 800, 1200, 1800].filter((w) => w <= src.width)}
 		sizes={sizes}
-		loading={priority ? 'eager' : 'lazy'}
-		fetchpriority={priority ? 'high' : undefined}
+		loading="lazy"
 	/>
 </div>
 

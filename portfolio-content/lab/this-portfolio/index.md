@@ -10,4 +10,8 @@ video_label: "Screen recording: the footer's Source code link opens the GitHub r
 poster: ./poster.png
 link: { href: "https://github.com/azry92/portfolio", label: Source on GitHub }
 order: 4
+year: "2026"
+index:
+  fit: [interface, code]
+  made: "Design and front-end code"
 ---

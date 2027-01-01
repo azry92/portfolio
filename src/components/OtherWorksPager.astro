@@ -10,10 +10,10 @@ interface Props {
 const { next } = Astro.props;
 ---
 
-<nav class="ow-pager container" aria-label="Other works">
+<nav class="ow-pager container" aria-label="More work">
 	<ul class="ow-pager__list" role="list">
 		<li>
-			<a href="/other-works">All other works</a>
+			<a href="/other-works">All work</a>
 		</li>
 		<li class="ow-pager__next">
 			<a href={`/other-works/${next.id}`} rel="next">

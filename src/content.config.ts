@@ -3,7 +3,7 @@
 import { defineCollection, type SchemaContext } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { writingKinds, writingTopics } from './data/site';
+import { workFits, writingKinds, writingTopics } from './data/site';
 
 const projectLoader = (base: string) =>
 	glob({
@@ -11,6 +11,16 @@ const projectLoader = (base: string) =>
 		pattern: '*/index.md',
 		generateId: ({ entry }) => entry.split('/')[0],
 	});
+
+// A piece's row on /other-works (All work). Title, platform and year come from its own fields.
+const indexRow = z.object({
+	/** The filters the piece shows under, from the fixed list in site.ts. */
+	fit: z.array(z.enum(workFits)).min(1),
+	/** What I made, in a few words. */
+	made: z.string().min(1),
+	/** One result. Left out where the case study outcome or the build time already says it. */
+	evidence: z.string().min(1).optional(),
+});
 
 // Fields every case study and other work shares.
 const workBase = ({ image }: SchemaContext) =>
@@ -22,6 +32,7 @@ const workBase = ({ image }: SchemaContext) =>
 		platform: z.string(),
 		tools: z.array(z.string()),
 		live_url: z.url().optional(),
+		index: indexRow,
 		order: z.number().int(),
 		cover: image(),
 		cover_alt: z.string().min(1),
@@ -165,6 +176,8 @@ const lab = defineCollection({
 			/** The build time. The unit is singular; the card adds the plural ("2 weeks"). */
 			duration: z.object({ amount: z.number().positive(), unit: z.enum(['day', 'week', 'month']) }),
 			tools: z.array(z.string()).min(1),
+			year: z.string().min(1),
+			index: indexRow,
 			/** A file name in public/videos/. */
 			video: z.string().regex(/^[\w-]+\.mp4$/),
 			/** Short text in the frame's top bar: site · platform. */

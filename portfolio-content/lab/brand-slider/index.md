@@ -10,4 +10,8 @@ video_label: "Screen recording: full-screen brand slides for OPTION4WD, REALTRUC
 poster: ./poster.png
 link: { href: "/work/at-auto-shoppe#every-change-reviewed-before-it-reaches-the-live-store", label: AT Auto Shoppe case study }
 order: 3
+year: "2026"
+index:
+  fit: [code]
+  made: "Scroll-driven Liquid section"
 ---

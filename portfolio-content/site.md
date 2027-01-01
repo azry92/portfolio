@@ -8,10 +8,16 @@
 nav:
   - Work: /#work
   - About: /#about
-  - Other Works: /other-works
+  - All work: /other-works
   - Fun: /fun
   - Contact: #contact
   - CV: /ismail-azry-cv.pdf
+## All work
+- title: All work
+- description: "Every project by Ismail Azry in one list: Shopify stores, landing pages, an in-car theme and the code behind them, filtered by skill."
+- question, above the filter buttons: "What are you hiring for?"
+- filters: All, Interface, Code, Visual design
+- columns: Work, What I made, Platform, Year, Evidence
 ## Home layout
 <!-- layout: home page. Reference: portfolio-content/references/hero-olsson.png (hero structure only), portfolio-content/brand/glyph-ia.svg -->
 ### 1. Hero (fills the first screen under the sticky header)
@@ -36,7 +42,7 @@ nav:
   - Below 600px: the lead card at full width, then one row per case study, cover about 40% on the left, name and outcome on the right, the spec plate under both; hairlines between cards.
   - 600px to 899px: the lead card at full width, the other two sharing the row under it.
   - From 900px: the lead card in columns 1 to 8, the other two stacked in 9 to 12 with 16:9 covers.
-- Under the cards, Other Works (/other-works) and Fun (/fun) as text links with an arrow, one per row, each with a hairline above. From 900px they sit in columns 5 to 12.
+- Under the cards, All work (/other-works) and Fun (/fun) as text links with their item count and an arrow, one per row, each with a hairline above. They run the full content width.
 ### 3. Lab (id="lab")
 - A full-bleed field of the accent red (#B51C1C), the one coloured section on the site, after 48px (64px from 600px) of cream under Work. On it, everything is cream (5.75:1): a cream hairline across the content width, then the label "02 / Lab" as the h2 (SectionLabel, no separate heading), names, build times, lines, tool pills and links. Black on the red would be 3.15:1, so there is none. Focus rings are cream on the red; the clips sit in cream browser frames. About after it becomes "03 / About"; the GlyphBand still divides Lab from About.
 - Four build clips from `portfolio-content/lab/`, in frontmatter `order`: Make, model and year finder; Product finder; Brand slider; This portfolio. Each card, adapted from references/lab-card.png (its anatomy, not its theme): the clip in a BrowserFrame at the clip's own ratio (about 2.15:1) with a short label in the bar ("AT Auto Shoppe · Shopify", "ismailazry.com · Astro"); the name; the build time as a large number and a small uppercase unit ("2 WEEKS"); one line of copy; the tools as outline pills; and a text link with an arrow (the AT Auto Shoppe case study, or the GitHub repo). What the clip shows is the video's accessible name, not a visible caption.

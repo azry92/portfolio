@@ -25,6 +25,9 @@ hero:
   frame: browser
   image: ./images/hero.png
   alt: "AT Auto Shoppe homepage with the make, model and year vehicle finder above a before-and-after slider of a red 4×4"
+index:
+  fit: [interface, code]
+  made: "Store design and Shopify code"
 ---
 ## Customers shop by truck, not by category
 <!-- layout: hero, title and overview left, browser mockup right -->

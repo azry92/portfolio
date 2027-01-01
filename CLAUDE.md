@@ -22,19 +22,19 @@ Personal portfolio for "Product Designer, Web & E-commerce | Shopify Design & Bu
 ## Pages
 - `/` home: full-screen hero (`HomeHero`), "01 / Selected work", "02 / Lab" with the GlyphBand, "03 / About", footer. Full spec: `.claude/rules/home.md`.
 - `/work/[slug]` case studies: AT Auto Shoppe, PlanetStewards, Precious Wedding.
-- `/other-works`: short index listing Atlas IHU and MBFW as cards.
+- `/other-works`: All work, one table of every case study, Lab build and other work, with buttons that filter by skill. Spec: `.claude/rules/work-index.md`.
 - `/other-works/[slug]`: MBFW, Atlas IHU Theme.
 - `/fun`: gallery: one piece on the wall with its label (counter, title, group and year, Previous/Next/Shuffle), an index of thumbnails by group below; each piece has its own hash. Spec: `.claude/rules/fun.md`.
 - `/writing`, `/writing/topic/[topic]`, `/writing/[slug]`, `/rss.xml`, plus the sitemap (`@astrojs/sitemap`): posts from `portfolio-content/writing/`, newest first. Writing is not in the nav yet. Spec: `.claude/rules/writing.md`.
 - `/404`: "Page not found" with the way back to the work, beside the "Error404 Dream Not Found" painting, a fixed figure read from the Fun content, captioned with its title and group ("Exhibitions").
-- CV PDF download. There is no Lab page: Lab is a home section only, reached by `/#lab`, and it is not in the nav. There is no About page: About is a section on home, reached by `/#about`, listing Experience, Education and Exhibitions. The header nav (Work, About, Other Works, Fun, Contact, CV) is sticky on every page, home included; the footer nav repeats it.
+- CV PDF download. There is no Lab page: Lab is a home section only, reached by `/#lab`, and it is not in the nav. There is no About page: About is a section on home, reached by `/#about`, listing Experience, Education and Exhibitions. The header nav (Work, About, All work, Fun, Contact, CV) is sticky on every page, home included; the footer nav repeats it.
 
 ## Rules
 - Semantic HTML: one `h1` per page, landmarks, real lists, `figure`/`figcaption` for images.
 - WCAG 2.2 AA: contrast, visible focus states, full keyboard access, `prefers-reduced-motion` respected.
 - Responsive from 360 px. Mobile first. No horizontal scroll.
 - No text baked into images except genuine UI screenshots. Every image has meaningful alt text.
-- JS only where it earns it (lightbox, video play, scrolling steps, the Fun gallery, the mobile menu, the mark drift on /writing); the glyph band and hero glyph are CSS only. Islands, not a SPA.
+- JS only where it earns it (lightbox, video play, scrolling steps, the Fun gallery, the All work filter, the mobile menu, the mark drift on /writing); the glyph band and hero glyph are CSS only. Islands, not a SPA.
 - Lighthouse 95+ on Performance, Accessibility, Best Practices, SEO.
 - British/Malaysian spelling.
 - Writing: topics come only from `writingTopics` in `site.ts`, and AI is never one. `draft: true` hides a post from the built site, not from the public repo, so private material stays out of `portfolio-content/` entirely. Posts use the site's faces: Hanken Grotesk for the body, Sora for headings; no third face. Text-matrix renderings are marks, never backgrounds: one per post, next to its title or facts, never behind text, tiled or full-bleed.
@@ -48,6 +48,7 @@ Detailed specs live in `.claude/rules/` and load when a matching file is opened.
 - `frames.md`: PhoneFrame, BrowserFrame, phone rows, snap rows.
 - `layout.md`: widths, header, footer, buttons, Back to top.
 - `fun.md`: the Fun gallery, its index, piece addresses.
+- `work-index.md`: All work, its rows and filter.
 - `writing.md`: the writing index, topic pages, post layout, drafts, RSS, post OG cards.
 
 ## Workflow
