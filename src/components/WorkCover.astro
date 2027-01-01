@@ -1,5 +1,6 @@
 ---
-// A project's card cover, drawn from its frontmatter: one screenshot cropped to 4:3 from
+// A project's card cover, drawn from its frontmatter: one screenshot cropped to 4:3
+// (or the ratio its card sets in --cover-ratio) from
 // the top, full bleed, with no frame, border or radius. One recipe for every project, case
 // study or other work. The source is `card_cover` when set, otherwise the browser hero's
 // screenshot when there is one, otherwise `cover` (a phone screenshot is too narrow to fill
@@ -12,9 +13,8 @@ type Data = CollectionEntry<'caseStudies'>['data'] | CollectionEntry<'otherWorks
 
 interface Props {
 	data: Data;
-	/** Sizes for the cover; the home grid's by default (about 40% of the row below 600px, a
-	    third of it from 600px). */
-	sizes?: string;
+	/** Sizes for the cover, from the layout that holds it. */
+	sizes: string;
 	/** Eager for a cover that's the page's largest image (the first on the Other Works index). */
 	priority?: boolean;
 	/** Hide the cover from assistive tech, for a link whose name is the project's visible text. */
@@ -23,7 +23,7 @@ interface Props {
 
 const {
 	data,
-	sizes = '(min-width: 600px) 32vw, 40vw',
+	sizes,
 	priority = false,
 	decorative = false,
 } = Astro.props;
@@ -42,7 +42,7 @@ const alt = data.card_cover
 		src={src}
 		alt={alt}
 		{...pictureFormats}
-		widths={[240, 400, 600, 800, 1200].filter((w) => w <= src.width)}
+		widths={[240, 400, 600, 800, 1200, 1800].filter((w) => w <= src.width)}
 		sizes={sizes}
 		loading={priority ? 'eager' : 'lazy'}
 		fetchpriority={priority ? 'high' : undefined}
@@ -52,7 +52,7 @@ const alt = data.card_cover
 <style>
 	.work-cover {
 		overflow: hidden;
-		aspect-ratio: 4 / 3;
+		aspect-ratio: var(--cover-ratio, 4 / 3);
 	}
 
 	.work-cover :global(picture) {

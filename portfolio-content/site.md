@@ -32,10 +32,10 @@ nav:
 - From 1200px, three zones: labels in columns 1 to 3 at the bottom, the claim above them under AZRY; the panel in columns 4 to 8, starting under the middle of ISMAIL so both lines cross it, as tall as the first screen allows; the intro in columns 10 to 12, bottom-aligned with the panel. Column 9 stays empty.
 ### 2. Work (id="work")
 - A hairline across the content width, then the label "01 / Selected work" (SectionLabel) as the h2.
-- Case study cards in frontmatter `order`: AT Auto Shoppe, Precious Wedding, PLANETSTEWARDS. Each comes from WorkCover: one screenshot cropped to 4:3 from the top, full bleed, with no device frame, border, fill or shadow. Under it, the name, a muted meta line (kind, year) and the outcome, its figure large.
-  - Below 600px: one row per case study, cover about 40% on the left, name, meta line and outcome on the right, hairlines between rows.
-  - 600px to 899px: the three cards in one row, their names, meta lines and figures level.
-  - From 900px: four of the twelve columns each.
+- Case study cards in frontmatter `order`: AT Auto Shoppe, Precious Wedding, PLANETSTEWARDS. The first is the lead card, larger than the others. Each comes from WorkCover: one screenshot cropped from the top, full bleed, with no device frame, border, fill or shadow. Under it, the name, the outcome with its figure large, and a spec plate: Role, Team (lead card only), Platform and Status in hairline rows.
+  - Below 600px: the lead card at full width, then one row per case study, cover about 40% on the left, name and outcome on the right, the spec plate under both; hairlines between cards.
+  - 600px to 899px: the lead card at full width, the other two sharing the row under it.
+  - From 900px: the lead card in columns 1 to 8, the other two stacked in 9 to 12 with 16:9 covers.
 - Under the cards, Other Works (/other-works) and Fun (/fun) as text links with an arrow, one per row, each with a hairline above. From 900px they sit in columns 5 to 12.
 ### 3. Lab (id="lab")
 - A full-bleed field of the accent red (#B51C1C), the one coloured section on the site, after 48px (64px from 600px) of cream under Work. On it, everything is cream (5.75:1): a cream hairline across the content width, then the label "02 / Lab" as the h2 (SectionLabel, no separate heading), names, build times, lines, tool pills and links. Black on the red would be 3.15:1, so there is none. Focus rings are cream on the red; the clips sit in cream browser frames. About after it becomes "03 / About"; the GlyphBand still divides Lab from About.
@@ -49,8 +49,8 @@ nav:
 ### 5. Footer
 - A hairline, then "Let's brew something together." with the contact links as 48px square outline buttons (red fill on hover and focus), then the credit line. From 900px the credit line sits in columns 7 to 12, level with the bottom of the contact squares. No footer nav and no Back to top on home: the sticky header carries the nav and the page is short.
 ### Breakpoints
-- Below 600px: everything stacks; work cards as rows; Lab cards one per row.
-- 600px to 899px: a 4-column grid; the hero's text runs down the left beside the panel; the three cards share a row; Lab cards two per row.
+- Below 600px: everything stacks; the lead work card full width, the others as rows; Lab cards one per row.
+- 600px to 899px: a 4-column grid; the hero's text runs down the left beside the panel; the lead work card runs full width above the other two; Lab cards two per row.
 - 900px and up: the 12-column grid. From 1200px the hero takes its three zones (labels 1 to 3, panel 4 to 8, intro 10 to 12). Home runs full width with no cap.
 ## About
 <!-- layout: portrait left, copy right, then experience list -->

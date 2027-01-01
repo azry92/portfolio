@@ -8,7 +8,7 @@ glance:
   figure: "82"
   outcome: "82 RSVPs for Fair 4.0."
 role: "Marketing Executive (Web & Design)"
-card_meta: "Wix landing pages, 2024–25"
+year: "2024–25"
 team: "With the marketing team"
 timeline: "May 2024 – Jul 2025"
 platform: "Wix"
