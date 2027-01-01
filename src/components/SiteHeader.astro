@@ -58,7 +58,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 
 	.site-header__name {
 		color: var(--color-text);
-		font: var(--type-strong);
+		font: var(--type-label);
 		text-decoration: none;
 	}
 
@@ -80,7 +80,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 		display: inline-block;
 		padding-block: var(--space-8);
 		color: var(--color-text);
-		font: var(--type-strong);
+		font: var(--type-label);
 		text-decoration: none;
 	}
 
@@ -107,7 +107,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 			background-color: transparent;
 			color: var(--color-text);
 			cursor: pointer;
-			font: var(--type-strong);
+			font: var(--type-label);
 		}
 
 		:global(.js) .site-header__toggle:focus-visible {

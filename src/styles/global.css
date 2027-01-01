@@ -37,10 +37,7 @@ body {
 	min-block-size: 100vh;
 	background-color: var(--color-bg);
 	color: var(--color-text);
-	font-family: var(--font-body);
-	font-size: var(--text-16);
-	font-weight: var(--weight-regular);
-	line-height: var(--leading-body);
+	font: var(--type-body);
 	-webkit-font-smoothing: antialiased;
 }
 
@@ -210,7 +207,7 @@ main[tabindex='-1']:focus {
 	padding: var(--space-8) var(--space-16);
 	background-color: var(--color-surface);
 	color: var(--color-text);
-	font: var(--type-strong);
+	font: var(--type-label);
 	transform: translateY(calc(-100% - var(--space-16)));
 }
 
@@ -228,7 +225,7 @@ main[tabindex='-1']:focus {
 	border-radius: var(--radius-pill);
 	background-color: var(--color-accent);
 	color: var(--color-text-inverse);
-	font: var(--type-strong);
+	font: var(--type-label);
 	text-decoration: none;
 }
 
@@ -258,7 +255,7 @@ main[tabindex='-1']:focus {
 	background-color: transparent;
 	color: var(--color-text);
 	cursor: pointer;
-	font: var(--type-strong);
+	font: var(--type-label);
 	text-decoration: none;
 }
 
@@ -283,7 +280,7 @@ main[tabindex='-1']:focus {
 	align-items: baseline;
 	padding-block: var(--space-8);
 	color: var(--color-text);
-	font: var(--type-strong);
+	font: var(--type-label);
 	text-decoration: none;
 }
 
