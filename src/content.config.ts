@@ -96,6 +96,25 @@ const caseStudies = defineCollection({
 					alt: z.string().min(1),
 				})
 				.optional(),
+			/** One drawing beside the title, in black with one red line, redrawn in the letters of `text` (src/lib/text-matrix.ts). `alt` says what it shows and quotes the words. */
+			mark: z
+				.object({
+					image: z.string().regex(/^\.\/.+\.svg$/, 'mark.image must be an SVG path that starts with ./'),
+					text: z.string().min(1),
+					alt: z.string().min(1),
+				})
+				.optional(),
+			/** A real quote, used with the speaker's permission. Nothing shows without one; never fill it with a placeholder. */
+			quote: z
+				.object({
+					text: z.string().min(1),
+					name: z.string().min(1),
+					role: z.string().min(1),
+					/** How they worked with me ("Sales lead on the project"). */
+					relationship: z.string().min(1),
+					linkedin: z.string().regex(/^https:\/\/([a-z]+\.)?linkedin\.com\//),
+				})
+				.optional(),
 			})
 			.refine(cardCoverHasAlt, cardCoverAltIssue),
 });

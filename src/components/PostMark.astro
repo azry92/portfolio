@@ -1,0 +1,17 @@
+---
+// A post's mark, redrawn in the letters of its title: one per post, beside the title.
+// Renders nothing when the post has no mark.
+import type { Post } from '../lib/writing';
+import { frontmatterImagePath } from '../lib/frontmatter-image';
+import TextMatrix from './TextMatrix.astro';
+
+interface Props {
+	post: Post;
+	class?: string;
+}
+
+const { post, class: className } = Astro.props;
+const path = post.data.mark && post.filePath ? await frontmatterImagePath(post.filePath, 'mark') : undefined;
+---
+
+{path && <TextMatrix path={path} text={post.data.title} label={post.id} class={className} />}

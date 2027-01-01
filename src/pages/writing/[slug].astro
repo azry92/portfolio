@@ -6,7 +6,7 @@
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import TextMatrix from '../../components/TextMatrix.astro';
+import PostMark from '../../components/PostMark.astro';
 import WritingContents from '../../components/WritingContents.astro';
 import WritingMeta from '../../components/WritingMeta.astro';
 import WritingPager from '../../components/WritingPager.astro';
@@ -48,7 +48,7 @@ const minutes = readingTime(post.body);
 			<p class="post__dek">{dek}</p>
 		</header>
 		<div class="post__meta">
-			<TextMatrix post={post} class="post__mark" />
+			<PostMark post={post} class="post__mark" />
 			<WritingMeta post={post} minutes={minutes} />
 		</div>
 		<div class="post__contents post__contents--details">

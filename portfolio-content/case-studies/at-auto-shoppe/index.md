@@ -25,6 +25,10 @@ hero:
   frame: browser
   image: ./images/hero.png
   alt: "AT Auto Shoppe homepage with the make, model and year vehicle finder above a before-and-after slider of a red 4×4"
+mark:
+  image: ./images/mark.svg
+  text: "Ford Ranger Next Gen 2022"
+  alt: "A 4×4 wheel drawn in the words Ford Ranger Next Gen 2022, its rim in red"
 index:
   fit: [interface, code]
   made: "Store design and Shopify code"

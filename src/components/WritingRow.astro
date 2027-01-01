@@ -5,7 +5,7 @@
 // 10–12 from 900px.
 import type { Post } from '../lib/writing';
 import { formatDate, isoDate, postHref } from '../lib/writing';
-import TextMatrix from './TextMatrix.astro';
+import PostMark from './PostMark.astro';
 import WritingTopics from './WritingTopics.astro';
 
 interface Props {
@@ -24,7 +24,7 @@ const { title, dek, date, kind, topics } = post.data;
 	</div>
 	<div class="writing-row__side">
 		<p class="writing-row__topics"><WritingTopics kind={kind} topics={topics} /></p>
-		<TextMatrix post={post} class="writing-row__mark" />
+		<PostMark post={post} class="writing-row__mark" />
 	</div>
 </article>
 

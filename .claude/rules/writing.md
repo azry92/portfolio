@@ -8,6 +8,7 @@ paths:
   - "src/lib/og-card.ts"
   - "src/lib/text-matrix.ts"
   - "src/components/TextMatrix.astro"
+  - "src/components/PostMark.astro"
   - "src/scripts/text-matrix-drift.ts"
   - "portfolio-content/writing/**"
 ---
@@ -50,7 +51,7 @@ Spec for `/writing`, `/writing/topic/[topic]`, `/writing/[slug]` and `/rss.xml`.
 - `/og/[slug].jpg` covers posts too: `renderPostOg` (`src/lib/og-card.ts`) draws a 1200×630 card with Satori: accent red, the cream IA glyph top left, the title in white Sora 700 (three lines, then an ellipsis) and the byline in Hanken Grotesk, anchored to the bottom edge. Satori needs the static woff files from `@fontsource/sora` and `@fontsource/hanken-grotesk`. A slug may exist in one collection only.
 
 ## Marks (text-matrix)
-- `src/lib/text-matrix.ts`, called by `TextMatrix.astro` during static render, so it needs no prebuild step and writes no files. It is memoised per mark path, mtime and title.
+- `src/lib/text-matrix.ts`, called by `TextMatrix.astro` during static render (`PostMark` for posts, `ProjectMark` for case studies, whose SVG has an `alt` and whose letters come from `mark.text`), so it needs no prebuild step and writes no files. It is memoised per mark path, mtime and title.
 - The mark is sampled with sharp into a grid of 28 columns, with rows following the mark's aspect ratio and square 10-unit cells. Each cell reads 4×4 subpixels.
   - Darkness is the mean of the normalised grey, so pale-grey paper and cream paper read the same.
     - Cells lighter than 0.82 stay empty.

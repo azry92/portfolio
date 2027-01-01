@@ -1,8 +1,7 @@
 ---
 // Project facts under a project's title: client, project, role, team, timeline, platform, tools, live site.
-// `grid` sets them as hairline rows, two across below 1200px and one column from 1200px
-// (case study hero); `row` runs them in one line under a hairline from 1200px, two across
-// below that (other works).
+// Two across below 1200px, in one line under a hairline from 1200px. `grid` (case study hero)
+// adds a hairline above each row of the two-across layout; `row` (other works) has one on top.
 interface Props {
 	client?: string;
 	project?: string;
@@ -98,12 +97,6 @@ const host = liveUrl ? new URL(liveUrl).host.replace(/^www\./, '') : undefined;
 		border-block-start: var(--rule);
 	}
 
-	@media (min-width: 1200px) {
-		.meta--grid {
-			grid-template-columns: minmax(0, 1fr);
-		}
-	}
-
 	dd {
 		font: var(--type-label);
 	}
@@ -125,6 +118,15 @@ const host = liveUrl ? new URL(liveUrl).host.replace(/^www\./, '') : undefined;
 	}
 
 	@media (min-width: 1200px) {
+		.meta--grid {
+			border-block-start: var(--rule);
+		}
+
+		.meta--grid > div {
+			border-block-start: 0;
+		}
+
+		.meta--grid,
 		.meta--row {
 			grid-template-columns: none;
 			grid-auto-columns: minmax(0, auto);
@@ -132,7 +134,7 @@ const host = liveUrl ? new URL(liveUrl).host.replace(/^www\./, '') : undefined;
 			justify-content: space-between;
 		}
 
-		.meta--row > div {
+		.meta > div {
 			max-inline-size: 16rem;
 		}
 	}

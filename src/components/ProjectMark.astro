@@ -1,0 +1,35 @@
+---
+// A case study's mark: one drawing from the project, set in words from the project.
+// The alt text says what it shows and quotes the words.
+import { dirname, resolve } from 'node:path';
+import type { CollectionEntry } from 'astro:content';
+import TextMatrix from './TextMatrix.astro';
+
+interface Props {
+	entry: CollectionEntry<'caseStudies'>;
+}
+
+const { entry } = Astro.props;
+const { mark } = entry.data;
+---
+
+{
+	mark && entry.filePath && (
+		<div class="project-mark">
+			<TextMatrix path={resolve(dirname(entry.filePath), mark.image)} text={mark.text} label={entry.id} alt={mark.alt} />
+		</div>
+	)
+}
+
+<style>
+	.project-mark {
+		max-inline-size: 14rem;
+	}
+
+	/* The hero column sets the width from here. */
+	@media (min-width: 600px) {
+		.project-mark {
+			max-inline-size: 22rem;
+		}
+	}
+</style>
