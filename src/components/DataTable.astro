@@ -37,8 +37,7 @@ const labels = head.map((cell) => cell.replace(/<[^>]+>/g, ''));
 	.data-table {
 		inline-size: 100%;
 		border-collapse: collapse;
-		font-size: var(--text-16);
-		line-height: 1.4;
+		font: var(--type-body);
 		text-align: start;
 	}
 
@@ -61,14 +60,13 @@ const labels = head.map((cell) => cell.replace(/<[^>]+>/g, ''));
 		padding-block-start: 0;
 		border-block-end: 2px solid var(--color-text);
 		color: var(--color-text-muted);
-		font-size: var(--text-14);
-		font-weight: var(--weight-semibold);
+		font: var(--type-label);
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
 	}
 
 	tbody th {
-		font-weight: var(--weight-semibold);
+		font: var(--type-strong);
 	}
 
 	@media (min-width: 720px) {
@@ -109,7 +107,7 @@ const labels = head.map((cell) => cell.replace(/<[^>]+>/g, ''));
 
 		td:not(:last-child) {
 			color: var(--color-text-muted);
-			font-size: var(--text-14);
+			font: var(--type-small);
 		}
 
 		td:not(:last-child)::before {

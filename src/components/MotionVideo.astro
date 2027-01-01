@@ -134,8 +134,8 @@ const widths = [480, 800, 1200, 1800, poster.width].filter((w, i, all) => w <= p
 	@media (prefers-reduced-motion: no-preference) {
 		.motion-video__toggle {
 			transition:
-				background-color 150ms ease-out,
-				color 150ms ease-out;
+				background-color var(--duration-fast) var(--ease-out),
+				color var(--duration-fast) var(--ease-out);
 		}
 	}
 
@@ -165,6 +165,6 @@ const widths = [480, 800, 1200, 1800, poster.width].filter((w, i, all) => w <= p
 		margin-block-start: var(--space-12);
 		max-inline-size: var(--measure);
 		color: var(--color-text-muted);
-		font-size: var(--text-14);
+		font: var(--type-small);
 	}
 </style>

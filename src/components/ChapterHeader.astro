@@ -30,24 +30,23 @@ const { number, id, heading, subhead, small = false, class: className } = Astro.
 	}
 
 	.chapter-header__title {
-		font-size: var(--text-section);
+		font: var(--type-section);
 	}
 
 	.chapter-header__title--small {
-		font-size: var(--text-24);
+		font: var(--type-title);
 	}
 
 	.subhead {
 		max-inline-size: var(--measure);
 		color: var(--color-text-muted);
-		font-size: var(--text-18);
-		line-height: 1.4;
+		font: var(--type-intro);
 	}
 
 	/* Under a 24px h2 the subhead stays at 18, so it never matches the heading. */
 	@media (min-width: 900px) {
 		.chapter-header__title:not(.chapter-header__title--small) + .subhead {
-			font-size: var(--text-24);
+			font: var(--type-lead);
 		}
 	}
 </style>

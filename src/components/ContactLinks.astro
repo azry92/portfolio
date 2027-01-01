@@ -75,27 +75,25 @@ const links: ContactLink[] = [
 
 <style>
 	.contact__heading {
-		font-size: var(--text-16);
+		font: var(--type-body);
 	}
 
 	@media (min-width: 768px) {
 		.contact__heading {
-			font-size: var(--text-18);
+			font: var(--type-intro);
 		}
 	}
 
 	.contact__address {
 		margin-block-start: var(--space-8);
-		font-family: var(--font-display);
-		font-size: var(--text-18);
-		font-weight: var(--weight-semibold);
+		font: var(--type-title-sm);
 		overflow-wrap: anywhere;
 		user-select: all;
 	}
 
 	@media (min-width: 768px) {
 		.contact__address {
-			font-size: var(--text-24);
+			font: var(--type-title);
 		}
 	}
 
@@ -118,8 +116,7 @@ const links: ContactLink[] = [
 		padding-inline: var(--space-16);
 		border: var(--border-width) solid currentColor;
 		color: var(--color-text);
-		font-weight: var(--weight-semibold);
-		line-height: var(--leading-heading);
+		font: var(--type-strong);
 		text-decoration: none;
 	}
 
@@ -133,9 +130,9 @@ const links: ContactLink[] = [
 	@media (prefers-reduced-motion: no-preference) {
 		.contact__link {
 			transition:
-				border-color 150ms ease-out,
-				background-color 150ms ease-out,
-				color 150ms ease-out;
+				border-color var(--duration-fast) var(--ease-out),
+				background-color var(--duration-fast) var(--ease-out),
+				color var(--duration-fast) var(--ease-out);
 		}
 	}
 

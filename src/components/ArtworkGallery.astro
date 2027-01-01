@@ -176,7 +176,7 @@ const total = pieces.length;
 	}
 
 	.gallery__heading :global(h1) {
-		font-size: var(--text-display);
+		font: var(--type-display);
 	}
 
 	.gallery__heading :global(p) {
@@ -363,11 +363,11 @@ const total = pieces.length;
 	/* Crossfade between pieces; the script sets these only when motion is allowed. */
 	@media (prefers-reduced-motion: no-preference) {
 		.is-enhanced .gallery__piece[data-entering] {
-			animation: gallery-in 200ms ease-out both;
+			animation: gallery-in var(--duration-base) var(--ease-out) both;
 		}
 
 		.is-enhanced .gallery__piece[data-leaving] {
-			animation: gallery-out 200ms ease-out both;
+			animation: gallery-out var(--duration-base) var(--ease-out) both;
 		}
 	}
 

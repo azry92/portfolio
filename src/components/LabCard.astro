@@ -56,8 +56,7 @@ const external = !link.href.startsWith('/');
 	}
 
 	.lab-card__title {
-		font-size: var(--text-24);
-		font-weight: var(--weight-semibold);
+		font: var(--type-title);
 	}
 
 	.lab-card__time {
@@ -67,15 +66,11 @@ const external = !link.href.startsWith('/');
 	}
 
 	.lab-card__amount {
-		font-family: var(--font-display);
-		font-size: var(--text-32);
-		font-weight: var(--weight-bold);
-		line-height: 1;
+		font: var(--type-title-lg);
 	}
 
 	.lab-card__unit {
-		font-size: var(--text-14);
-		font-weight: var(--weight-semibold);
+		font: var(--type-label);
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
 	}
@@ -97,8 +92,7 @@ const external = !link.href.startsWith('/');
 		padding: var(--space-4) var(--space-12);
 		border: var(--border-width) solid currentColor;
 		border-radius: var(--radius-pill);
-		font-size: var(--text-14);
-		line-height: var(--leading-heading);
+		font: var(--type-small);
 	}
 
 	.lab-card .link-arrow {

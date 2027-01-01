@@ -58,9 +58,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 
 	.site-header__name {
 		color: var(--color-text);
-		font-family: var(--font-display);
-		font-size: var(--text-18);
-		font-weight: var(--weight-bold);
+		font: var(--type-title-sm);
 		text-decoration: none;
 	}
 
@@ -82,7 +80,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 		display: inline-block;
 		padding-block: var(--space-8);
 		color: var(--color-text);
-		font-weight: var(--weight-semibold);
+		font: var(--type-strong);
 		text-decoration: none;
 	}
 
@@ -109,8 +107,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 			background-color: transparent;
 			color: var(--color-text);
 			cursor: pointer;
-			font-weight: var(--weight-semibold);
-			line-height: var(--leading-heading);
+			font: var(--type-strong);
 		}
 
 		:global(.js) .site-header__toggle:focus-visible {
@@ -175,14 +172,14 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 
 	@media (prefers-reduced-motion: no-preference) {
 		.site-header__nav a {
-			transition: color 150ms ease-out;
+			transition: color var(--duration-fast) var(--ease-out);
 		}
 	}
 
 	/* Only the slide eases; with reduced motion it shows or hides at once. */
 	@media (max-width: 599.98px) and (prefers-reduced-motion: no-preference) {
 		:global(.js) .site-header {
-			transition: transform 200ms ease-out;
+			transition: transform var(--duration-base) var(--ease-out);
 		}
 	}
 </style>

@@ -46,11 +46,11 @@ const { next } = Astro.props;
 		gap: var(--space-8);
 		align-items: center;
 		min-block-size: var(--space-48);
-		font-weight: var(--weight-semibold);
+		font: var(--type-strong);
 	}
 
 	.ow-pager__small {
-		font-weight: var(--weight-regular);
+		font: var(--type-body);
 	}
 
 	.ow-pager svg {
@@ -65,7 +65,7 @@ const { next } = Astro.props;
 
 	@media (prefers-reduced-motion: no-preference) {
 		.ow-pager svg {
-			transition: transform 150ms ease-out;
+			transition: transform var(--duration-fast) var(--ease-out);
 		}
 	}
 

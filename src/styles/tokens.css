@@ -49,8 +49,35 @@
 	--text-section: clamp(var(--text-32), 1.667rem + 1.48vw, var(--text-48));
 	--leading-body: 1.6;
 	--leading-heading: 1.15;
+	--leading-ui: 1.4;
 	/* Running text in case studies and writing posts: 16px, 18px from 1200px. */
 	--text-reading: var(--text-16);
+
+	/* Text styles: size, weight, line height and face as one name, used with the font
+	   shorthand. Sora is for names, headings and figures (600 up to 24px, 700 above);
+	   Hanken Grotesk is for everything else. Use these before setting a size by hand. */
+	--type-label: var(--weight-semibold) var(--text-14) / var(--leading-heading) var(--font-body);
+	--type-small: var(--weight-regular) var(--text-14) / var(--leading-ui) var(--font-body);
+	--type-body: var(--weight-regular) var(--text-16) / var(--leading-body) var(--font-body);
+	--type-strong: var(--weight-semibold) var(--text-16) / var(--leading-ui) var(--font-body);
+	--type-reading: var(--weight-regular) var(--text-reading) / var(--leading-body) var(--font-body);
+	--type-intro: var(--weight-regular) var(--text-18) / var(--leading-body) var(--font-body);
+	--type-lead: var(--weight-regular) var(--text-24) / var(--leading-ui) var(--font-body);
+	--type-title-sm: var(--weight-semibold) var(--text-18) / var(--leading-heading) var(--font-display);
+	--type-title: var(--weight-semibold) var(--text-24) / var(--leading-heading) var(--font-display);
+	--type-title-lg: var(--weight-bold) var(--text-32) / var(--leading-heading) var(--font-display);
+	--type-section: var(--weight-bold) var(--text-section) / var(--leading-heading) var(--font-display);
+	--type-display: var(--weight-bold) var(--text-display) / var(--leading-heading) var(--font-display);
+
+	/* Motion. Fast is feedback (hover, focus), base swaps one thing for another, slow and
+	   reveal are the hero's glyph and panel. Reduced motion is handled in global.css. */
+	--duration-fast: 150ms;
+	--duration-base: 200ms;
+	--duration-slow: 400ms;
+	--duration-reveal: 900ms;
+	--ease-out: ease-out;
+	--ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+	--ease-draw: cubic-bezier(0.65, 0, 0.35, 1);
 
 	/* Spacing */
 	--space-4: 0.25rem;
