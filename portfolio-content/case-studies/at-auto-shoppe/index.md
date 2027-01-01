@@ -28,8 +28,7 @@ hero:
 mark:
   image: ./images/mark.svg
   text: "Ford Ranger Next Gen 2022"
-  alt: "A 4×4 wheel drawn in letters, its rim in red"
-  source: "Project mark: a wheel set in a search from the store’s own finder, Ford Ranger Next Gen 2022."
+  alt: "A 4×4 wheel drawn in the words Ford Ranger Next Gen 2022, its rim in red"
 index:
   fit: [interface, code]
   made: "Store design and Shopify code"

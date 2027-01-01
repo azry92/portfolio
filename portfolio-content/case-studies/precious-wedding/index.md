@@ -28,8 +28,7 @@ hero:
 mark:
   image: ./images/mark.svg
   text: "Chat with us"
-  alt: "A speech bubble drawn in letters, holding a wedding ring in red"
-  source: "Project mark: a speech bubble set in the words on the button, Chat with us."
+  alt: "A speech bubble drawn in the words Chat with us, holding a wedding ring in red"
 index:
   fit: [interface]
   made: "Reusable landing-page kit"

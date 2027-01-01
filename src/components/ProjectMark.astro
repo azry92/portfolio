@@ -1,6 +1,6 @@
 ---
-// A case study's mark: one drawing from the project, set in words from the project, with a
-// caption that says where both come from.
+// A case study's mark: one drawing from the project, set in words from the project.
+// The alt text says what it shows and quotes the words.
 import { dirname, resolve } from 'node:path';
 import type { CollectionEntry } from 'astro:content';
 import TextMatrix from './TextMatrix.astro';
@@ -15,24 +15,15 @@ const { mark } = entry.data;
 
 {
 	mark && entry.filePath && (
-		<figure class="project-mark">
+		<div class="project-mark">
 			<TextMatrix path={resolve(dirname(entry.filePath), mark.image)} text={mark.text} label={entry.id} alt={mark.alt} />
-			<figcaption>{mark.source}</figcaption>
-		</figure>
+		</div>
 	)
 }
 
 <style>
 	.project-mark {
-		display: grid;
-		gap: var(--space-16);
 		max-inline-size: 14rem;
-	}
-
-	figcaption {
-		max-inline-size: 34ch;
-		color: var(--color-text-muted);
-		font: var(--type-small);
 	}
 
 	/* The hero column sets the width from here. */

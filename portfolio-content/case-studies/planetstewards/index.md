@@ -29,8 +29,7 @@ hero:
 mark:
   image: ./images/mark.svg
   text: "Human interventions"
-  alt: "Earth drawn in letters, with debris around it and one orbit in red"
-  source: "Project mark: Earth and its debris, set in what the first pictures lacked, human interventions."
+  alt: "Earth drawn in the words human interventions, with debris around it and one orbit in red"
 index:
   fit: [interface, visual]
   made: "Identity, website and motion piece"
