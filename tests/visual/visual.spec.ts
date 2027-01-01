@@ -14,6 +14,12 @@ for (const route of pipeline.routes as string[]) {
 			await page.emulateMedia({ reducedMotion: 'reduce' });
 			await page.goto(route + (hash[route] ?? ''), { waitUntil: 'networkidle' });
 			await page.evaluate(() => document.fonts.ready);
+			// A full-page capture does not wait for lazy images, so load them all first.
+			await page.evaluate(async () => {
+				const images = [...document.images];
+				for (const image of images) image.loading = 'eager';
+				await Promise.all(images.map((image) => image.decode().catch(() => undefined)));
+			});
 			// The Fun wall is sized from the window height, which shifts during a full-page capture.
 			await page.evaluate(() => {
 				const stage = document.querySelector<HTMLElement>('.gallery__stage');

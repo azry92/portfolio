@@ -13,7 +13,10 @@
 </div>
 
 <style>
+	/* Last in main: on a page shorter than the window, sticky holds it down by the footer. */
 	.back-to-top {
+		position: sticky;
+		inset-block-start: 100vh;
 		padding-block-start: var(--space-32);
 	}
 
