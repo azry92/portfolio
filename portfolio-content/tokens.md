@@ -18,28 +18,25 @@
 
 The accent red comes from my own red-and-black paintings.
 ## Type
-- Display: Sora, weights 600 (up to 24px) and 700 (above), 300 for a concept tagline
+- Display: Sora, weights 600 (up to 24px) and 700 (above)
 - Body: Hanken Grotesk, weights 400 and 600 plus italic (blockquotes in writing posts)
-- Scale (px): 12 / 14 / 16 / 18 / 20 / 24 / 32 / 40 / 48 / 64 / 80 / 96 / 128
-- Display steps: name about 92 to 180 (the home h1's two-line name, the largest text on the site; sized so ISMAIL fits at 360); hero 48 to 128 (About headline); page h1 32 to 80; section h2 32 to 48; labels 14. Contrast comes from scale, not colour.
-- Reading size (`--text-reading`): 16, 18 from 1200px, case study prose and writing post bodies
+- Scale (px): 14 / 16 / 18 / 20 / 24 / 32 / 40 / 48 / 64 / 80 / 96 / 128
+- Display steps: name about 92 to 180 (the home h1's two-line name, the largest text on the site; sized so ISMAIL fits at 360); hero 48 to 128 (About headline); page h1 32 to 80; section h2 32 to 48; labels 14. Headings contrast by scale; subtitles and subheads by the muted colour.
+- Body size (`--text-body`): 16, 18 from 1200px, on every page
 - Line height: body 1.6, UI text and captions 1.4, headings 1.15
 - Text styles (`--type-*`, set with the `font` shorthand; use one of these before setting a size by hand):
 
 | Style | Size | Weight | Line height | Face | Used for |
 |---|---|---|---|---|---|
-| label | 14 | 600 | 1.15 | Hanken Grotesk | uppercase labels, table heads, step numbers |
-| small | 14 | 400 | 1.4 | Hanken Grotesk | captions, facts, footer |
-| body | 16 | 400 | 1.6 | Hanken Grotesk | running text, table cells |
-| strong | 16 | 600 | 1.4 | Hanken Grotesk | nav, buttons, links, fact values |
-| reading | 16, 18 from 1200px | 400 | 1.6 | Hanken Grotesk | case study prose |
-| intro | 18 | 400 | 1.6 | Hanken Grotesk | home about, bio |
-| lead | 24 | 400 | 1.4 | Hanken Grotesk | subtitles, chapter subheads, rules |
-| title-sm | 18 | 600 | 1.15 | Sora | small titles, the header name |
-| title | 24 | 600 | 1.15 | Sora | h3, card and stage titles |
-| title-lg | 32 | 700 | 1.15 | Sora | figures, large card titles |
-| section | 32 to 48 | 700 | 1.15 | Sora | h2, stat figures |
+| small | 14 | 400 | 1.4 | Hanken Grotesk | captions, fact names, footer |
+| label | 14 | 600 | 1.4 | Hanken Grotesk | nav, the header name, buttons, links, uppercase labels, table heads, fact values |
+| body | 16, 18 from 1200px | 400 | 1.6 | Hanken Grotesk | everything read as a sentence: prose, intros, subtitles, subheads, rules |
+| title | 24 | 600 | 1.15 | Sora | h3, card and stage titles, the hero claim |
+| section | 32 to 48 | 700 | 1.15 | Sora | h2, every outcome figure |
 | display | 32 to 80 | 700 | 1.15 | Sora | page h1, the lead stat |
+
+- Six styles cover the site. Subtitles and subheads share the body style with the prose and differ by the muted colour, so tone carries that step, not size. Only the home name, code and the text-matrix marks set a size of their own.
+
 ## Motion
 - Durations: fast 150ms (hover and focus), base 200ms (one thing replacing another), slow 400ms and reveal 900ms (the home hero).
 - Easing: ease-out by default; `--ease-reveal` for the hero panel, `--ease-draw` for the glyph outline.

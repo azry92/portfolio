@@ -43,7 +43,7 @@ const { items } = Astro.props;
 
 	.rule-list__text {
 		max-inline-size: var(--measure);
-		font: var(--type-intro);
+		font: var(--type-body);
 	}
 
 	@media (min-width: 600px) {
@@ -55,13 +55,12 @@ const { items } = Astro.props;
 	@media (min-width: 900px) {
 		.rule-list__number {
 			grid-column: 1;
-			/* Level with the first line of the larger rule text. */
-			padding-block-start: 0.35em;
+			/* Level with the first line of the rule text. */
+			padding-block-start: 0.25em;
 		}
 
 		.rule-list__text {
 			grid-column: 2 / span 7;
-			font: var(--type-lead);
 		}
 	}
 </style>

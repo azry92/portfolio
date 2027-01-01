@@ -65,8 +65,9 @@ const labels = head.map((cell) => cell.replace(/<[^>]+>/g, ''));
 		text-transform: uppercase;
 	}
 
+	/* Row headers are whole sentences: same size as the cells, set apart by position. */
 	tbody th {
-		font: var(--type-strong);
+		font: var(--type-body);
 	}
 
 	@media (min-width: 720px) {

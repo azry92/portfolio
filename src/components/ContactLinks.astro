@@ -78,23 +78,11 @@ const links: ContactLink[] = [
 		font: var(--type-body);
 	}
 
-	@media (min-width: 768px) {
-		.contact__heading {
-			font: var(--type-intro);
-		}
-	}
-
 	.contact__address {
 		margin-block-start: var(--space-8);
-		font: var(--type-title-sm);
+		font: var(--type-title);
 		overflow-wrap: anywhere;
 		user-select: all;
-	}
-
-	@media (min-width: 768px) {
-		.contact__address {
-			font: var(--type-title);
-		}
 	}
 
 	.contact__links {
@@ -116,7 +104,7 @@ const links: ContactLink[] = [
 		padding-inline: var(--space-16);
 		border: var(--border-width) solid currentColor;
 		color: var(--color-text);
-		font: var(--type-strong);
+		font: var(--type-label);
 		text-decoration: none;
 	}
 

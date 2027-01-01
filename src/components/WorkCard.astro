@@ -89,10 +89,9 @@ const rows = [
 		min-inline-size: 0;
 	}
 
-	/* 16px keeps the longest name, PLANETSTEWARDS, on one line beside its cover at 360px. */
+	/* The label style keeps the longest name, PLANETSTEWARDS, on one line beside its cover at 360px. */
 	.work-card__title {
-		font: var(--type-title-sm);
-		font-size: var(--text-16);
+		font: var(--type-label);
 		overflow-wrap: break-word;
 	}
 
@@ -106,7 +105,7 @@ const rows = [
 
 	.work-card__figure {
 		margin-inline-end: var(--space-4);
-		font: var(--type-title-lg);
+		font: var(--type-section);
 	}
 
 	@media (min-width: 600px) {
@@ -117,19 +116,11 @@ const rows = [
 		}
 
 		.work-card__title {
-			font: var(--type-title-sm);
-		}
-
-		.work-card--lead .work-card__title {
-			font: var(--type-title-lg);
+			font: var(--type-title);
 		}
 
 		.work-card__outcome {
 			font: var(--type-body);
-		}
-
-		.work-card--lead .work-card__figure {
-			font: var(--type-section);
 		}
 	}
 

@@ -81,7 +81,7 @@ const steps = run.items.map((item) => {
 	}
 
 	.scroll-steps__text strong {
-		font-weight: var(--weight-semibold);
+		font: var(--type-label);
 	}
 
 	/* Snap row: two phones and a peek, each step's text under its phone. */
@@ -129,7 +129,11 @@ const steps = run.items.map((item) => {
 
 		.scroll-steps__text {
 			grid-column: 3 / -1;
-			font: var(--type-intro);
+			font: var(--type-body);
+		}
+
+		.scroll-steps__text strong {
+			font: var(--type-title);
 		}
 	}
 
@@ -181,7 +185,7 @@ const steps = run.items.map((item) => {
 			align-content: center;
 			min-block-size: 70svh;
 			color: var(--color-text-muted);
-			font: var(--type-lead);
+			font: var(--type-body);
 		}
 
 		.scroll-steps[data-enhanced] .scroll-steps__step + .scroll-steps__step .scroll-steps__text {

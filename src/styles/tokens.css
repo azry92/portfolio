@@ -21,11 +21,9 @@
 	/* Type */
 	--font-display: var(--font-sora);
 	--font-body: var(--font-hanken-grotesk);
-	--weight-light: 300;
 	--weight-regular: 400;
 	--weight-semibold: 600;
 	--weight-bold: 700;
-	--text-12: 0.75rem;
 	--text-14: 0.875rem;
 	--text-16: 1rem;
 	--text-18: 1.125rem;
@@ -50,22 +48,16 @@
 	--leading-body: 1.6;
 	--leading-heading: 1.15;
 	--leading-ui: 1.4;
-	/* Running text in case studies and writing posts: 16px, 18px from 1200px. */
-	--text-reading: var(--text-16);
+	/* Everything that reads as a sentence: 16px, 18px from 1200px. */
+	--text-body: var(--text-16);
 
 	/* Text styles: size, weight, line height and face as one name, used with the font
 	   shorthand. Sora is for names, headings and figures (600 up to 24px, 700 above);
 	   Hanken Grotesk is for everything else. Use these before setting a size by hand. */
-	--type-label: var(--weight-semibold) var(--text-14) / var(--leading-heading) var(--font-body);
+	--type-label: var(--weight-semibold) var(--text-14) / var(--leading-ui) var(--font-body);
 	--type-small: var(--weight-regular) var(--text-14) / var(--leading-ui) var(--font-body);
-	--type-body: var(--weight-regular) var(--text-16) / var(--leading-body) var(--font-body);
-	--type-strong: var(--weight-semibold) var(--text-16) / var(--leading-ui) var(--font-body);
-	--type-reading: var(--weight-regular) var(--text-reading) / var(--leading-body) var(--font-body);
-	--type-intro: var(--weight-regular) var(--text-18) / var(--leading-body) var(--font-body);
-	--type-lead: var(--weight-regular) var(--text-24) / var(--leading-ui) var(--font-body);
-	--type-title-sm: var(--weight-semibold) var(--text-18) / var(--leading-heading) var(--font-display);
+	--type-body: var(--weight-regular) var(--text-body) / var(--leading-body) var(--font-body);
 	--type-title: var(--weight-semibold) var(--text-24) / var(--leading-heading) var(--font-display);
-	--type-title-lg: var(--weight-bold) var(--text-32) / var(--leading-heading) var(--font-display);
 	--type-section: var(--weight-bold) var(--text-section) / var(--leading-heading) var(--font-display);
 	--type-display: var(--weight-bold) var(--text-display) / var(--leading-heading) var(--font-display);
 
@@ -124,6 +116,6 @@
 
 @media (min-width: 1200px) {
 	:root {
-		--text-reading: var(--text-18);
+		--text-body: var(--text-18);
 	}
 }

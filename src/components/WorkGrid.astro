@@ -61,7 +61,7 @@ const caseStudies = (await getCollection('caseStudies')).sort((a, b) => a.data.o
 		justify-content: space-between;
 		inline-size: 100%;
 		padding-block: var(--space-16);
-		font: var(--type-title-sm);
+		font: var(--type-title);
 	}
 
 	/* From 600px the lead card runs the full width and the other two share the row under it. */
@@ -89,10 +89,6 @@ const caseStudies = (await getCollection('caseStudies')).sort((a, b) => a.data.o
 			margin-block-start: 0;
 			padding-block-start: 0;
 			border: 0;
-		}
-
-		.work__more :global(.short-card) {
-			font: var(--type-title);
 		}
 	}
 
