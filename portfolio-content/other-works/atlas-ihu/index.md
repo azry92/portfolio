@@ -11,6 +11,10 @@ cover: ./images/page-hero-atlas.png
 cover_alt: "Atlas concept application on existing IHU"
 cover_focus: "50%"
 og_focus: { y: 0.44 }
+index:
+  fit: [interface, visual]
+  made: "Head-unit theme"
+  evidence: "Best Theme, ACO Tech × MMU ATLAS"
 ---
 ## Overview
 <!-- layout: hero, title and overview left, head-unit screen right -->

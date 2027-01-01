@@ -13,6 +13,10 @@ type: "other-works"
 cover: ./images/page-hero.png
 cover_alt: "Malaysia Bridal Fashion Week homepage with event description"
 cover_focus: "50%"
+index:
+  fit: [interface]
+  made: "Event website, designed and built"
+  evidence: "23 designer pages"
 ---
 ## Overview
 <!-- layout: hero, title and overview left, browser mockup right -->

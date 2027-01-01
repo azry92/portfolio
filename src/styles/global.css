@@ -272,7 +272,7 @@ main[tabindex='-1']:focus {
 	}
 }
 
-/* A text link with a trailing arrow that steps right on hover: Other Works, Fun, a live
+/* A text link with a trailing arrow that steps right on hover: All work, Fun, a live
    site, the 404's way back. Put the arrow in a span.link-arrow__arrow. */
 .link-arrow {
 	display: inline-flex;

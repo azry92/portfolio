@@ -10,4 +10,8 @@ video_label: "Screen recording: Ford, Ranger, Next Gen (2022–Current), then Se
 poster: ./poster.png
 link: { href: "/work/at-auto-shoppe#a-part-only-shows-if-it-fits-your-truck", label: AT Auto Shoppe case study }
 order: 1
+year: "2026"
+index:
+  fit: [interface, code]
+  made: "Interface and Liquid section"
 ---

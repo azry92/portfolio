@@ -1,13 +1,19 @@
 ---
 // "01 / Selected work": a hairline, the numbered label as the h2, the case study cards in
-// frontmatter order with the first as the large lead card, then Other Works and Fun as text-link rows.
-import { getCollection } from 'astro:content';
+// frontmatter order with the first as the large lead card, then All work and Fun as text-link rows.
+import { getCollection, getEntry } from 'astro:content';
 import SectionLabel from './SectionLabel.astro';
 import WorkCard from './WorkCard.astro';
 import ShortCard from './ShortCard.astro';
 import { work } from '../data/site';
+import { getWorkRows } from '../lib/work-index';
 
 const caseStudies = (await getCollection('caseStudies')).sort((a, b) => a.data.order - b.data.order);
+const fun = await getEntry('fun', 'index');
+const counts: Record<string, number> = {
+	'/other-works': (await getWorkRows()).length,
+	'/fun': fun!.data.items.length,
+};
 ---
 
 <section id="work" class="work section-rule grid-12" aria-labelledby="work-title">
@@ -25,7 +31,7 @@ const caseStudies = (await getCollection('caseStudies')).sort((a, b) => a.data.o
 		{
 			work.more.map((item) => (
 				<li>
-					<ShortCard {...item} />
+					<ShortCard {...item} count={counts[item.href]!} />
 				</li>
 			))
 		}
@@ -51,7 +57,7 @@ const caseStudies = (await getCollection('caseStudies')).sort((a, b) => a.data.o
 		border-block-start: var(--rule);
 	}
 
-	/* Other Works and Fun: one text link per row, a hairline above each. */
+	/* All work and Fun: one text link per row, a hairline above each. */
 	.work__more > li {
 		border-block-start: var(--rule);
 	}

@@ -1,63 +1,36 @@
 ---
-import { getCollection } from 'astro:content';
+// All work: every case study, Lab build and other work in one filterable table.
+// The address stays /other-works so older links keep working.
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import OtherWorkRow from '../../components/OtherWorkRow.astro';
-import { work } from '../../data/site';
+import WorkIndex from '../../components/WorkIndex.astro';
+import { site, workIndex } from '../../data/site';
+import { getWorkRows } from '../../lib/work-index';
 
-const entries = (await getCollection('otherWorks')).sort((a, b) => a.data.order - b.data.order);
-const heading = work.more.find((item) => item.href === '/other-works')!.label;
-const description =
-	'Smaller projects by Ismail Azry: an event website for Malaysia Bridal Fashion Week and an in-car theme for Proton head units.';
+const rows = await getWorkRows();
 ---
 
-<BaseLayout title={`${heading} | Ismail Azry`} description={description}>
-	<div class="other-works container">
-		<h1 class="other-works__title">{heading}</h1>
-		<ul class="other-works__list" role="list">
-			{
-				entries.map((entry, i) => (
-					<li>
-						<OtherWorkRow entry={entry} priority={i === 0} />
-					</li>
-				))
-			}
-		</ul>
+<BaseLayout title={`${workIndex.title} | ${site.name}`} description={workIndex.description}>
+	<div class="all-work container">
+		<h1 class="all-work__title">{workIndex.title}</h1>
+		<WorkIndex rows={rows} />
 	</div>
 </BaseLayout>
 
 <style>
-	.other-works {
+	.all-work {
 		display: grid;
 		gap: var(--space-32);
 		padding-block: var(--space-48) var(--space-32);
 	}
 
-	.other-works__title {
+	.all-work__title {
 		font: var(--type-display);
 	}
 
-	.other-works__list {
-		display: grid;
-		padding: 0;
-		list-style: none;
-	}
-
-	/* A hairline between projects, none above the first. */
-	.other-works__list > li + li {
-		margin-block-start: var(--space-32);
-		padding-block-start: var(--space-32);
-		border-block-start: var(--border-width) solid var(--color-border);
-	}
-
 	@media (min-width: 600px) {
-		.other-works {
+		.all-work {
 			gap: var(--space-48);
 			padding-block-start: var(--space-64);
-		}
-
-		.other-works__list > li + li {
-			margin-block-start: var(--space-48);
-			padding-block-start: var(--space-48);
 		}
 	}
 </style>

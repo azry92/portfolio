@@ -26,6 +26,9 @@ hero:
   frame: browser
   image: ./images/home-page-hero.png
   alt: "PLANETSTEWARDS homepage hero on desktop"
+index:
+  fit: [interface, visual]
+  made: "Identity, website and motion piece"
 ---
 ## The pictures showed planets, not people
 <!-- layout: hero, title and overview left, browser mockup right -->

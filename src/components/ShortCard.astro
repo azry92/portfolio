@@ -1,12 +1,21 @@
 ---
-// A label-only link on home under the case study cards: Other Works and Fun, as a text
-// link with an arrow (.link-arrow in global.css). WorkGrid sets the hairline rows.
+// A label-only link on home under the case study cards: All work and Fun, as a text
+// link with its item count and an arrow (.link-arrow in global.css). WorkGrid sets the hairline rows.
 interface Props {
 	label: string;
 	href: string;
+	/** How many pieces the page holds. */
+	count: number;
 }
 
-const { label, href } = Astro.props;
+const { label, href, count } = Astro.props;
 ---
 
-<a class="link-arrow short-card" href={href}>{label} <span class="link-arrow__arrow" aria-hidden="true">→</span></a>
+<a class="link-arrow short-card" href={href}><span>{label} <span class="short-card__count">{count}<span class="visually-hidden"> pieces</span></span></span> <span class="link-arrow__arrow" aria-hidden="true">→</span></a>
+
+<style>
+	.short-card__count {
+		margin-inline-start: var(--space-4);
+		font: var(--type-body);
+	}
+</style>

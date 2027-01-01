@@ -10,4 +10,8 @@ video_label: "Screen recording: make, model and generation, then a product categ
 poster: ./poster.png
 link: { href: "/work/at-auto-shoppe#five-steps-from-truck-to-part", label: AT Auto Shoppe case study }
 order: 2
+year: "2026"
+index:
+  fit: [interface, code]
+  made: "Interface and Liquid section"
 ---
