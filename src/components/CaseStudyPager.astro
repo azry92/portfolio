@@ -55,11 +55,8 @@ const { prev, next } = Astro.props;
 		display: flex;
 		gap: var(--space-16);
 		align-items: center;
-		font-family: var(--font-display);
+		font: var(--type-title);
 		/* 24px on a phone keeps PLANETSTEWARDS and its arrow on one line at 360px. */
-		font-size: var(--text-24);
-		font-weight: var(--weight-bold);
-		line-height: var(--leading-heading);
 	}
 
 	.pager__name svg {
@@ -97,7 +94,7 @@ const { prev, next } = Astro.props;
 
 	@media (min-width: 600px) {
 		.pager__name {
-			font-size: var(--text-section);
+			font: var(--type-section);
 		}
 	}
 
@@ -133,7 +130,7 @@ const { prev, next } = Astro.props;
 
 	@media (prefers-reduced-motion: no-preference) {
 		.pager__name svg {
-			transition: transform 150ms ease-out;
+			transition: transform var(--duration-fast) var(--ease-out);
 		}
 
 		.pager__next:hover svg {

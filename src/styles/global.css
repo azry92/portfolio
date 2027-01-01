@@ -181,13 +181,10 @@ a:active {
 .section-label {
 	display: flex;
 	/* The body face even when the label is the section's h2. */
-	font-family: var(--font-body);
+	font: var(--type-label);
 	gap: var(--space-8);
 	align-items: center;
-	font-size: var(--text-14);
-	font-weight: var(--weight-semibold);
 	letter-spacing: 0.08em;
-	line-height: var(--leading-heading);
 	text-transform: uppercase;
 }
 
@@ -213,7 +210,7 @@ main[tabindex='-1']:focus {
 	padding: var(--space-8) var(--space-16);
 	background-color: var(--color-surface);
 	color: var(--color-text);
-	font-weight: var(--weight-semibold);
+	font: var(--type-strong);
 	transform: translateY(calc(-100% - var(--space-16)));
 }
 
@@ -231,8 +228,7 @@ main[tabindex='-1']:focus {
 	border-radius: var(--radius-pill);
 	background-color: var(--color-accent);
 	color: var(--color-text-inverse);
-	font-weight: var(--weight-semibold);
-	line-height: var(--leading-heading);
+	font: var(--type-strong);
 	text-decoration: none;
 }
 
@@ -262,8 +258,7 @@ main[tabindex='-1']:focus {
 	background-color: transparent;
 	color: var(--color-text);
 	cursor: pointer;
-	font-weight: var(--weight-semibold);
-	line-height: var(--leading-heading);
+	font: var(--type-strong);
 	text-decoration: none;
 }
 
@@ -288,7 +283,7 @@ main[tabindex='-1']:focus {
 	align-items: baseline;
 	padding-block: var(--space-8);
 	color: var(--color-text);
-	font-weight: var(--weight-semibold);
+	font: var(--type-strong);
 	text-decoration: none;
 }
 
@@ -306,12 +301,12 @@ main[tabindex='-1']:focus {
 	.button-primary,
 	.button-square {
 		transition:
-			background-color 150ms ease-out,
-			color 150ms ease-out;
+			background-color var(--duration-fast) var(--ease-out),
+			color var(--duration-fast) var(--ease-out);
 	}
 
 	.link-arrow__arrow {
-		transition: transform 150ms ease-out;
+		transition: transform var(--duration-fast) var(--ease-out);
 	}
 
 	.link-arrow:hover .link-arrow__arrow {
@@ -320,8 +315,8 @@ main[tabindex='-1']:focus {
 }
 
 /* Anchor jumps (/#work, #contact, skip link) stop below the sticky header:
-   a fixed 56px bar with the Menu button below 600px, one line of nav from 600px (75px).
-   Without JS the mobile nav wraps under the name (111px). */
+   a fixed 56px bar with the Menu button below 600px, one line of nav from 600px (71px).
+   Without JS the mobile nav wraps under the name (about 100px). */
 html {
 	--header-h: 7rem;
 
@@ -335,7 +330,7 @@ html.js {
 @media (min-width: 600px) {
 	html,
 	html.js {
-		--header-h: 4.75rem;
+		--header-h: 4.5rem;
 	}
 }
 

@@ -89,7 +89,7 @@ const columns = Math.max(...stages.map((stage) => stage.row.items.length));
 	}
 
 	.stage__label h3 {
-		font-size: var(--text-24);
+		font: var(--type-title);
 	}
 
 	@media (min-width: 600px) {
@@ -108,10 +108,6 @@ const columns = Math.max(...stages.map((stage) => stage.row.items.length));
 	}
 
 	@media (min-width: 1200px) {
-		.stage__label h3 {
-			font-size: var(--text-32);
-		}
-
 		/* Phones in columns 1 to 8, the label in 10 to 12. */
 		.stage:not(.stage--scroll) {
 			grid-template-columns: repeat(12, minmax(0, 1fr));

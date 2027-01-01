@@ -37,7 +37,7 @@ const { heading, entries, class: className } = Astro.props;
 <style>
 	.cv-list__heading {
 		padding-block-end: var(--space-12);
-		font-size: var(--text-18);
+		font: var(--type-title-sm);
 	}
 
 	.cv-list__entries {
@@ -57,12 +57,11 @@ const { heading, entries, class: className } = Astro.props;
 	}
 
 	.cv-list__title {
-		font-weight: var(--weight-semibold);
-		line-height: var(--leading-heading);
+		font: var(--type-strong);
 	}
 
 	.cv-list__dates {
 		color: var(--color-text-muted);
-		font-size: var(--text-14);
+		font: var(--type-small);
 	}
 </style>

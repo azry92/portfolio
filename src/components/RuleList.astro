@@ -38,15 +38,12 @@ const { items } = Astro.props;
 	}
 
 	.rule-list__number {
-		font-size: var(--text-14);
-		font-weight: var(--weight-semibold);
-		line-height: 1.6;
+		font: var(--type-label);
 	}
 
 	.rule-list__text {
 		max-inline-size: var(--measure);
-		font-size: var(--text-18);
-		line-height: 1.4;
+		font: var(--type-intro);
 	}
 
 	@media (min-width: 600px) {
@@ -64,7 +61,7 @@ const { items } = Astro.props;
 
 		.rule-list__text {
 			grid-column: 2 / span 7;
-			font-size: var(--text-24);
+			font: var(--type-lead);
 		}
 	}
 </style>

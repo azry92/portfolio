@@ -91,7 +91,7 @@ const { showNav = true, fullWidth = false } = Astro.props;
 		gap: var(--space-8) var(--space-24);
 		padding: 0;
 		list-style: none;
-		font-size: var(--text-14);
+		font: var(--type-small);
 	}
 
 	.site-footer__nav a {
@@ -108,12 +108,12 @@ const { showNav = true, fullWidth = false } = Astro.props;
 
 	@media (prefers-reduced-motion: no-preference) {
 		.site-footer__nav a {
-			transition: color 150ms ease-out;
+			transition: color var(--duration-fast) var(--ease-out);
 		}
 	}
 
 	.site-footer__line {
 		color: var(--color-text-muted);
-		font-size: var(--text-14);
+		font: var(--type-small);
 	}
 </style>

@@ -1,0 +1,51 @@
+---
+// A piece of work's facts as labelled rows under hairlines, the same rows in the same order
+// for every project, like the specification plate on a vehicle part. `split` sets the rows
+// in two columns, for a card wide enough to hold them.
+interface Props {
+	rows: { label: string; value: string }[];
+	split?: boolean;
+}
+
+const { rows, split = false } = Astro.props;
+---
+
+<dl class:list={['spec-plate', { 'spec-plate--split': split }]}>
+	{
+		rows.map(({ label, value }) => (
+			<div>
+				<dt>{label}</dt>
+				<dd>{value}</dd>
+			</div>
+		))
+	}
+</dl>
+
+<style>
+	.spec-plate {
+		font: var(--type-small);
+	}
+
+	.spec-plate > div {
+		display: grid;
+		grid-template-columns: 5rem minmax(0, 1fr);
+		padding-block: var(--space-8);
+		border-block-start: var(--rule);
+	}
+
+	dt {
+		color: var(--color-text-muted);
+	}
+
+	dd {
+		font-weight: var(--weight-semibold);
+	}
+
+	@media (min-width: 600px) {
+		.spec-plate--split {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: var(--gutter);
+		}
+	}
+</style>

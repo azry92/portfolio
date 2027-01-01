@@ -39,12 +39,12 @@ const { subsections } = Astro.props;
 	}
 
 	.text-columns__title {
-		font-size: var(--text-24);
+		font: var(--type-title);
 	}
 
 	/* Columns are narrow, so the body stays at 16px. */
 	.text-columns__column :global(.prose) {
-		font-size: var(--text-16);
+		font: var(--type-body);
 	}
 
 	@media (min-width: 900px) {

@@ -13,7 +13,10 @@
 </div>
 
 <style>
+	/* Last in main: on a page shorter than the window, sticky holds it down by the footer. */
 	.back-to-top {
+		position: sticky;
+		inset-block-start: 100vh;
 		padding-block-start: var(--space-32);
 	}
 
@@ -23,7 +26,7 @@
 		gap: var(--space-8);
 		align-items: center;
 		padding-block: var(--space-8);
-		font-weight: var(--weight-semibold);
+		font: var(--type-strong);
 	}
 
 	.back-to-top__link svg {

@@ -206,7 +206,7 @@ const subsectionClass = (sub: Subsection) => [
 
 	.cs-subsection__title {
 		margin-block-end: calc(var(--space-16) - var(--space-24));
-		font-size: var(--text-24);
+		font: var(--type-title);
 	}
 
 	/* "One headline, body below": the subsection heading is the section's headline. */
@@ -216,7 +216,7 @@ const subsectionClass = (sub: Subsection) => [
 
 	.cs-subsection--headline .cs-subsection__title {
 		max-inline-size: 18ch;
-		font-size: var(--text-display);
+		font: var(--type-display);
 	}
 
 	/* Logo and other uniform rows stay small: a mark doesn't need the full width. */
@@ -239,7 +239,7 @@ const subsectionClass = (sub: Subsection) => [
 
 	.cs-stats__source :global(.prose) {
 		color: var(--color-text-muted);
-		font-size: var(--text-14);
+		font: var(--type-small);
 	}
 
 	@media (min-width: 600px) {

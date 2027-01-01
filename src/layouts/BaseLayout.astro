@@ -99,8 +99,8 @@ const ogImageUrl = new URL(ogImage.src, Astro.site).href;
 				<>
 					<main id="main" tabindex="-1">
 						<slot />
+						{showBackToTop && <BackToTop />}
 					</main>
-					{showBackToTop && <BackToTop />}
 					<SiteFooter showNav={showFooterNav} fullWidth={fullWidth} />
 				</>
 			) : (

@@ -8,7 +8,7 @@ glance:
   figure: "1,200+"
   outcome: "1,200+ non-branded Google clicks since launch."
 role: "Product design + Shopify development"
-card_meta: "Shopify store, 2026"
+year: "2026"
 team: "Solo, with the sales team"
 timeline: "Feb 2026 – Present"
 platform: "Shopify"

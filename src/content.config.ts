@@ -75,8 +75,8 @@ const caseStudies = defineCollection({
 					path: ['figure'],
 				})
 				.optional(),
-			/** The home card's meta line under the name: kind, year ("Shopify store, 2026"). */
-			card_meta: z.string().min(1).optional(),
+			/** The year or years on the home card's spec plate ("2026", "2024–25"). */
+			year: z.string().min(1),
 			/** The case study hero's device frame and screenshot. A browser hero is also the home card cover; a phone hero is not (the card uses `cover`). */
 			hero: z
 				.object({

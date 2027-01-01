@@ -72,7 +72,7 @@ const groups = [...new Set(items.map((item) => item.group))].map((group) => ({
 	}
 
 	.artwork-index__title {
-		font-size: var(--text-section);
+		font: var(--type-section);
 	}
 
 	.artwork-index__groups {
@@ -96,10 +96,7 @@ const groups = [...new Set(items.map((item) => item.group))].map((group) => ({
 	}
 
 	.artwork-index__name {
-		font-family: var(--font-body);
-		font-size: var(--text-16);
-		font-weight: var(--weight-semibold);
-		line-height: var(--leading-heading);
+		font: var(--type-strong);
 	}
 
 	.artwork-index__thumbs {
