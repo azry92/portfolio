@@ -1,24 +1,24 @@
 ---
-// A post's mark redrawn as its title's characters, sized by darkness (src/lib/text-matrix.ts).
-// A mark, never a background: one per post, beside its title. Renders nothing when the post
-// has no mark. Hidden from screen readers; the title next to it is the accessible text.
-import type { Post } from '../lib/writing';
-import { frontmatterImagePath } from '../lib/frontmatter-image';
+// A mark redrawn as the characters of `text`, sized by darkness (src/lib/text-matrix.ts).
+// A mark, never a background. With `alt` it is an image to screen readers; without, it is
+// hidden and the title next to it is the accessible text.
 import { renderMatrix } from '../lib/text-matrix';
 
 interface Props {
-	post: Post;
+	/** Absolute path of the source drawing. */
+	path: string;
+	text: string;
+	/** Names the mark in build messages. */
+	label: string;
+	alt?: string;
 	class?: string;
 }
 
-const { post, class: className } = Astro.props;
-const matrix =
-	post.data.mark && post.filePath
-		? await renderMatrix(await frontmatterImagePath(post.filePath, 'mark'), post.data.title, post.id)
-		: undefined;
+const { path, text, label, alt, class: className } = Astro.props;
+const { svg } = await renderMatrix(path, text, label);
 ---
 
-{matrix && <div class:list={['text-matrix-wrap', className]} set:html={matrix.svg} />}
+<div class:list={['text-matrix-wrap', className]} role={alt ? 'img' : undefined} aria-label={alt} set:html={svg} />
 
 <style>
 	.text-matrix-wrap :global(.text-matrix) {

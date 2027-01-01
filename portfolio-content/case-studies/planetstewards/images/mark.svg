@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 260" width="280" height="260">
+	<path fill="#fff" d="M0 0h280v260H0z"/>
+	<defs>
+		<linearGradient id="g"><stop stop-color="#808080"/><stop offset=".6"/></linearGradient>
+	</defs>
+	<path d="M40 30h10v10h-10zM90 0h10v10h-10zM180 10h10v10h-10zM230 30h10v10h-10zM260 90h10v10h-10zM10 80h10v10h-10zM60 60h10v10h-10zM30 210h10v10h-10zM90 230h10v10h-10zM140 250h10v10h-10zM200 220h10v10h-10zM240 190h10v10h-10zM10 160h10v10h-10zM50 240h10v10h-10zM220 250h10v10h-10z"/>
+	<path fill="none" stroke="#c1121f" stroke-width="10" d="M8 130a132 46 0 0 1 264 0" transform="rotate(-24 140 130)"/>
+	<circle cx="140" cy="130" r="92" fill="#fff"/>
+	<circle cx="140" cy="130" r="80" fill="url(#g)"/>
+	<path fill="none" stroke="#fff" stroke-width="36" d="M8 130a132 46 0 0 0 264 0" transform="rotate(-24 140 130)"/>
+	<path fill="none" stroke="#c1121f" stroke-width="12" d="M8 130a132 46 0 0 0 264 0" transform="rotate(-24 140 130)"/>
+</svg>

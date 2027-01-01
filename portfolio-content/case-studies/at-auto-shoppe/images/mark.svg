@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" width="280" height="280">
+	<path fill="#fff" d="M0 0h280v280H0z"/>
+	<circle cx="140" cy="140" r="122" fill="none" stroke="#000" stroke-width="36"/>
+	<path stroke="#000" stroke-width="22" d="M140 140V58" transform="rotate(0 140 140)"/>
+	<path stroke="#000" stroke-width="22" d="M140 140V58" transform="rotate(72 140 140)"/>
+	<path stroke="#000" stroke-width="22" d="M140 140V58" transform="rotate(144 140 140)"/>
+	<path stroke="#000" stroke-width="22" d="M140 140V58" transform="rotate(216 140 140)"/>
+	<path stroke="#000" stroke-width="22" d="M140 140V58" transform="rotate(288 140 140)"/>
+	<circle cx="140" cy="140" r="92" fill="none" stroke="#c1121f" stroke-width="14"/>
+	<circle cx="140" cy="140" r="28"/>
+</svg>

@@ -25,6 +25,11 @@ hero:
   frame: phone
   image: ./images/home-page-image-slider.png
   alt: "Precious Wedding homepage on mobile, with a couple photo and the line We're ready to make memories with you"
+mark:
+  image: ./images/mark.svg
+  text: "Chat with us"
+  alt: "A speech bubble drawn in letters, holding a wedding ring in red"
+  source: "Project mark: a speech bubble set in the words on the button, Chat with us."
 index:
   fit: [interface]
   made: "Reusable landing-page kit"

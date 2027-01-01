@@ -1,7 +1,6 @@
 ---
 // Project facts under a project's title: client, project, role, team, timeline, platform, tools, live site.
-// `grid` sets them as hairline rows, two across below 1200px and one column from 1200px
-// (case study hero); `row` runs them in one line under a hairline from 1200px, two across
+// `grid` sets them as hairline rows, two across (case study hero); `row` runs them in one line under a hairline from 1200px, two across
 // below that (other works).
 interface Props {
 	client?: string;
@@ -96,12 +95,6 @@ const host = liveUrl ? new URL(liveUrl).host.replace(/^www\./, '') : undefined;
 	.meta--grid > div {
 		padding-block: var(--space-12);
 		border-block-start: var(--rule);
-	}
-
-	@media (min-width: 1200px) {
-		.meta--grid {
-			grid-template-columns: minmax(0, 1fr);
-		}
 	}
 
 	dd {

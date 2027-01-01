@@ -1,0 +1,46 @@
+---
+// What someone on the project said about the work: the quote, then who they are, how they
+// worked with me and where to check. Shown only when a case study has a real `quote`.
+import type { CollectionEntry } from 'astro:content';
+
+type Props = NonNullable<CollectionEntry<'caseStudies'>['data']['quote']>;
+
+const { text, name, role, relationship, linkedin } = Astro.props;
+---
+
+<figure class="quote">
+	<blockquote>
+		<p>{text}</p>
+	</blockquote>
+	<figcaption>
+		<a href={linkedin}>{name}<span class="visually-hidden"> on LinkedIn</span></a>
+		<span>{role}</span>
+		<span>{relationship}</span>
+	</figcaption>
+</figure>
+
+<style>
+	.quote {
+		display: grid;
+		gap: var(--space-16);
+		padding-block-start: var(--space-24);
+		border-block-start: var(--rule);
+	}
+
+	blockquote {
+		margin: 0;
+		font: var(--type-body);
+	}
+
+	figcaption {
+		display: grid;
+		justify-items: start;
+		color: var(--color-text-muted);
+		font: var(--type-small);
+	}
+
+	a {
+		color: var(--color-text);
+		font: var(--type-label);
+	}
+</style>

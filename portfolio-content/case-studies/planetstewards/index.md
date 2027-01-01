@@ -26,6 +26,11 @@ hero:
   frame: browser
   image: ./images/home-page-hero.png
   alt: "PLANETSTEWARDS homepage hero on desktop"
+mark:
+  image: ./images/mark.svg
+  text: "Human interventions"
+  alt: "Earth drawn in letters, with debris around it and one orbit in red"
+  source: "Project mark: Earth and its debris, set in what the first pictures lacked, human interventions."
 index:
   fit: [interface, visual]
   made: "Identity, website and motion piece"
