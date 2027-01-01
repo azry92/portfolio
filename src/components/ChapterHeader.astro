@@ -40,13 +40,6 @@ const { number, id, heading, subhead, small = false, class: className } = Astro.
 	.subhead {
 		max-inline-size: var(--measure);
 		color: var(--color-text-muted);
-		font: var(--type-intro);
-	}
-
-	/* Under a 24px h2 the subhead stays at 18, so it never matches the heading. */
-	@media (min-width: 900px) {
-		.chapter-header__title:not(.chapter-header__title--small) + .subhead {
-			font: var(--type-lead);
-		}
+		font: var(--type-reading);
 	}
 </style>

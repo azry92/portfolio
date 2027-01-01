@@ -44,8 +44,7 @@ const { headings, collapsible = false } = Astro.props;
 <style>
 	.writing-contents__label,
 	.writing-contents summary {
-		font-size: var(--text-14);
-		font-weight: var(--weight-semibold);
+		font: var(--type-label);
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
 	}
@@ -70,8 +69,7 @@ const { headings, collapsible = false } = Astro.props;
 
 	.writing-contents summary::after {
 		content: '+' / '';
-		font-size: var(--text-18);
-		font-weight: var(--weight-regular);
+		font: var(--type-body);
 	}
 
 	.writing-contents[open] summary::after {
@@ -82,7 +80,7 @@ const { headings, collapsible = false } = Astro.props;
 		counter-reset: contents;
 		padding: 0;
 		list-style: none;
-		font-size: var(--text-14);
+		font: var(--type-small);
 	}
 
 	.writing-contents__list li {
